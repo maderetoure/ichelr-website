@@ -74,7 +74,7 @@ export const prayer = {
     Isha: null,
   } as Record<string, string | null>,
   jumuah: '1:15 PM',
-  taaleem: '11:00 AM', // sample, ICHE to confirm
+  taaleem: '1:30 PM', // year-round
 };
 
 export const nav = [

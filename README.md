@@ -54,7 +54,7 @@ Other hosts (Cloudflare Pages, Vercel) also work for the pages. The contact form
 
 ## Before launch
 
-- [ ] Add iqamah times (`prayer.iqamah`) and replace the sample Taaleem time with ICHE's schedule.
+- [ ] Add iqamah times (`prayer.iqamah`) from ICHE's schedule.
 - [ ] Add the phone number.
 - [ ] Imam reviews the Qur'an 9:18 Arabic and English on the homepage.
 - [ ] Imam answers whether Zakat can go to the building fund (Common questions on The New Masjid).
