@@ -15,7 +15,7 @@ const groups: { id: string; title: string; intro: string; items: Svc[] }[] = [
   ] },
   { id: 'life', title: 'Life events and support', intro: 'The Imam and the community are here for the moments that matter most.', items: [
     { title: 'Nikah (marriage)', text: 'Islamic marriage ceremonies officiated by the Imam, with guidance for the couple.', meta: 'By appointment', href: '/visit/#contact', cta: 'Request a nikah', confirmed: true },
-    { title: 'Janazah (funeral)', text: 'Funeral prayer and guidance for families arranging an Islamic burial.', meta: 'Contact us as soon as possible', href: '/visit/#contact', cta: 'Contact us', confirmed: true },
+    { title: 'Janazah (funeral)', text: 'Funeral prayer and guidance for families arranging an Islamic burial.', meta: `Email ${org.email} or come to the masjid at prayer time`, href: `mailto:${org.email}?subject=Janazah%20-%20urgent`, cta: 'Email us now', confirmed: true },
     { title: 'Counseling with the Imam', text: `Confidential religious and family guidance from ${org.imamShort}.`, meta: 'By appointment', href: '/visit/#contact', cta: 'Request a meeting', confirmed: true },
   ] },
   { id: 'community', title: 'Community and visitors', intro: 'Our doors are open to neighbors, schools, churches and anyone curious about Islam.', items: [
