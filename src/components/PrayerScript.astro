@@ -1,0 +1,13 @@
+---
+// Refreshes the prayer date and start times in the browser. Without JavaScript the build day's times stay, labeled with their date.
+---
+<script>
+  import { prayerDay } from '../data/prayer-times';
+  const update = () => {
+    const day = prayerDay();
+    document.querySelectorAll<HTMLElement>('[data-prayer-date]').forEach((el) => { el.textContent = day.date; });
+    document.querySelectorAll<HTMLElement>('[data-prayer]').forEach((el) => { el.textContent = day.times[el.dataset.prayer!]; });
+  };
+  update();
+  setInterval(update, 60_000); // rolls over at midnight if the page is left open
+</script>

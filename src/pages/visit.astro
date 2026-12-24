@@ -1,6 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
+import PrayerScript from '../components/PrayerScript.astro';
 import { org, prayer, SHOW_DRAFTS } from '../data/site';
+import { prayerDay } from '../data/prayer-times';
+const today = prayerDay();
+const showIqamah = SHOW_DRAFTS || Object.values(prayer.iqamah).some(Boolean);
 const addr = `${org.address.street}, ${org.address.city}, ${org.address.state} ${org.address.zip}`;
 const mapEmbed = `https://www.google.com/maps?q=${encodeURIComponent(addr)}&output=embed`;
 const mapLink = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(addr)}`;
@@ -23,16 +27,16 @@ const mapLink = `https://www.google.com/maps/search/?api=1&query=${encodeURIComp
     <div>
       <div class="pt-top">
         <h2 id="pt-h" class="h2">Prayer <span class="it">times</span></h2>
-        <p class="small">{prayer.dateLabel} · {prayer.hijri}</p>
+        <p class="small"><span data-prayer-date>{today.date}</span></p>
       </div>
       <table class="pt">
-        <thead><tr><th scope="col">Salah</th><th scope="col">Begins</th><th scope="col">Iqamah</th></tr></thead>
+        <thead><tr><th scope="col">Salah</th><th scope="col">Begins</th>{showIqamah && <th scope="col">Iqamah</th>}</tr></thead>
         <tbody>
-          {prayer.times.map((t) => (<tr><th scope="row">{t.name}</th><td>{t.begins}</td><td class="iq">{t.iqamah}</td></tr>))}
-          <tr><th scope="row">Jumuah</th><td>Fridays</td><td class="iq">{prayer.jumuah}</td></tr>
+          {Object.entries(today.times).map(([name, begins]) => (<tr><th scope="row">{name}</th><td data-prayer={name}>{begins}</td>{showIqamah && <td class="iq">{prayer.iqamah[name] ?? (SHOW_DRAFTS ? <span class="draft">ICHE to confirm</span> : 'Ask us')}</td>}</tr>))}
+          <tr><th scope="row">Jumuah</th>{showIqamah ? <><td>Fridays</td><td class="iq">{prayer.jumuah}</td></> : <td>Fridays, {prayer.jumuah}</td>}</tr>
         </tbody>
       </table>
-      <p class="small" style="margin-top:14px">Begin times are calculated for Little Rock. Iqamah times follow the {prayer.source}.{prayer.sample && SHOW_DRAFTS && <> <span class="draft">Iqamah times are samples until ICHE shares the schedule</span></>}</p>
+      <p class="small" style="margin-top:14px">Start times are calculated daily for Little Rock (ISNA method).{!showIqamah && <> Congregational prayer (iqamah) is held after the start time. <a href="#contact">Contact us</a> for the current iqamah times.</>}</p>
     </div>
     <div class="side">
       <div class="card">
@@ -100,6 +104,7 @@ const mapLink = `https://www.google.com/maps/search/?api=1&query=${encodeURIComp
       <p class="small">We reply by email, usually within a few days.</p>
     </form>
   </section>
+  <PrayerScript />
 </Base>
 
 <style>

@@ -63,19 +63,16 @@ export const bricks = {
   installDate: null as string | null,
 };
 
-// Iqamah times are samples until ICHE connects or shares the Athan app schedule.
+// Start times are calculated daily in prayer-times.ts. Iqamah times stay hidden until ICHE shares
+// its schedule: replace null with a time such as '6:15 AM' and the Iqamah column appears.
 export const prayer = {
-  source: 'Athan app',
-  dateLabel: 'Sunday, December 13, 2026',
-  hijri: '4 Rajab 1448',
-  sample: true,
-  times: [
-    { name: 'Fajr', begins: '5:53 AM', iqamah: '6:15 AM' },
-    { name: 'Dhuhr', begins: '12:03 PM', iqamah: '12:30 PM' },
-    { name: 'Asr', begins: '2:41 PM', iqamah: '3:00 PM' },
-    { name: 'Maghrib', begins: '4:59 PM', iqamah: '5:04 PM' },
-    { name: 'Isha', begins: '6:14 PM', iqamah: '7:00 PM' },
-  ],
+  iqamah: {
+    Fajr: null,
+    Dhuhr: null,
+    Asr: null,
+    Maghrib: null,
+    Isha: null,
+  } as Record<string, string | null>,
   jumuah: '1:15 PM',
   taaleem: '11:00 AM', // sample, ICHE to confirm
 };

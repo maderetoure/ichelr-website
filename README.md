@@ -21,7 +21,7 @@ Website for the Islamic Center for Human Excellence (ICHE), Little Rock, built w
 Most updates are one line in **`src/data/site.ts`**:
 
 - **Amount raised:** `fund.raised`, `fund.raisedLabel`, `fund.remainingLabel` and `fund.updated`. The progress bar follows `fund.raised`.
-- **Prayer times:** `prayer.times`. Iqamah times there now are **samples**. Replace them with ICHE's schedule from the Athan app before launch.
+- **Prayer times:** start times update daily by themselves (ISNA method, `src/data/prayer-times.ts`). Iqamah times are hidden until set in `prayer.iqamah`.
 - **Phone number:** `org.phone`. It appears in the footer and on Prayer & Visit once set.
 - **Dinner details:** venue, parking, seats per table, program, dress code, installments.
 - **Bricks details:** engraving limits, brick size, multiple bricks, install date.
@@ -54,7 +54,7 @@ Other hosts (Cloudflare Pages, Vercel) also work for the pages. The contact form
 
 ## Before launch
 
-- [ ] Replace sample iqamah and Taaleem times with ICHE's schedule.
+- [ ] Add iqamah times (`prayer.iqamah`) and replace the sample Taaleem time with ICHE's schedule.
 - [ ] Add the phone number.
 - [ ] Imam reviews the Qur'an 9:18 Arabic and English on the homepage.
 - [ ] Imam answers whether Zakat can go to the building fund (Common questions on The New Masjid).

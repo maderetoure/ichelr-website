@@ -4,12 +4,15 @@ import Base from '../layouts/Base.astro';
 import Brick from '../components/Brick.astro';
 import Progress from '../components/Progress.astro';
 import Monthly from '../components/Monthly.astro';
+import PrayerScript from '../components/PrayerScript.astro';
 import { links, fund, prayer, dinner, org } from '../data/site';
+import { prayerDay } from '../data/prayer-times';
 import front from '../assets/rendering-front.jpg';
 import parking from '../assets/rendering-parking.jpg';
 import siteplan from '../assets/site-plan.png';
 import flyer from '../assets/dinner-flyer.jpg';
 import imam from '../assets/imam-faruq-rasheed.jpg';
+const today = prayerDay();
 ---
 <Base title="Home" overlayHeader description="The Islamic Center for Human Excellence, the first Muslim community to establish a place of worship in Arkansas, is raising $600,000 to build a new masjid at 40th and Potter in Little Rock.">
   <section slot="hero" class="hero" aria-labelledby="hero-h">
@@ -60,11 +63,11 @@ import imam from '../assets/imam-faruq-rasheed.jpg';
     <div class="prayer">
       <div class="pt-head">
         <h2 id="pt-h" class="pt-title">Prayer times</h2>
-        <p class="small">Iqamah · {prayer.dateLabel}</p>
+        <p class="small">Start times · <span data-prayer-date>{today.date}</span></p>
         <a class="link-arrow" href="/visit/">Full schedule</a>
       </div>
       <ul class="pt-list">
-        {prayer.times.map((t) => (<li><span class="small">{t.name}</span><span class="pt-time">{t.iqamah}</span></li>))}
+        {Object.entries(today.times).map(([name, begins]) => (<li><span class="small">{name}</span><span class="pt-time" data-prayer={name}>{begins}</span></li>))}
       </ul>
       <div class="jumuah">
         <Image src={imam} width={120} height={120} format="webp" alt="" class="jm-photo" />
@@ -160,6 +163,7 @@ import imam from '../assets/imam-faruq-rasheed.jpg';
   </section>
 
   <Monthly />
+  <PrayerScript />
 </Base>
 
 <style>
