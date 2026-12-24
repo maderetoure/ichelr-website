@@ -7,8 +7,8 @@ const shown = items.filter((i) => i.a || SHOW_DRAFTS);
 ---
 {shown.length > 0 && (
   <section class="wrap sec split" aria-labelledby="faq-h">
-    <h2 id="faq-h" class="h2">Common <span class="it">{title}</span></h2>
-    <div class="faq" style="border-top:1px solid var(--blue)">
+    <h2 id="faq-h" class="h2">Common {title}</h2>
+    <div class="faq" style="border-top:2px solid var(--ink)">
       {shown.map((i, n) => (
         <details open={n === 0}>
           <summary>{i.q}</summary>

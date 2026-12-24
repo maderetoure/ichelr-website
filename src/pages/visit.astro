@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Photos from '../components/Photos.astro';
 import PrayerScript from '../components/PrayerScript.astro';
 import { org, prayer, SHOW_DRAFTS } from '../data/site';
 import { prayerDay } from '../data/prayer-times';
@@ -12,21 +13,20 @@ const mapLink = `https://www.google.com/maps/search/?api=1&query=${encodeURIComp
 <Base title="Prayer & Visit" description="Prayer times, Jumuah at 1:15 PM every Friday, and how to visit the Islamic Center for Human Excellence at 1717 Wright Avenue, Little Rock. Everyone is welcome.">
   <section class="wrap hero">
     <div class="hero-text">
-      <p class="eyebrow">Prayer &amp; Visit</p>
-      <h1 class="h1">Our doors <span class="it">are open</span></h1>
-      <p class="lead">Whether you pray with us every week or are visiting a masjid for the first time, you are welcome at 1717 Wright Avenue.</p>
+      <h1 class="h1">Come pray with us</h1>
+      <p class="lead">Everyone is welcome at 1717 Wright Avenue, including if you have never been inside a masjid.</p>
     </div>
     <div class="jumuah">
-      <p class="small" style="color:#C9D4EA">Jumuah · every Friday, all year</p>
+      <p class="small" style="color:#C9D4EA">Jumuah, every Friday</p>
       <p class="jt">{prayer.jumuah}</p>
-      <p style="color:#DDE4F2">Khutbah by {org.imamShort} · {org.address.street}</p>
+      <p style="color:#DDE4F2">Khutbah by {org.imamShort}</p>
     </div>
   </section>
 
   <section class="wrap sec times" aria-labelledby="pt-h">
     <div>
       <div class="pt-top">
-        <h2 id="pt-h" class="h2">Prayer <span class="it">times</span></h2>
+        <h2 id="pt-h" class="h2">Prayer times</h2>
         <p class="small"><span data-prayer-date>{today.date}</span></p>
       </div>
       <table class="pt">
@@ -42,7 +42,7 @@ const mapLink = `https://www.google.com/maps/search/?api=1&query=${encodeURIComp
       <div class="card">
         <h3 class="h3">Sunday Taaleem</h3>
         <p class="body">Weekly learning at the masjid, open to all.</p>
-        <p class="meta">Sundays · {prayer.taaleem}, year-round</p>
+        <p class="meta">Sundays, {prayer.taaleem}, year-round</p>
       </div>
       <div class="card">
         <h3 class="h3">Ramadan and Eid</h3>
@@ -51,29 +51,31 @@ const mapLink = `https://www.google.com/maps/search/?api=1&query=${encodeURIComp
     </div>
   </section>
 
+  <Photos place="visit" />
+
   <section class="wrap sec split" aria-labelledby="first-h">
-    <h2 id="first-h" class="h2">Your first <span class="it">visit</span></h2>
-    <ol class="steps">
-      <li><span class="k">1</span><span class="t">Come as you are</span><span class="d">Modest clothing is appreciated. Women may wish to bring a headscarf for the prayer hall.</span></li>
-      <li><span class="k">2</span><span class="t">Shoes off at the door</span><span class="d">Shoe racks are by the entrance. The prayer area is kept clean for prostration.</span></li>
-      <li><span class="k">3</span><span class="t">Watch or join</span><span class="d">Visitors are welcome to sit quietly and observe the prayer.</span></li>
-      <li><span class="k">4</span><span class="t">Ask anything</span><span class="d">Someone will be glad to show you around and answer your questions.</span></li>
-    </ol>
+    <h2 id="first-h" class="h2">Your first visit</h2>
+    <ul class="steps plain">
+      <li><span class="t">Come as you are</span><span class="d">Modest clothing is appreciated. Women may wish to bring a headscarf for the prayer hall.</span></li>
+      <li><span class="t">Shoes off at the door</span><span class="d">Shoe racks are by the entrance. The prayer area is kept clean for prostration.</span></li>
+      <li><span class="t">Watch or join</span><span class="d">Visitors are welcome to sit quietly and observe the prayer.</span></li>
+      <li><span class="t">Ask anything</span><span class="d">Someone will be glad to show you around and answer your questions.</span></li>
+    </ul>
   </section>
 
   <section class="wrap sec">
     <div class="cta-band">
       <div>
-        <h2 class="h2">Interested in <span class="it">Islam?</span></h2>
-        <p>Come with your questions. {org.imamShort} and members of the community are happy to talk, with no pressure and no obligation.</p>
+        <h2 class="h2">Interested in Islam?</h2>
+        <p>Come with your questions. {org.imamShort} and members of the community are happy to talk.</p>
       </div>
-      <a class="btn white lg" href="#contact">Ask a question</a>
+      <a class="btn fill lg" href="#contact">Ask a question</a>
     </div>
   </section>
 
   <section id="contact" class="wrap sec contact" aria-labelledby="c-h">
     <div class="find">
-      <h2 id="c-h" class="h2">Find us <span class="it">&amp; contact us</span></h2>
+      <h2 id="c-h" class="h2">Find us &amp; contact us</h2>
       <iframe class="map" src={mapEmbed} title={`Map of ${addr}`} loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
       <dl class="deflist">
         <dt>Address</dt><dd>{addr}<br /><a href={mapLink} target="_blank" rel="noopener" style="font-weight:400">Get directions</a></dd>
@@ -112,10 +114,10 @@ const mapLink = `https://www.google.com/maps/search/?api=1&query=${encodeURIComp
   .hero { padding-top: clamp(40px, 5vw, 64px); display: grid; grid-template-columns: minmax(0, 1fr) 420px; gap: clamp(32px, 5vw, 72px); align-items: end; }
   .hero-text { display: flex; flex-direction: column; gap: 26px; }
   .jumuah { background: var(--navy); color: #fff; border-radius: var(--r); padding: 32px 36px; display: flex; flex-direction: column; gap: 6px; }
-  .jt { font-size: 56px; font-weight: 600; line-height: 1.05; }
+  .jt { font-size: 56px; font-weight: 800; line-height: 1.05; }
   .times { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 32px; align-items: start; }
   .pt-top { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; }
-  .pt { width: 100%; border-collapse: collapse; font-size: 18px; border-top: 1px solid var(--blue); }
+  .pt { width: 100%; border-collapse: collapse; font-size: 18px; border-top: 2px solid var(--ink); }
   .pt th, .pt td { text-align: left; padding: 14px 12px 14px 0; border-bottom: 1px solid var(--line); }
   .pt thead th { font-size: 14px; color: var(--muted); font-weight: 500; }
   .pt tbody th { font-weight: 600; }
@@ -126,7 +128,7 @@ const mapLink = `https://www.google.com/maps/search/?api=1&query=${encodeURIComp
   .map { width: 100%; height: 280px; border: 0; border-radius: var(--r); background: var(--tint); }
   .form { display: flex; flex-direction: column; gap: 16px; }
   .form label { display: flex; flex-direction: column; gap: 6px; font-size: 15px; font-weight: 600; }
-  .form input, .form select, .form textarea { font: inherit; font-weight: 400; padding: 12px 14px; border: 1px solid #C9D2E3; border-radius: 8px; background: #fff; color: var(--ink); }
+  .form input, .form select, .form textarea { font: inherit; font-weight: 400; padding: 12px 14px; border: 1px solid #C9D2E3; border-radius: 4px; background: #fff; color: var(--ink); }
   .form input:focus, .form select:focus, .form textarea:focus { outline: 3px solid var(--gold); outline-offset: 1px; border-color: var(--blue); }
   .form .btn { align-self: flex-start; }
   .hp { position: absolute; left: -9999px; }
