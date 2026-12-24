@@ -41,7 +41,7 @@ npm run build:preview  # review build: unconfirmed items show "ICHE to confirm"
 
 1. Put this folder in a GitHub repository.
 2. In Netlify, choose **Add new site → Import an existing project** and pick the repository. `netlify.toml` already sets the build.
-3. The contact form works with no setup: Netlify Forms picks it up from `visit.astro`. In Netlify, open **Forms → Form notifications** and add an email notification to cheonline@gmail.com.
+3. The contact form works with no setup: Netlify Forms picks it up from `visit.astro`. In Netlify, open **Forms → Form notifications** and add an email notification to icheonline@gmail.com.
 4. Connect the domain: **Domain management → Add domain → ichelr.org**, then update DNS where ichelr.org is registered as Netlify shows.
 
 Other hosts (Cloudflare Pages, Vercel) also work for the pages. The contact form then needs a form service such as Formspree; change the form's `action` in `visit.astro`.

@@ -10,7 +10,7 @@ export const org = {
   motto: 'Where Faith Meets Excellence',
   status: '501(c)(3) nonprofit',
   address: { street: '1717 Wright Avenue', city: 'Little Rock', state: 'AR', zip: '72202' },
-  email: 'cheonline@gmail.com',
+  email: 'icheonline@gmail.com',
   phone: null as string | null, // ICHE to provide
   facebook: 'https://www.facebook.com/ICHExcellence/',
   imam: 'Imam Faruq Bilal Rasheed',
