@@ -1,0 +1,106 @@
+---
+import { Picture } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Draft from '../components/Draft.astro';
+import Faq from '../components/Faq.astro';
+import { links, dinner, SHOW_DRAFTS } from '../data/site';
+import flyer from '../assets/dinner-flyer.jpg';
+
+const tickets = [
+  { name: 'General admission', price: '$1,000', note: 'One seat at the dinner.' },
+  { name: 'Designated family seat', price: '$150', note: 'For a designated wife, mother, grandmother, sister or daughter.' },
+  { name: 'Table sponsorship', price: '$10,000', note: dinner.seatsPerTable ? `Sponsor a full table of ${dinner.seatsPerTable}.` : 'Sponsor a full table.' },
+];
+const faq = [
+  { q: 'Who is the $150 seat for?', a: 'For a designated wife, mother, grandmother, sister or daughter.' },
+  { q: 'How many seats are at a table?', a: dinner.seatsPerTable },
+  { q: 'Is there a dress code?', a: dinner.dressCode },
+  { q: 'Can I pay for a table in installments?', a: dinner.installments },
+  { q: 'Will I get a receipt?', a: 'Zeffy emails a receipt for every ticket. An extra donation added at checkout is marked tax-receipt eligible.' },
+];
+const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(dinner.address)}`;
+const eventLd = {
+  '@context': 'https://schema.org', '@type': 'Event', name: dinner.fullTitle,
+  startDate: dinner.isoStart, endDate: dinner.isoEnd, eventStatus: 'https://schema.org/EventScheduled',
+  eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+  location: { '@type': 'Place', name: dinner.venue ?? 'North Little Rock', address: dinner.address },
+  organizer: { '@type': 'Organization', name: 'Islamic Center for Human Excellence', url: 'https://ichelr.org' },
+  offers: [{ '@type': 'Offer', price: '1000', priceCurrency: 'USD', url: links.dinner }, { '@type': 'Offer', price: '150', priceCurrency: 'USD', url: links.dinner }, { '@type': 'Offer', price: '10000', priceCurrency: 'USD', url: links.dinner }],
+};
+---
+<Base title="Fundraising Dinner" jsonLd={eventLd} description={`${dinner.fullTitle}, ${dinner.date}, ${dinner.time}, in North Little Rock. Reserve a seat or sponsor a table.`}>
+  <section class="wrap hero">
+    <Picture src={flyer} widths={[500, 1000]} sizes="(max-width: 900px) 100vw, 480px" formats={['webp']} alt={`${dinner.fullTitle} flyer`} class="flyer" loading="eager" />
+    <div class="hero-text">
+      <p class="eyebrow">New Masjid Fundraising Dinner · {dinner.date}</p>
+      <h1 class="h1">The 100 Muslim Men/Imams <span class="it">Dinner</span></h1>
+      <dl class="deflist">
+        <dt>Date</dt><dd>{dinner.date}</dd>
+        <dt>Time</dt><dd>{dinner.time}</dd>
+        <dt>Venue</dt><dd>{(dinner.venue || SHOW_DRAFTS) && <><Draft value={dinner.venue} label="venue name" /><br /></>}<span style="font-weight:400">{dinner.address}</span></dd>
+      </dl>
+      <div class="btn-row">
+        <a class="btn fill lg" href={links.dinner} data-track="dinner" data-track-place="dinner-hero">Reserve your seat</a>
+        <a class="btn lg" href={links.dinner} data-track="dinner" data-track-place="dinner-hero-table">Sponsor a table</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap sec" aria-labelledby="t-h">
+    <h2 id="t-h" class="h2"><span class="it">Tickets</span> and tables</h2>
+    <div class="cols-3" style="margin-top:36px">
+      {tickets.map((t) => (
+        <div class="card ticket">
+          <span class="h3">{t.name}</span>
+          <span class="tprice it">{t.price}</span>
+          <span class="body">{t.note}</span>
+          <a class="btn fill" href={links.dinner} data-track="dinner" data-track-place="dinner-tickets">Reserve</a>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="wrap sec split">
+    <h2 class="h2">Why this <span class="it">evening matters</span></h2>
+    <div style="display:flex;flex-direction:column;gap:18px">
+      <p class="lead">The evening brings together one hundred Muslim men and imams, and the women of their families, around one purpose: building the new masjid at 40th and Potter.</p>
+      <p class="lead">Proceeds support the new masjid and ICHE's work with youth, families and the wider community. Every seat and every table brings the building closer.</p>
+    </div>
+  </section>
+
+  <section class="wrap sec cols-2">
+    {(dinner.program || SHOW_DRAFTS) && (
+      <div class="panel" style="display:flex;flex-direction:column;gap:16px">
+        <h2 class="h2">The <span class="it">program</span></h2>
+        <p class="body"><Draft value={dinner.program} label="speakers, guests and program" /></p>
+      </div>
+    )}
+    <div class="panel" style="display:flex;flex-direction:column;gap:16px;align-items:flex-start">
+      <h2 class="h2">Can't <span class="it">attend?</span></h2>
+      <p class="body">You can still help build the masjid with a donation or an engraved brick.</p>
+      <div class="btn-row"><a class="btn fill" href={links.donate} data-track="donate" data-track-place="dinner-cant-attend">Donate</a><a class="btn" href="/bricks/" style="background:#fff">Sponsor a brick</a></div>
+    </div>
+  </section>
+
+  <section class="wrap sec split" aria-labelledby="gt-h">
+    <h2 id="gt-h" class="h2">Getting <span class="it">there</span></h2>
+    <div style="display:flex;flex-direction:column;gap:12px;align-items:flex-start">
+      {dinner.venue && <p class="h3">{dinner.venue}</p>}
+      <p class="lead">120 N Main St<br />North Little Rock, AR 72114</p>
+      {(dinner.parking || SHOW_DRAFTS) && <p class="body">Parking: <Draft value={dinner.parking} label="parking details" /></p>}
+      <a class="btn" href={mapUrl} target="_blank" rel="noopener">Open in Google Maps</a>
+    </div>
+  </section>
+
+  <Faq items={faq} />
+</Base>
+
+<style>
+  .hero { padding-top: clamp(40px, 5vw, 64px); display: grid; grid-template-columns: 480px minmax(0, 1fr); gap: clamp(32px, 5vw, 72px); align-items: center; }
+  :global(.flyer) { width: 100%; height: auto; border-radius: var(--r); }
+  .hero-text { display: flex; flex-direction: column; gap: 26px; }
+  .ticket { gap: 12px; align-items: flex-start; }
+  .tprice { font-size: 40px; color: var(--blue); line-height: 1.1; }
+  .ticket .btn { margin-top: auto; }
+  @media (max-width: 900px) { .hero { grid-template-columns: 1fr; } :global(.flyer) { max-width: 480px; } }
+</style>

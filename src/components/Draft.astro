@@ -1,0 +1,7 @@
+---
+// Shows a confirmed value, or nothing. In preview builds (SHOW_DRAFTS=true) a missing value shows an "ICHE to confirm" marker.
+import { SHOW_DRAFTS } from '../data/site';
+interface Props { value?: string | null; label: string }
+const { value, label } = Astro.props;
+---
+{value ? <Fragment set:html={value} /> : SHOW_DRAFTS ? <span class="draft">ICHE to confirm: {label}</span> : null}

@@ -1,0 +1,93 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { org, links } from '../data/site';
+
+interface Props {
+  title: string;
+  description: string;
+  overlayHeader?: boolean;
+  image?: string;
+  jsonLd?: Record<string, unknown>;
+  noindex?: boolean;
+}
+const { title, description, overlayHeader = false, image = '/og-image.jpg', jsonLd, noindex = false } = Astro.props;
+const path = Astro.url.pathname;
+const canonical = new URL(path, Astro.site).href;
+const ogImage = new URL(image, Astro.site).href;
+const fullTitle = path === '/' ? `${org.name} | ${org.motto}` : `${title} | ${org.short} Little Rock`;
+const plausible = import.meta.env.PUBLIC_PLAUSIBLE_DOMAIN;
+
+const orgLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Mosque',
+  name: org.name,
+  alternateName: org.short,
+  url: 'https://ichelr.org/',
+  logo: 'https://ichelr.org/brand/ICHE_Primary.svg',
+  email: org.email,
+  sameAs: [org.facebook],
+  address: { '@type': 'PostalAddress', streetAddress: org.address.street, addressLocality: org.address.city, addressRegion: org.address.state, postalCode: org.address.zip, addressCountry: 'US' },
+};
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#001F52" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={org.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" set:html={JSON.stringify(path === '/' ? orgLd : jsonLd ?? orgLd)} />
+    {plausible && <script defer data-domain={plausible} src="https://plausible.io/js/script.js"></script>}
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <div class="top">
+      <Header overlay={overlayHeader} current={path} />
+      <slot name="hero" />
+    </div>
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+    <div class="givebar" aria-label="Give">
+      <a class="btn fill" href={links.donate} data-track="donate" data-track-place="mobile-bar">Donate</a>
+      <a class="btn" href="/bricks/">Sponsor a brick</a>
+    </div>
+    <script>
+      // Phone give bar appears once the visitor scrolls past the top of the page.
+      const gb = document.querySelector('.givebar');
+      const onScroll = () => gb?.classList.toggle('show', window.scrollY > 520);
+      addEventListener('scroll', onScroll, { passive: true }); onScroll();
+      // Counts clicks on giving links. Completed gifts are counted in Zeffy, not here.
+      document.addEventListener('click', (e) => {
+        const a = (e.target as HTMLElement).closest('a');
+        if (!a || !a.href.includes('zeffy.com')) return;
+        const type = a.dataset.track || (a.href.includes('bricks') ? 'bricks' : a.href.includes('dinner') ? 'dinner' : 'donate');
+        const props = { type, place: a.dataset.trackPlace || 'page', page: location.pathname };
+        const w = window as any;
+        w.plausible?.('Giving link click', { props });
+        w.gtag?.('event', 'giving_link_click', props);
+        (w.dataLayer ||= []).push({ event: 'giving_link_click', ...props });
+      });
+    </script>
+  </body>
+</html>
+
+<style>
+  .top { position: relative; }
+</style>

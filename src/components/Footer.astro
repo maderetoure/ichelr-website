@@ -1,0 +1,46 @@
+---
+import { org } from '../data/site';
+---
+<footer class="wrap">
+  <div class="ft">
+    <div class="brand">
+      <img src="/brand/ICHE_Primary.svg" alt="ICHE, Islamic Center for Human Excellence" width="280" height="89" loading="lazy" />
+      <p class="tag">What we build today<br /><span class="it">will serve generations tomorrow.</span></p>
+      <p>{org.motto}</p>
+    </div>
+    <nav aria-label="Campaign">
+      <a href="/new-masjid/">The New Masjid</a>
+      <a href="/visit/">Prayer &amp; Visit</a>
+      <a href="/dinner/">Fundraising Dinner</a>
+      <a href="/bricks/">Engraved Bricks</a>
+    </nav>
+    <nav aria-label="About">
+      <a href="/about/">About Us</a>
+      <a href="/services/">Services</a>
+      <a href="/visit/#contact">Contact</a>
+      <a href={org.facebook} target="_blank" rel="noopener">Facebook</a>
+    </nav>
+    <address>
+      {org.address.street}<br />{org.address.city}, {org.address.state} {org.address.zip}<br />
+      <a href={`mailto:${org.email}`}>{org.email}</a>{org.phone && <><br /><a href={`tel:${org.phone}`}>{org.phone}</a></>}<br />
+      {org.name} · <span class="nw">{org.status}</span><br />Gifts processed securely by Zeffy
+    </address>
+  </div>
+  <p class="copy">© {new Date().getFullYear()} {org.name}</p>
+</footer>
+
+<style>
+  footer { margin-top: var(--gap-sec); }
+  .ft { padding: 48px 0 32px; border-top: 1px solid var(--blue); display: grid; grid-template-columns: 1.6fr 1fr 1fr 1.2fr; gap: 40px; font-size: 15px; color: var(--text); }
+  .brand { display: flex; flex-direction: column; gap: 12px; }
+  .brand img { width: 280px; height: 89px; margin-bottom: 20px; }
+  .tag { font-size: 30px; line-height: 1.12; color: var(--blue); }
+  nav { display: flex; flex-direction: column; gap: 10px; }
+  nav a { text-decoration: none; }
+  nav a:hover { text-decoration: underline; }
+  address { font-style: normal; line-height: 1.7; }
+  .nw { white-space: nowrap; }
+  .copy { font-size: 14px; color: var(--muted); padding-bottom: 40px; }
+  @media (max-width: 960px) { .ft { grid-template-columns: 1fr 1fr; } .brand { grid-column: 1 / -1; } }
+  @media (max-width: 520px) { .ft { grid-template-columns: 1fr; } .brand img { width: 240px; height: 76px; } .tag { font-size: 26px; } }
+</style>

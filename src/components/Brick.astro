@@ -1,0 +1,47 @@
+---
+// Engraved red brick. Lines are upper-cased and sized to fit.
+interface Props { line1?: string; line2?: string; line3?: string; class?: string }
+const { line1 = '', line2 = '', line3 = '', class: cls } = Astro.props;
+const up = (t: string) => t.toUpperCase();
+const l1 = up(line1), l2 = up(line2), l3 = up(line3);
+const fit = (t: string, base: number, perChar: number) => Math.min(base, Math.floor(640 / Math.max(1, t.length * perChar)));
+const s1 = fit(l1, 30, 0.82), s2 = fit(l2, 60, 0.78), s3 = fit(l3, 26, 0.82);
+const lines = [l1, l2, l3].filter(Boolean);
+const label = lines.length ? `Engraved red brick reading: ${lines.join(', ')}` : 'Red brick';
+const id = 'b' + Math.random().toString(36).slice(2, 8);
+const rows = [
+  { t: l1, s: s1, y: 150, ls: 6 },
+  { t: l2, s: s2, y: 232, ls: 4 },
+  { t: l3, s: s3, y: 296, ls: 6 },
+];
+---
+<svg class={cls} viewBox="0 0 800 400" role="img" aria-label={label} style="display:block;width:100%;height:auto">
+  <defs>
+    <filter id={`${id}-tex`} x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.02 0.028" numOctaves="4" seed="11" result="clouds" />
+      <feColorMatrix in="clouds" type="matrix" values="0 0 0 0 0.28  0 0 0 0 0.05  0 0 0 0 0.03  0 0 0 0.7 -0.2" result="mottle" />
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="4" result="grain" />
+      <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0.98  0 0 0 0 0.84  0 0 0 0 0.72  0 0 0 1.6 -0.92" result="specks" />
+      <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0.12  0 0 0 0 0.03  0 0 0 0 0.02  0 0 0 -1.6 0.72" result="pits" />
+      <feComposite in="mottle" in2="SourceGraphic" operator="in" result="m" />
+      <feComposite in="specks" in2="SourceGraphic" operator="in" result="s" />
+      <feComposite in="pits" in2="SourceGraphic" operator="in" result="p" />
+      <feMerge><feMergeNode in="SourceGraphic" /><feMergeNode in="m" /><feMergeNode in="p" /><feMergeNode in="s" /></feMerge>
+    </filter>
+    <filter id={`${id}-sh`} x="-10%" y="-10%" width="120%" height="140%"><feGaussianBlur stdDeviation="10" /></filter>
+    <linearGradient id={`${id}-bev`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E9907A" stop-opacity=".55" /><stop offset=".5" stop-color="#A8402B" stop-opacity="0" /><stop offset="1" stop-color="#2A0A05" stop-opacity=".6" /></linearGradient>
+    <linearGradient id={`${id}-shd`} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".06" /><stop offset="1" stop-color="#000000" stop-opacity=".18" /></linearGradient>
+  </defs>
+  <ellipse cx="400" cy="372" rx="360" ry="22" fill="#000" opacity=".28" filter={`url(#${id}-sh)`} />
+  <rect x="24" y="28" width="752" height="336" rx="12" fill="#A3402A" filter={`url(#${id}-tex)`} />
+  <rect x="24" y="28" width="752" height="336" rx="12" fill={`url(#${id}-shd)`} />
+  <rect x="27" y="31" width="746" height="330" rx="10" fill="none" stroke={`url(#${id}-bev)`} stroke-width="6" />
+  <g text-anchor="middle" font-family="Cinzel, Georgia, serif" font-weight="700" aria-hidden="true">
+    {rows.filter((r) => r.t).map((r) => (
+      <>
+        <text x="400" y={r.y + 2.5} font-size={r.s} letter-spacing={r.ls} fill="#F2B49C" fill-opacity=".38">{r.t}</text>
+        <text x="400" y={r.y} font-size={r.s} letter-spacing={r.ls} fill="#4A120A">{r.t}</text>
+      </>
+    ))}
+  </g>
+</svg>

@@ -1,0 +1,81 @@
+---
+import Base from '../layouts/Base.astro';
+import { prayer, org, SHOW_DRAFTS } from '../data/site';
+
+// confirmed: false hides a service on the live site until ICHE confirms it.
+type Svc = { title: string; text: string; meta: string; href: string; cta: string; confirmed: boolean };
+const groups: { id: string; title: string; intro: string; items: Svc[] }[] = [
+  { id: 'worship', title: 'Worship and learning', intro: 'Prayer and learning are at the heart of ICHE, and everyone is welcome.', items: [
+    { title: 'Five daily prayers', text: 'The five daily salah are held in congregation at 1717 Wright Avenue.', meta: 'Daily · Fajr to Isha', href: '/visit/', cta: 'See prayer times', confirmed: true },
+    { title: 'Jumuah', text: `Friday congregational prayer with a khutbah by ${org.imamShort}.`, meta: `Fridays · ${prayer.jumuah}, year-round`, href: '/visit/', cta: 'Plan your visit', confirmed: true },
+    { title: 'Sunday Taaleem', text: 'Weekly Islamic learning for adults, open to all.', meta: `Sundays · ${prayer.taaleem}`, href: '/visit/', cta: 'Plan your visit', confirmed: true },
+    { title: 'Ramadan and Eid', text: 'Taraweeh prayers, community iftars and Eid prayer during the blessed month.', meta: 'Schedule posted before Ramadan', href: '/visit/#contact', cta: 'Ask about this', confirmed: false },
+    { title: 'Quran classes', text: 'Learning to read and understand the Quran, for adults and young people.', meta: 'Days and times to come', href: '/visit/#contact', cta: 'Ask about this', confirmed: false },
+    { title: 'Youth and families', text: 'Programs that help young Muslims and families grow in faith together.', meta: 'Days and times to come', href: '/visit/#contact', cta: 'Ask about this', confirmed: false },
+  ] },
+  { id: 'life', title: 'Life events and support', intro: 'The Imam and the community are here for the moments that matter most.', items: [
+    { title: 'Nikah (marriage)', text: 'Islamic marriage ceremonies officiated by the Imam, with guidance for the couple.', meta: 'By appointment', href: '/visit/#contact', cta: 'Request a nikah', confirmed: false },
+    { title: 'Janazah (funeral)', text: 'Funeral prayer and guidance for families arranging an Islamic burial.', meta: 'Contact us as soon as possible', href: '/visit/#contact', cta: 'Contact us', confirmed: false },
+    { title: 'Counseling with the Imam', text: `Confidential religious and family guidance from ${org.imamShort}.`, meta: 'By appointment', href: '/visit/#contact', cta: 'Request a meeting', confirmed: false },
+  ] },
+  { id: 'community', title: 'Community and visitors', intro: 'Our doors are open to neighbors, schools, churches and anyone curious about Islam.', items: [
+    { title: 'Embracing Islam (shahada)', text: 'For anyone ready to embrace Islam, with support from the Imam and community afterwards.', meta: 'Any time · ask at the masjid', href: '/visit/#contact', cta: 'Talk with the Imam', confirmed: false },
+    { title: 'Masjid visits and tours', text: 'Groups from schools, churches and organizations are welcome to visit and ask questions.', meta: 'By appointment', href: '/visit/#contact', cta: 'Request a visit', confirmed: false },
+    { title: 'Volunteering', text: 'Help with events, the new masjid campaign and community service.', meta: 'Ongoing', href: '/visit/#contact', cta: 'Volunteer with us', confirmed: true },
+  ] },
+];
+const shown = groups.map((g) => ({ ...g, items: g.items.filter((i) => i.confirmed || SHOW_DRAFTS) })).filter((g) => g.items.length);
+---
+<Base title="Services" description="Daily prayer, Jumuah, Sunday Taaleem and more at the Islamic Center for Human Excellence in Little Rock. Everyone is welcome.">
+  <section class="wrap hero">
+    <div class="hero-text">
+      <p class="eyebrow">Services</p>
+      <h1 class="h1">Serving our community <span class="it">in faith</span></h1>
+      <p class="lead">From daily prayer to life's milestones, ICHE serves Muslims and neighbors across Little Rock. If you need something you don't see here, ask us.</p>
+    </div>
+    <nav class="panel jump" aria-label="On this page">
+      <p class="small">Jump to</p>
+      {shown.map((g) => <a href={`#${g.id}`}>{g.title}</a>)}
+    </nav>
+  </section>
+
+  {shown.map((g) => (
+    <section id={g.id} class="wrap sec" aria-labelledby={`${g.id}-h`}>
+      <div class="split" style="align-items:end;margin-bottom:36px">
+        <h2 id={`${g.id}-h`} class="h2">{g.title}</h2>
+        <p class="body">{g.intro}</p>
+      </div>
+      <div class="cols-3">
+        {g.items.map((s) => (
+          <article class="card">
+            <svg width="30" height="30" viewBox="0 0 100 100" aria-hidden="true"><polygon points="96,50 81.3,63 82.5,82.5 63,81.3 50,96 37,81.3 17.5,82.5 18.7,63 4,50 18.7,37 17.5,17.5 37,18.7 50,4 63,18.7 82.5,17.5 81.3,37" fill="none" stroke="#1D3D79" stroke-width="7" /></svg>
+            <h3 class="h3">{s.title}</h3>
+            <p class="body" style="flex:1">{s.text}</p>
+            <p class="meta">{s.meta}</p>
+            {!s.confirmed && <span class="draft" style="align-self:flex-start">ICHE to confirm</span>}
+            <a class="link-arrow" href={s.href}>{s.cta}</a>
+          </article>
+        ))}
+      </div>
+    </section>
+  ))}
+
+  <section class="wrap sec">
+    <div class="cta-band">
+      <div>
+        <h2 class="h2">Need something not listed?</h2>
+        <p>Send us a message and someone from ICHE will get back to you.</p>
+      </div>
+      <a class="btn white lg" href="/visit/#contact">Contact us</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero { padding-top: clamp(40px, 5vw, 64px); display: grid; grid-template-columns: minmax(0, 1fr) 420px; gap: clamp(32px, 5vw, 72px); align-items: end; }
+  .hero-text { display: flex; flex-direction: column; gap: 26px; }
+  .jump { display: flex; flex-direction: column; gap: 12px; }
+  .jump a { font-size: 20px; font-weight: 600; text-decoration: none; }
+  .jump a:hover { text-decoration: underline; }
+  @media (max-width: 900px) { .hero { grid-template-columns: 1fr; } }
+</style>

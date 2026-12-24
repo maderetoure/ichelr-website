@@ -1,0 +1,4 @@
+---
+import { fund, fundPct } from '../data/site';
+---
+<div class="bar" role="img" aria-label={`${fund.raisedLabel} raised of the $${fund.goal.toLocaleString('en-US')} goal`}><span style={`width:${fundPct}%`}></span></div>
