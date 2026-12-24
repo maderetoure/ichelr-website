@@ -83,10 +83,11 @@ const mapLink = `https://www.google.com/maps/search/?api=1&query=${encodeURIComp
         <dt>New masjid</dt><dd>40th St &amp; Potter St (under development)</dd>
       </dl>
     </div>
-    <form class="panel form" name="contact" method="POST" action="/thanks/" data-netlify="true" netlify-honeypot="company">
+    <form class="panel form" name="contact" method="POST" action="/thanks/" data-netlify="true" netlify-honeypot="bot-field">
       <input type="hidden" name="form-name" value="contact" />
       <p class="h3">Send us a message</p>
-      <p class="hp" aria-hidden="true"><label>Company <input name="company" tabindex="-1" autocomplete="off" /></label></p>
+      {/* Spam trap: Netlify silently drops messages where this is filled in, so its name must not match anything browsers autofill. */}
+      <p class="hp" aria-hidden="true"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
       <label>Name<input type="text" name="name" autocomplete="name" required /></label>
       <label>Email<input type="email" name="email" autocomplete="email" required /></label>
       <label>Topic
