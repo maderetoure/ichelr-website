@@ -46,7 +46,7 @@ export const dinner = {
   isoStart: '2027-03-20T16:00:00-05:00',
   isoEnd: '2027-03-20T22:00:00-05:00',
   time: '4:00–10:00 PM CDT',
-  venue: null as string | null, // venue name, ICHE to confirm
+  venue: 'North Little Rock Event Center' as string | null,
   address: '120 N Main St, North Little Rock, AR 72114',
   parking: null as string | null,
   seatsPerTable: null as string | null,
