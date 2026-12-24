@@ -58,6 +58,6 @@ Other hosts (Cloudflare Pages, Vercel) also work for the pages. The contact form
 - [ ] Add the phone number.
 - [ ] Imam reviews the Qur'an 9:18 Arabic and English on the homepage.
 - [ ] Imam answers whether Zakat can go to the building fund (Common questions on The New Masjid).
-- [ ] Confirm services, dinner and brick details (run `npm run build:preview` to see every open spot).
+- [ ] Confirm dinner and brick details (run `npm run build:preview` to see every open spot).
 - [ ] Add a privacy page if analytics are turned on.
 - [ ] Turn on Netlify form notifications and connect ichelr.org.
