@@ -8,6 +8,8 @@ import imam from '../assets/imam-faruq-rasheed.jpg';
 
 const renamedYear: string | null = null; // ICHE to confirm
 const story = [
+  { k: '1960s', d: 'A small group visits a Nation of Islam temple in Chicago, comes home inspired, and begins meeting to study.' },
+  { k: '1975', d: 'Imam W. Deen Mohammed becomes leader and begins guiding the community toward the universal practice of Islam.' },
   { k: '1979', d: 'About twenty African-American Muslim families near downtown Little Rock have established Masjid Ameen Zakariah, in a converted movie theater at 1717 Wright Avenue. Brother Johnny Aleem Hasan serves as Imam.' },
   ...(renamedYear || SHOW_DRAFTS ? [{ k: renamedYear ?? 'Year', d: 'The masjid is renamed the Islamic Center for Human Excellence.', draft: !renamedYear }] : []),
   { k: '2018', d: 'Imam Faruq Bilal Rasheed is selected as Resident Imam.' },
@@ -41,7 +43,7 @@ const story = [
   </section>
 
   <section class="wrap sec split" aria-labelledby="story-h">
-    <h2 id="story-h" class="h2">Our story</h2>
+    <div><h2 id="story-h" class="h2">Our story</h2><p style="margin-top:12px"><a href="/history/">Read the full history</a></p></div>
     <ol class="steps story">
       {story.map((s) => (<li><span class="k">{(s as any).draft ? <span class="draft">{s.k}</span> : s.k}</span><span class="d">{s.d}</span></li>))}
     </ol>
