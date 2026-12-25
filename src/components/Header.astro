@@ -1,21 +1,23 @@
 ---
 import { nav, links, dinner } from '../data/site';
-interface Props { current?: string }
-const { current = '' } = Astro.props;
+interface Props { overlay?: boolean; current?: string }
+const { overlay = false, current = '' } = Astro.props;
+const logo = overlay ? '/brand/ICHE_Primary_White_Gold.svg' : '/brand/ICHE_Primary.svg';
 ---
 <a class="announce" href={links.dinner} data-track="dinner" data-track-place="announcement">
-  <span>{dinner.title} on {dinner.date}</span> <span class="announce-cta">Reserve your seat</span>
+  <span>{dinner.title} · {dinner.date}</span> <span class="announce-cta">Reserve your seat</span>
 </a>
-<header class="site-header">
+<header class:list={['site-header', { overlay }]}>
   <div class="wrap hdr">
-    <a href="/" class="logo"><img src="/brand/ICHE_Primary.svg" alt="ICHE, Islamic Center for Human Excellence, home" width="240" height="76" /></a>
+    <a href="/" class="logo"><img src={logo} alt="ICHE, Islamic Center for Human Excellence, home" width="240" height="76" /></a>
     <nav aria-label="Main" class="links">
       {nav.map((n) => (
         <a href={n.href} aria-current={current === n.href ? 'page' : undefined}>{n.label}</a>
       ))}
     </nav>
     <div class="actions">
-      <a class="btn fill" href={links.donate} data-track="donate" data-track-place="header">Donate</a>
+      <a class:list={['btn', overlay ? 'ghost-white' : '']} href="/bricks/">Bricks</a>
+      <a class:list={['btn', overlay ? 'white' : 'fill']} href={links.donate} data-track="donate" data-track-place="header">Donate</a>
     </div>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu">
       <span class="sr-only">Menu</span>
@@ -37,31 +39,41 @@ const { current = '' } = Astro.props;
     const open = btn.getAttribute('aria-expanded') === 'true';
     btn.setAttribute('aria-expanded', String(!open));
     if (menu) menu.hidden = open;
+    document.querySelector('.site-header')?.classList.toggle('menu-open', !open);
   });
 </script>
 
 <style>
-  .announce { display: block; background: var(--navy); color: #fff; text-align: center; font-size: 15px; padding: 11px var(--pad); text-decoration: none; }
+  .announce { display: block; background: var(--blue); color: #fff; text-align: center; font-size: 15px; padding: 11px var(--pad); text-decoration: none; }
   .announce:hover { color: #fff; background: var(--blue-dark); }
   .announce-cta { font-weight: 600; text-decoration: underline; white-space: nowrap; }
   .site-header { position: relative; z-index: 20; border-bottom: 1px solid var(--line); background: #fff; }
+  .site-header.overlay { position: absolute; left: 0; right: 0; background: transparent; border-bottom: 0; }
   .hdr { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-top: 18px; padding-bottom: 18px; }
   .logo { line-height: 0; flex: none; }
-  .logo img { width: 208px; height: 66px; }
+  .logo img { width: 240px; height: 76px; }
   .links { display: flex; gap: clamp(16px, 2vw, 28px); font-size: 16px; font-weight: 500; }
   .links a { color: var(--ink); text-decoration: none; }
   .links a:hover, .links a[aria-current='page'] { color: var(--blue); text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px; }
+  .overlay .links a { color: #fff; text-shadow: 0 1px 8px rgba(0, 20, 54, .45); }
   .actions { display: flex; gap: 8px; }
   .actions .btn { min-height: 44px; }
+  .overlay .actions .ghost-white { background: rgba(0, 20, 54, .25); }
   .menu-btn { display: none; background: none; border: 0; padding: 8px; color: var(--blue); cursor: pointer; border-radius: 8px; }
+  .overlay .menu-btn { color: #fff; }
   .mobile-menu { background: #fff; border-top: 1px solid var(--line); box-shadow: 0 12px 24px rgba(0, 31, 82, .12); }
   .mobile-menu nav { display: flex; flex-direction: column; padding-top: 8px; padding-bottom: 24px; }
   .mobile-menu a:not(.btn) { padding: 14px 0; border-bottom: 1px solid var(--line); color: var(--ink); text-decoration: none; font-size: 18px; font-weight: 500; }
   .mobile-menu a[aria-current='page'] { color: var(--blue); font-weight: 600; }
   .mobile-menu .btn { margin-top: 20px; }
+  .overlay.menu-open { background: #fff; }
+  .overlay.menu-open .menu-btn { color: var(--blue); }
   @media (max-width: 1180px) {
     .links, .actions { display: none; }
     .menu-btn { display: block; }
     .logo img { width: 190px; height: 60px; }
+  }
+  @media (max-width: 1180px) {
+    .overlay.menu-open .logo img { content: url('/brand/ICHE_Primary.svg'); }
   }
 </style>

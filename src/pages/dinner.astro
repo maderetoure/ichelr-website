@@ -32,7 +32,8 @@ const eventLd = {
   <section class="wrap hero">
     <Picture src={flyer} widths={[500, 1000]} sizes="(max-width: 900px) 100vw, 480px" formats={['webp']} alt={`${dinner.fullTitle} flyer`} class="flyer" loading="eager" />
     <div class="hero-text">
-      <h1 class="h1">The 100 Muslim Men/Imams Dinner</h1>
+      <p class="eyebrow">New Masjid Fundraising Dinner · {dinner.date}</p>
+      <h1 class="h1">The 100 Muslim Men/Imams <span class="it">Dinner</span></h1>
       <dl class="deflist">
         <dt>Date</dt><dd>{dinner.date}</dd>
         <dt>Time</dt><dd>{dinner.time}</dd>
@@ -46,42 +47,43 @@ const eventLd = {
   </section>
 
   <section class="wrap sec" aria-labelledby="t-h">
-    <h2 id="t-h" class="h2">Tickets and tables</h2>
-    <ul class="rows" style="margin-top:28px">
+    <h2 id="t-h" class="h2"><span class="it">Tickets</span> and tables</h2>
+    <div class="cols-3" style="margin-top:36px">
       {tickets.map((t) => (
-        <li>
-          <div><h3 class="h3">{t.name}</h3><p>{t.note}</p></div>
-          <span class="tprice">{t.price}</span>
+        <div class="card ticket">
+          <span class="h3">{t.name}</span>
+          <span class="tprice it">{t.price}</span>
+          <span class="body">{t.note}</span>
           <a class="btn fill" href={links.dinner} data-track="dinner" data-track-place="dinner-tickets">Reserve</a>
-        </li>
+        </div>
       ))}
-    </ul>
-  </section>
-
-  <section class="wrap sec split">
-    <h2 class="h2">Why this evening matters</h2>
-    <div style="display:flex;flex-direction:column;gap:18px">
-      <p class="lead">The evening brings together one hundred Muslim men and imams, and the women of their families, around one purpose: building the new masjid at 40th and Potter.</p>
-      <p class="lead">Proceeds support the new masjid and ICHE's work with youth, families and the wider community. </p>
     </div>
   </section>
 
-  <section class={`wrap sec ${dinner.program || SHOW_DRAFTS ? "cols-2" : ""}`}>
+  <section class="wrap sec split">
+    <h2 class="h2">Why this <span class="it">evening matters</span></h2>
+    <div style="display:flex;flex-direction:column;gap:18px">
+      <p class="lead">The evening brings together one hundred Muslim men and imams, and the women of their families, around one purpose: building the new masjid at 40th and Potter.</p>
+      <p class="lead">Proceeds support the new masjid and ICHE's work with youth, families and the wider community. Every seat and every table brings the building closer.</p>
+    </div>
+  </section>
+
+  <section class="wrap sec cols-2">
     {(dinner.program || SHOW_DRAFTS) && (
       <div class="panel" style="display:flex;flex-direction:column;gap:16px">
-        <h2 class="h2">The program</h2>
+        <h2 class="h2">The <span class="it">program</span></h2>
         <p class="body"><Draft value={dinner.program} label="speakers, guests and program" /></p>
       </div>
     )}
     <div class="panel" style="display:flex;flex-direction:column;gap:16px;align-items:flex-start">
-      <h2 class="h2">Can't attend?</h2>
+      <h2 class="h2">Can't <span class="it">attend?</span></h2>
       <p class="body">You can still help build the masjid with a donation or an engraved brick.</p>
       <div class="btn-row"><a class="btn fill" href={links.donate} data-track="donate" data-track-place="dinner-cant-attend">Donate</a><a class="btn" href="/bricks/" style="background:#fff">Sponsor a brick</a></div>
     </div>
   </section>
 
   <section class="wrap sec split" aria-labelledby="gt-h">
-    <h2 id="gt-h" class="h2">Getting there</h2>
+    <h2 id="gt-h" class="h2">Getting <span class="it">there</span></h2>
     <div style="display:flex;flex-direction:column;gap:12px;align-items:flex-start">
       {dinner.venue && <p class="h3">{dinner.venue}</p>}
       <p class="lead">120 N Main St<br />North Little Rock, AR 72114</p>
@@ -97,7 +99,8 @@ const eventLd = {
   .hero { padding-top: clamp(40px, 5vw, 64px); display: grid; grid-template-columns: 480px minmax(0, 1fr); gap: clamp(32px, 5vw, 72px); align-items: center; }
   :global(.flyer) { width: 100%; height: auto; border-radius: var(--r); }
   .hero-text { display: flex; flex-direction: column; gap: 26px; }
-  .tprice { font-size: 26px; font-weight: 800; margin-left: auto; font-variant-numeric: tabular-nums; }
-  @media (max-width: 620px) { .tprice { margin-left: 0; } }
+  .ticket { gap: 12px; align-items: flex-start; }
+  .tprice { font-size: 40px; color: var(--blue); line-height: 1.1; }
+  .ticket .btn { margin-top: auto; }
   @media (max-width: 900px) { .hero { grid-template-columns: 1fr; } :global(.flyer) { max-width: 480px; } }
 </style>

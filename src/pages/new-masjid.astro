@@ -3,6 +3,7 @@ import { Picture } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Draft from '../components/Draft.astro';
 import Faq from '../components/Faq.astro';
+import Monthly from '../components/Monthly.astro';
 import Progress from '../components/Progress.astro';
 import { links, fund, org, dinner, SHOW_DRAFTS } from '../data/site';
 import front from '../assets/rendering-front.jpg';
@@ -12,7 +13,7 @@ import siteplan from '../assets/site-plan.png';
 const milestones = [
   { k: 'Done', t: 'Architectural plans', d: 'Woods Group Architects' },
   { k: 'Now', t: 'Raising $600,000', d: 'Donations, engraved bricks and the fundraising dinner' },
-  { k: 'Next', t: 'Fundraising dinner', d: `${dinner.date}, ${dinner.venue ?? 'North Little Rock'}` },
+  { k: 'Mar 20, 2027', t: 'Fundraising dinner', d: 'North Little Rock' },
   ...(fund.groundbreaking || SHOW_DRAFTS ? [{ k: fund.groundbreaking ?? 'Date', t: 'Groundbreaking', d: fund.groundbreaking ? '' : 'ICHE to confirm', draft: !fund.groundbreaking }] : []),
   ...(fund.opening || SHOW_DRAFTS ? [{ k: fund.opening ?? 'Date', t: 'Opening', d: fund.opening ? '' : 'ICHE to confirm', draft: !fund.opening }] : []),
 ];
@@ -28,8 +29,9 @@ const faq = [
 <Base title="The New Masjid" description="ICHE is raising $600,000 to build a new masjid at 40th Street and Potter Street in Little Rock. See the plans, where the fundraising stands and how to give.">
   <section class="wrap intro">
     <div class="intro-text">
-      <h1 class="h1">A new masjid at 40th &amp; Potter</h1>
-      <p class="lead">ICHE is raising $600,000 to build a masjid with room to pray and room to learn, on land in the New Africa Subdivision.</p>
+      <p class="eyebrow">The New Masjid</p>
+      <h1 class="h1">A new masjid at <span class="it">40th &amp; Potter</span></h1>
+      <p class="lead">ICHE is raising $600,000 to build a new home for worship, learning and community in Little Rock, and to carry forward a story that began on Wright Avenue.</p>
       <dl class="facts two">
         <div><dt>Goal</dt><dd>$600,000</dd></div>
         <div><dt>Raised so far</dt><dd>{fund.raisedLabel}</dd></div>
@@ -45,11 +47,11 @@ const faq = [
 
   <figure class="wrap" style="margin-top:56px">
     <Picture src={front} widths={[800, 1400, 2400]} sizes="(max-width: 1440px) 100vw, 1280px" formats={['webp']} alt="Architectural rendering of the new ICHE masjid at 40th and Potter" class="wide-img" loading="eager" />
-    <figcaption>Rendering of the new masjid, corner of 40th St and Potter St. Woods Group Architects, Little Rock</figcaption>
+    <figcaption>Rendering of the new masjid, corner of 40th St and Potter St · Woods Group Architects, Little Rock</figcaption>
   </figure>
 
   <section class="wrap sec split">
-    <h2 class="h2">Why we are building</h2>
+    <h2 class="h2">Why we are <span class="it">building</span></h2>
     <div class="stack">
       <p class="lead">ICHE is the first Muslim community to establish a place of worship in Arkansas. For decades that place has been 1717 Wright Avenue, a converted theater that has held our prayers, our Jumuah and our classes.</p>
       <p class="lead">The building is old, and it will not serve another generation. The new masjid at 40th and Potter is built for its purpose from the ground up: room to pray, room to learn, and a garden where supporters' engraved bricks will stand beside it.</p>
@@ -58,10 +60,10 @@ const faq = [
 
   <section id="plans" class="wrap sec" aria-labelledby="plans-h">
     <div class="sec-head">
-      <h2 id="plans-h" class="h2">The plans</h2>
+      <h2 id="plans-h" class="h2">The <span class="it">plans</span></h2>
       <p class="body">Drawings are published with ICHE's approval. Each one says whether it is final or a concept.</p>
     </div>
-    <div class="plans">
+    <div class="cols-3 plans">
       <figure>
         <div class="plan-box"><Picture src={siteplan} widths={[600, 1200]} sizes="(max-width: 680px) 100vw, 33vw" formats={['webp']} alt="Site plan showing the masjid, education building, playground and residential lots" loading="lazy" /></div>
         <figcaption><strong>Site plan</strong><br />Masjid, education building and playground at 40th and Potter · preliminary plat, Nov 2020, ETC Engineers</figcaption>
@@ -81,9 +83,9 @@ const faq = [
 
   <section class="wrap sec money" aria-labelledby="money-h">
     <div class="panel money-panel">
-      <h2 id="money-h" class="h2">Where the money stands</h2>
+      <h2 id="money-h" class="h2">Where the <span class="it">money stands</span></h2>
       <p class="body">Every figure comes from ICHE's records and Zeffy, and shows the date it was last updated.</p>
-      <p class="amount">{fund.raisedLabel} <span class="of">of $600,000</span></p>
+      <p class="amount"><span class="it">{fund.raisedLabel}</span> <span class="of">of $600,000</span></p>
       <Progress />
       <div class="btn-row">
         <a class="btn fill" href={links.donate} data-track="donate" data-track-place="money">Give once</a>
@@ -91,6 +93,8 @@ const faq = [
       </div>
     </div>
     <dl class="deflist">
+      <dt>Goal</dt><dd>$600,000</dd>
+      <dt>Raised</dt><dd>{fund.raisedLabel}</dd>
       <dt>Remaining</dt><dd>{fund.remainingLabel}</dd>
       <dt>Last updated</dt><dd>{fund.updated}</dd>
       {(fund.useOfFunds || SHOW_DRAFTS) && <><dt>Use of funds</dt><dd><Draft value={fund.useOfFunds} label="use of funds statement" /></dd></>}
@@ -100,7 +104,7 @@ const faq = [
   </section>
 
   <section class="wrap sec split" aria-labelledby="ms-h">
-    <h2 id="ms-h" class="h2">Milestones</h2>
+    <h2 id="ms-h" class="h2"><span class="it">Milestones</span></h2>
     <ol class="steps">
       {milestones.map((m) => (
         <li><span class="k">{m.k}</span><span class="t">{m.t}</span><span class="d">{(m as any).draft ? <span class="draft">{m.d}</span> : m.d}</span></li>
@@ -109,6 +113,7 @@ const faq = [
   </section>
 
   <Faq items={faq} />
+  <Monthly />
 </Base>
 
 <style>
@@ -117,17 +122,14 @@ const faq = [
   .facts.two { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   @media (max-width: 900px) { .facts.two { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   :global(.wide-img) { width: 100%; height: clamp(320px, 46vw, 640px); object-fit: cover; border-radius: var(--r); }
-  .plans { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 24px; }
-  @media (max-width: 760px) { .plans { grid-template-columns: 1fr; } }
   .stack { display: flex; flex-direction: column; gap: 18px; }
   .sec-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; margin-bottom: 36px; }
-  .plan-box { height: clamp(260px, 36vw, 480px); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; background: #fff; display: flex; align-items: center; justify-content: center; }
-  .plan-box :global(picture) { width: 100%; height: 100%; }
+  .plan-box { height: 300px; border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; background: #fff; display: flex; align-items: center; justify-content: center; }
   .plan-box :global(img) { width: 100%; height: 100%; object-fit: contain; }
   .plan-box.photo :global(img) { object-fit: cover; }
   .money { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: start; }
   .money-panel { display: flex; flex-direction: column; gap: 18px; }
-  .amount { font-size: clamp(34px, 3.2vw, 44px); line-height: 1.1; font-weight: 800; }
-  .amount .of { font-size: 20px; font-weight: 400; color: var(--text); }
+  .amount { font-size: clamp(34px, 3.2vw, 44px); line-height: 1.1; color: var(--blue); }
+  .amount .of { font-size: 22px; color: var(--text); }
   @media (max-width: 900px) { .money { grid-template-columns: 1fr; } }
 </style>

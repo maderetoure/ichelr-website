@@ -24,7 +24,6 @@ Most updates are one line in **`src/data/site.ts`**:
 - **Prayer times:** start times update daily by themselves (ISNA method, `src/data/prayer-times.ts`). Iqamah times are hidden until set in `prayer.iqamah`.
 - **Phone number:** `org.phone`. It appears in the footer and on Prayer & Visit once set.
 - **Dinner details:** venue, parking, seats per table, program, dress code, installments.
-- **Community photos:** put real photos in `src/assets/community/` and list them in `src/data/photos.ts`. The photo sections appear once photos are listed.
 - **Bricks details:** engraving limits, brick size, multiple bricks, install date.
 
 Anything set to `null` stays hidden on the live site. Services that ICHE has not confirmed are marked `confirmed: false` in `src/pages/services.astro` and also stay hidden.

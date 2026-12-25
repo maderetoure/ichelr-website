@@ -5,6 +5,7 @@ import { org } from '../data/site';
   <div class="ft">
     <div class="brand">
       <img src="/brand/ICHE_Primary.svg" alt="ICHE, Islamic Center for Human Excellence" width="280" height="89" loading="lazy" />
+      <p class="tag">What we build today<br /><span class="it">will serve generations tomorrow.</span></p>
       <p>{org.motto}</p>
     </div>
     <nav aria-label="Campaign">
@@ -22,7 +23,7 @@ import { org } from '../data/site';
     <address>
       {org.address.street}<br />{org.address.city}, {org.address.state} {org.address.zip}<br />
       <a href={`mailto:${org.email}`}>{org.email}</a>{org.phone && <><br /><a href={`tel:${org.phone}`}>{org.phone}</a></>}<br />
-      {org.name}<br />{org.status}<br />Gifts processed securely by Zeffy
+      {org.name} · <span class="nw">{org.status}</span><br />Gifts processed securely by Zeffy
     </address>
   </div>
   <p class="copy">© {new Date().getFullYear()} {org.name}</p>
@@ -30,9 +31,10 @@ import { org } from '../data/site';
 
 <style>
   footer { margin-top: var(--gap-sec); }
-  .ft { padding: 48px 0 32px; border-top: 2px solid var(--ink); display: grid; grid-template-columns: 1.6fr 1fr 1fr 1.2fr; gap: 40px; font-size: 15px; color: var(--text); }
+  .ft { padding: 48px 0 32px; border-top: 1px solid var(--blue); display: grid; grid-template-columns: 1.6fr 1fr 1fr 1.2fr; gap: 40px; font-size: 15px; color: var(--text); }
   .brand { display: flex; flex-direction: column; gap: 12px; }
   .brand img { width: 280px; height: 89px; margin-bottom: 20px; }
+  .tag { font-size: 30px; line-height: 1.12; color: var(--blue); }
   nav { display: flex; flex-direction: column; gap: 10px; }
   nav a { text-decoration: none; }
   nav a:hover { text-decoration: underline; }
@@ -40,5 +42,5 @@ import { org } from '../data/site';
   .nw { white-space: nowrap; }
   .copy { font-size: 14px; color: var(--muted); padding-bottom: 40px; }
   @media (max-width: 960px) { .ft { grid-template-columns: 1fr 1fr; } .brand { grid-column: 1 / -1; } }
-  @media (max-width: 520px) { address { grid-column: 1 / -1; } .brand img { width: 240px; height: 76px; } }
+  @media (max-width: 520px) { .ft { grid-template-columns: 1fr; } .brand img { width: 240px; height: 76px; } .tag { font-size: 26px; } }
 </style>
