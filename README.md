@@ -11,7 +11,6 @@ Website for the Islamic Center for Human Excellence (ICHE), Little Rock, built w
 | Engraved Bricks | `src/pages/bricks.astro` |
 | Fundraising Dinner | `src/pages/dinner.astro` |
 | About Us | `src/pages/about.astro` |
-| Our History | `src/pages/history.astro` |
 | Services | `src/pages/services.astro` |
 | Prayer & Visit (with contact form) | `src/pages/visit.astro` |
 | Message sent | `src/pages/thanks.astro` |

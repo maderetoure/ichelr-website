@@ -7,13 +7,34 @@ import building from '../assets/ICHE-1717-wright-ave.jpg';
 import imam from '../assets/imam-faruq-rasheed.jpg';
 
 const renamedYear: string | null = null; // ICHE to confirm
+// Approved history text. Keep the wording as is unless ICHE sends a change.
 const story = [
-  { k: '1960s', d: 'A small group visits a Nation of Islam temple in Chicago, comes home inspired, and begins meeting to study.' },
-  { k: '1975', d: 'Imam W. Deen Mohammed becomes leader and begins guiding the community toward the universal practice of Islam.' },
-  { k: '1979', d: 'About twenty African-American Muslim families near downtown Little Rock have established Masjid Ameen Zakariah, in a converted movie theater at 1717 Wright Avenue. Brother Johnny Aleem Hasan serves as Imam.' },
-  ...(renamedYear || SHOW_DRAFTS ? [{ k: renamedYear ?? 'Year', d: 'The masjid is renamed the Islamic Center for Human Excellence.', draft: !renamedYear }] : []),
-  { k: '2018', d: 'Imam Faruq Bilal Rasheed is selected as Resident Imam.' },
-  { k: 'Today', d: 'ICHE is raising $600,000 to build a new masjid at 40th and Potter for the next generation.' },
+  { k: 'Late 1960s', p: [
+    `In the late 1960s, a small group visited a Nation of Islam temple in Chicago. What they heard there started a community that still prays on Wright Avenue today.`,
+    `Chicago was the headquarters of the Nation of Islam. At a temple there, the visitors heard the teachings of the Honorable Elijah Muhammad, who had led the Nation since 1934. He spoke of self-respect, discipline, economic self-reliance and moral uplift. For African Americans who had endured slavery, segregation and exclusion from full citizenship, the message carried special weight.`,
+    `The visitors came home and told others what they had learned. People began meeting to study. In those years, the community followed the framework and teachings of the Nation of Islam.`,
+  ] },
+  { k: '1975', p: [
+    `Elijah Muhammad passed away in February 1975. His son Wallace D. Muhammad, later known as Imam W. Deen Mohammed, became the leader of the community. He had studied the Qur'an extensively, and he began guiding his followers toward the Islam practiced around the world.`,
+    `He rejected the deification of the Nation's founder, W. Fard Muhammad, and the belief that Elijah Muhammad was a prophet. He taught the Five Pillars of Islam, welcomed people of all races as fellow worshippers, and built closer ties with Muslims in other countries.`,
+    `The national community's name changed along the way. It was known at different times as the World Community of Al-Islam in the West, the American Muslim Mission and the American Society of Muslims.`,
+  ] },
+  { k: '1979', p: [
+    `By 1979, about twenty African-American Muslim families near downtown Little Rock had established Masjid Ameen Zakariah in a converted movie theater at 1717 Wright Avenue. Brother Johnny Aleem Hasan served as Imam.`,
+  ] },
+  ...(renamedYear || SHOW_DRAFTS ? [{ k: renamedYear ?? 'Year', p: ['The masjid is renamed the Islamic Center for Human Excellence.'], draft: !renamedYear }] : []),
+  { k: '1975 to 2008', p: [
+    `Imam W. Deen Mohammed led his followers until he passed away in September 2008. Members of our Center made that journey with him, from the teachings of the Nation of Islam to the Qur'an, the example of Prophet Muhammad ﷺ, and the worship shared by Muslims across the world.`,
+    `It changed how the community prayed, studied and organized itself. The Qur'an became the foundation for belief, worship and daily life. The five daily prayers, Jumuah and fasting in Ramadan became common practice. The doors opened to people of every background, and members were encouraged to build up their neighborhoods as full citizens.`,
+  ] },
+  { k: '2018', p: [
+    `Imam Faruq Bilal Rasheed is selected as Resident Imam.`,
+  ] },
+  { k: 'Today', p: [
+    `ICHE holds Jumuah and Taaleem, shares Islam through dawah, supports marriages and families, and provides janazah services and counseling. Imam W. Deen Mohammed's guidance remains at the heart of how the Center is organized and what it does.`,
+    `“You are the best community evolved for the good of all people.”`,
+    `ICHE is raising $600,000 to build <a href="/new-masjid/">a new masjid at 40th and Potter</a> for the next generation.`,
+  ] },
 ];
 ---
 <Base title="About Us" description="The Islamic Center for Human Excellence is the first Muslim community to establish a place of worship in Arkansas. Our mission, our story and our Resident Imam.">
@@ -42,10 +63,10 @@ const story = [
     </div>
   </section>
 
-  <section class="wrap sec split" aria-labelledby="story-h">
-    <div><h2 id="story-h" class="h2">Our story</h2><p style="margin-top:12px"><a href="/history/">Read the full history</a></p></div>
+  <section id="story" class="wrap sec split" aria-labelledby="story-h">
+    <h2 id="story-h" class="h2">Our story</h2>
     <ol class="steps story">
-      {story.map((s) => (<li><span class="k">{(s as any).draft ? <span class="draft">{s.k}</span> : s.k}</span><span class="d">{s.d}</span></li>))}
+      {story.map((s) => (<li><span class="k">{(s as any).draft ? <span class="draft">{s.k}</span> : s.k}</span><div class="d">{s.p.map((t) => <p set:html={t} />)}</div></li>))}
     </ol>
   </section>
 
@@ -80,7 +101,8 @@ const story = [
   .vtext, .serif { font-family: var(--serif); }
   .vtext { font-size: clamp(20px, 1.8vw, 24px); line-height: 1.45; max-width: 34em; }
   .mtext { font-size: clamp(18px, 1.6vw, 21px); line-height: 1.55; max-width: 44em; }
-  .story li { grid-template-columns: 110px minmax(0, 1fr); }
+  .story .d { display: flex; flex-direction: column; gap: 12px; max-width: 42em; }
+  .story li { grid-template-columns: 120px minmax(0, 1fr); }
   .imam-band { background: var(--tint); padding: clamp(56px, 7vw, 96px) 0; }
   .imam { display: grid; grid-template-columns: 440px minmax(0, 1fr); gap: clamp(32px, 5vw, 72px); align-items: start; }
   :global(.imam-photo) { width: 100%; aspect-ratio: 44 / 54; object-fit: cover; object-position: 50% 25%; background: #000; }
