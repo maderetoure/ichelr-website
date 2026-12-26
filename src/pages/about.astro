@@ -2,11 +2,21 @@
 import { Picture } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import { links, SHOW_DRAFTS } from '../data/site';
+import chicago from '../assets/art/story-chicago.svg';
+import quran from '../assets/art/story-quran.svg';
+import theater from '../assets/art/story-theater.svg';
+import newMasjid from '../assets/art/story-new-masjid.svg';
 import building from '../assets/ICHE-1717-wright-ave.jpg';
 import imam from '../assets/imam-faruq-rasheed.jpg';
 
 const renamedYear: string | null = null; // ICHE to confirm
 // Approved history text. Keep the wording as is unless ICHE sends a change.
+const art: Record<string, { src: string; alt: string }> = {
+  'Late 1960s': { src: chicago.src, alt: 'Drawing of a bus on the road to Chicago at sunrise' },
+  '1975': { src: quran.src, alt: "Drawing of an open Qur'an on a wooden stand in front of a lit arch" },
+  '1979': { src: theater.src, alt: 'Drawing of the former movie theater at 1717 Wright Avenue' },
+  'Today': { src: newMasjid.src, alt: 'Drawing of the new masjid with its brick garden' },
+};
 const story = [
   { k: 'Late 1960s', p: [
     `In the late 1960s, a small group visited a Nation of Islam temple in Chicago. What they heard there started a community that still prays on Wright Avenue today.`,
@@ -66,7 +76,7 @@ const story = [
   <section class="wrap sec split" aria-labelledby="story-h">
     <h2 id="story-h" class="h2">Our <span class="it">story</span></h2>
     <ol class="steps story">
-      {story.map((s) => (<li><span class="k">{(s as any).draft ? <span class="draft">{s.k}</span> : s.k}</span><div class="d">{s.p.map((t) => <p set:html={t} />)}</div></li>))}
+      {story.map((s) => (<li><span class="k">{(s as any).draft ? <span class="draft">{s.k}</span> : s.k}</span><div class="d">{art[s.k] && <img src={art[s.k].src} alt={art[s.k].alt} width="480" height="320" loading="lazy" />}{s.p.map((t) => <p set:html={t} />)}</div></li>))}
     </ol>
   </section>
 
@@ -101,7 +111,8 @@ const story = [
   .vision { display: flex; flex-direction: column; gap: 14px; }
   .vtext { font-size: clamp(22px, 2vw, 26px); line-height: 1.4; color: var(--blue); }
   .story .d { display: flex; flex-direction: column; gap: 12px; max-width: 42em; }
-  .story li { grid-template-columns: 140px minmax(0, 1fr); }
+  .story img { width: 100%; height: auto; border-radius: var(--r); margin-bottom: 8px; }
+  .story li { align-items: start; grid-template-columns: 140px minmax(0, 1fr); }
   .imam-band { background: var(--tint); padding: clamp(56px, 7vw, 96px) 0; }
   .imam { display: grid; grid-template-columns: 440px minmax(0, 1fr); gap: clamp(32px, 5vw, 72px); align-items: start; }
   :global(.imam-photo) { width: 100%; aspect-ratio: 44 / 54; object-fit: cover; object-position: 50% 25%; border-radius: 8px; background: #000; }

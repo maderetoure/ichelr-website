@@ -1,27 +1,31 @@
 ---
+import type { ImageMetadata } from 'astro';
 import Base from '../layouts/Base.astro';
 import { prayer, org, SHOW_DRAFTS } from '../data/site';
 
 // confirmed: false hides a service on the live site until ICHE confirms it.
-type Svc = { title: string; text: string; meta: string; href: string; cta: string; confirmed: boolean };
+const files = import.meta.glob<{ default: ImageMetadata }>('../assets/art/services/*.svg', { eager: true });
+const art = (name: string) => files[`../assets/art/services/${name}.svg`].default.src;
+
+type Svc = { art: string; title: string; text: string; meta: string; href: string; cta: string; confirmed: boolean };
 const groups: { id: string; title: string; intro: string; items: Svc[] }[] = [
   { id: 'worship', title: 'Worship and learning', intro: 'Prayer and learning are at the heart of ICHE, and everyone is welcome.', items: [
-    { title: 'Five daily prayers', text: 'The five daily salah are held in congregation at 1717 Wright Avenue.', meta: 'Daily · Fajr to Isha', href: '/visit/', cta: 'See prayer times', confirmed: true },
-    { title: 'Jumuah', text: `Friday congregational prayer with a khutbah by ${org.imamShort}.`, meta: `Fridays · ${prayer.jumuah}, year-round`, href: '/visit/', cta: 'Plan your visit', confirmed: true },
-    { title: 'Sunday Taaleem', text: 'Weekly Islamic learning for adults, open to all.', meta: `Sundays · ${prayer.taaleem}, year-round`, href: '/visit/', cta: 'Plan your visit', confirmed: true },
-    { title: 'Ramadan and Eid', text: 'Taraweeh prayers, community iftars and Eid prayer during the blessed month.', meta: 'Schedule posted before Ramadan', href: '/visit/#contact', cta: 'Ask about this', confirmed: true },
-    { title: 'Quran classes', text: 'Learning to read and understand the Quran, for adults and young people.', meta: 'Days and times to come', href: '/visit/#contact', cta: 'Ask about this', confirmed: true },
-    { title: 'Youth and families', text: 'Programs that help young Muslims and families grow in faith together.', meta: 'Days and times to come', href: '/visit/#contact', cta: 'Ask about this', confirmed: true },
+    { art: 'daily-prayers', title: 'Five daily prayers', text: 'The five daily salah are held in congregation at 1717 Wright Avenue.', meta: 'Daily · Fajr to Isha', href: '/visit/', cta: 'See prayer times', confirmed: true },
+    { art: 'jumuah', title: 'Jumuah', text: `Friday congregational prayer with a khutbah by ${org.imamShort}.`, meta: `Fridays · ${prayer.jumuah}, year-round`, href: '/visit/', cta: 'Plan your visit', confirmed: true },
+    { art: 'taaleem', title: 'Sunday Taaleem', text: 'Weekly Islamic learning for adults, open to all.', meta: `Sundays · ${prayer.taaleem}, year-round`, href: '/visit/', cta: 'Plan your visit', confirmed: true },
+    { art: 'ramadan-eid', title: 'Ramadan and Eid', text: 'Taraweeh prayers, community iftars and Eid prayer during the blessed month.', meta: 'Schedule posted before Ramadan', href: '/visit/#contact', cta: 'Ask about this', confirmed: true },
+    { art: 'quran-classes', title: 'Quran classes', text: 'Learning to read and understand the Quran, for adults and young people.', meta: 'Days and times to come', href: '/visit/#contact', cta: 'Ask about this', confirmed: true },
+    { art: 'youth-families', title: 'Youth and families', text: 'Programs that help young Muslims and families grow in faith together.', meta: 'Days and times to come', href: '/visit/#contact', cta: 'Ask about this', confirmed: true },
   ] },
   { id: 'life', title: 'Life events and support', intro: 'The Imam and the community are here for the moments that matter most.', items: [
-    { title: 'Nikah (marriage)', text: 'Islamic marriage ceremonies officiated by the Imam, with guidance for the couple.', meta: 'By appointment', href: '/visit/#contact', cta: 'Request a nikah', confirmed: true },
-    { title: 'Janazah (funeral)', text: 'Funeral prayer and guidance for families arranging an Islamic burial.', meta: `Email ${org.email} or come to the masjid at prayer time`, href: `mailto:${org.email}?subject=Janazah%20-%20urgent`, cta: 'Email us now', confirmed: true },
-    { title: 'Counseling with the Imam', text: `Confidential religious and family guidance from ${org.imamShort}.`, meta: 'By appointment', href: '/visit/#contact', cta: 'Request a meeting', confirmed: true },
+    { art: 'nikah', title: 'Nikah (marriage)', text: 'Islamic marriage ceremonies officiated by the Imam, with guidance for the couple.', meta: 'By appointment', href: '/visit/#contact', cta: 'Request a nikah', confirmed: true },
+    { art: 'janazah', title: 'Janazah (funeral)', text: 'Funeral prayer and guidance for families arranging an Islamic burial.', meta: `Email ${org.email} or come to the masjid at prayer time`, href: `mailto:${org.email}?subject=Janazah%20-%20urgent`, cta: 'Email us now', confirmed: true },
+    { art: 'counseling', title: 'Counseling with the Imam', text: `Confidential religious and family guidance from ${org.imamShort}.`, meta: 'By appointment', href: '/visit/#contact', cta: 'Request a meeting', confirmed: true },
   ] },
   { id: 'community', title: 'Community and visitors', intro: 'Our doors are open to neighbors, schools, churches and anyone curious about Islam.', items: [
-    { title: 'Embracing Islam (shahada)', text: 'For anyone ready to embrace Islam, with support from the Imam and community afterwards.', meta: 'Any time · ask at the masjid', href: '/visit/#contact', cta: 'Talk with the Imam', confirmed: true },
-    { title: 'Masjid visits and tours', text: 'Groups from schools, churches and organizations are welcome to visit and ask questions.', meta: 'By appointment', href: '/visit/#contact', cta: 'Request a visit', confirmed: true },
-    { title: 'Volunteering', text: 'Help with events, the new masjid campaign and community service.', meta: 'Ongoing', href: '/visit/#contact', cta: 'Volunteer with us', confirmed: true },
+    { art: 'shahada', title: 'Embracing Islam (shahada)', text: 'For anyone ready to embrace Islam, with support from the Imam and community afterwards.', meta: 'Any time · ask at the masjid', href: '/visit/#contact', cta: 'Talk with the Imam', confirmed: true },
+    { art: 'visits', title: 'Masjid visits and tours', text: 'Groups from schools, churches and organizations are welcome to visit and ask questions.', meta: 'By appointment', href: '/visit/#contact', cta: 'Request a visit', confirmed: true },
+    { art: 'volunteering', title: 'Volunteering', text: 'Help with events, the new masjid campaign and community service.', meta: 'Ongoing', href: '/visit/#contact', cta: 'Volunteer with us', confirmed: true },
   ] },
 ];
 const shown = groups.map((g) => ({ ...g, items: g.items.filter((i) => i.confirmed || SHOW_DRAFTS) })).filter((g) => g.items.length);
@@ -48,7 +52,7 @@ const shown = groups.map((g) => ({ ...g, items: g.items.filter((i) => i.confirme
       <div class="cols-3">
         {g.items.map((s) => (
           <article class="card">
-            <svg width="30" height="30" viewBox="0 0 100 100" aria-hidden="true"><polygon points="96,50 81.3,63 82.5,82.5 63,81.3 50,96 37,81.3 17.5,82.5 18.7,63 4,50 18.7,37 17.5,17.5 37,18.7 50,4 63,18.7 82.5,17.5 81.3,37" fill="none" stroke="#1D3D79" stroke-width="7" /></svg>
+            <img class="art" src={art(s.art)} width="84" height="84" alt="" loading="lazy" />
             <h3 class="h3">{s.title}</h3>
             <p class="body" style="flex:1">{s.text}</p>
             <p class="meta">{s.meta}</p>
@@ -72,6 +76,7 @@ const shown = groups.map((g) => ({ ...g, items: g.items.filter((i) => i.confirme
 </Base>
 
 <style>
+  .art { width: 84px; height: 84px; margin-left: -6px; }
   .hero { padding-top: clamp(40px, 5vw, 64px); display: grid; grid-template-columns: minmax(0, 1fr) 420px; gap: clamp(32px, 5vw, 72px); align-items: end; }
   .hero-text { display: flex; flex-direction: column; gap: 26px; }
   .jump { display: flex; flex-direction: column; gap: 12px; }

@@ -1,0 +1,32 @@
+---
+// Today's five prayer times, each over the color of its sky. PrayerScript keeps the times current.
+import sky from '../assets/art/prayer-sky.svg';
+interface Props { times: Record<string, string> }
+const { times } = Astro.props;
+---
+<div class="sky">
+  <img src={sky.src} width="1200" height="330" alt="" />
+  <dl>
+    {Object.entries(times).map(([name, begins]) => (<div><dt>{name}</dt><dd data-prayer={name}>{begins}</dd></div>))}
+  </dl>
+</div>
+
+<style>
+  .sky { position: relative; color: #fff; border-radius: var(--r) var(--r) 0 0; overflow: hidden; }
+  img { display: block; width: 100%; height: clamp(250px, 27vw, 340px); }
+  dl { position: absolute; inset: 0; margin: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  dl div { padding: 22px 8px 0 clamp(14px, 2vw, 26px); text-shadow: 0 1px 5px rgba(10, 26, 62, .7); }
+  dt { font-size: 16px; font-weight: 600; }
+  dd { margin: 0; font-size: clamp(19px, 2.3vw, 30px); line-height: 1.25; font-weight: 600; white-space: nowrap; }
+  @media (max-width: 700px) {
+    img { display: none; }
+    dl { position: static; grid-template-columns: 1fr; }
+    dl div { display: flex; justify-content: space-between; align-items: baseline; padding: 14px 20px; }
+    dt { font-size: 17px; }
+    dl div:nth-child(1) { background: linear-gradient(90deg, #22315F, #A65F50); }
+    dl div:nth-child(2) { background: linear-gradient(90deg, #22588F, #3A78B2); }
+    dl div:nth-child(3) { background: linear-gradient(90deg, #35628A, #8E6A24); }
+    dl div:nth-child(4) { background: linear-gradient(90deg, #4E4A86, #B85A26); }
+    dl div:nth-child(5) { background: linear-gradient(90deg, #0A1A3E, #2A3C74); }
+  }
+</style>

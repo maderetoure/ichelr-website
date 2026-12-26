@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import PrayerSky from '../components/PrayerSky.astro';
 import PrayerScript from '../components/PrayerScript.astro';
 import { org, prayer, SHOW_DRAFTS } from '../data/site';
 import { prayerDay } from '../data/prayer-times';
@@ -23,12 +24,13 @@ const mapLink = `https://www.google.com/maps/search/?api=1&query=${encodeURIComp
     </div>
   </section>
 
-  <section class="wrap sec times" aria-labelledby="pt-h">
-    <div>
-      <div class="pt-top">
-        <h2 id="pt-h" class="h2">Prayer <span class="it">times</span></h2>
-        <p class="small"><span data-prayer-date>{today.date}</span></p>
-      </div>
+  <section class="wrap sec" aria-labelledby="pt-h">
+    <div class="pt-top">
+      <h2 id="pt-h" class="h2">Prayer <span class="it">times</span></h2>
+      <p class="small"><span data-prayer-date>{today.date}</span></p>
+    </div>
+    <div class="skybox"><PrayerSky times={today.times} /></div>
+    {showIqamah && (
       <table class="pt">
         <thead><tr><th scope="col">Salah</th><th scope="col">Begins</th>{showIqamah && <th scope="col">Iqamah</th>}</tr></thead>
         <tbody>
@@ -36,8 +38,8 @@ const mapLink = `https://www.google.com/maps/search/?api=1&query=${encodeURIComp
           <tr><th scope="row">Jumuah</th>{showIqamah ? <><td>Fridays</td><td class="iq">{prayer.jumuah}</td></> : <td>Fridays, {prayer.jumuah}</td>}</tr>
         </tbody>
       </table>
-      <p class="small" style="margin-top:14px">Start times are calculated daily for Little Rock (ISNA method).{!showIqamah && <> Congregational prayer (iqamah) is held after the start time. <a href="#contact">Contact us</a> for the current iqamah times.</>}</p>
-    </div>
+    )}
+    <p class="small" style="margin-top:14px">Start times are calculated daily for Little Rock (ISNA method).{!showIqamah && <> Congregational prayer (iqamah) is held after the start time. <a href="#contact">Contact us</a> for the current iqamah times.</>}</p>
     <div class="side">
       <div class="card">
         <h3 class="h3">Sunday Taaleem</h3>
@@ -113,14 +115,14 @@ const mapLink = `https://www.google.com/maps/search/?api=1&query=${encodeURIComp
   .hero-text { display: flex; flex-direction: column; gap: 26px; }
   .jumuah { background: var(--navy); color: #fff; border-radius: var(--r); padding: 32px 36px; display: flex; flex-direction: column; gap: 6px; }
   .jt { font-size: 56px; font-weight: 600; line-height: 1.05; }
-  .times { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 32px; align-items: start; }
+  .skybox { border-radius: var(--r); overflow: hidden; }
   .pt-top { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; }
-  .pt { width: 100%; border-collapse: collapse; font-size: 18px; border-top: 1px solid var(--blue); }
+  .pt { margin-top: 32px; width: 100%; border-collapse: collapse; font-size: 18px; border-top: 1px solid var(--blue); }
   .pt th, .pt td { text-align: left; padding: 14px 12px 14px 0; border-bottom: 1px solid var(--line); }
   .pt thead th { font-size: 14px; color: var(--muted); font-weight: 500; }
   .pt tbody th { font-weight: 600; }
   .pt .iq { font-weight: 600; color: var(--blue); }
-  .side { display: flex; flex-direction: column; gap: 24px; }
+  .side { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 32px; }
   .contact { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: start; }
   .find { display: flex; flex-direction: column; gap: 24px; }
   .map { width: 100%; height: 280px; border: 0; border-radius: var(--r); background: var(--tint); }
@@ -130,5 +132,5 @@ const mapLink = `https://www.google.com/maps/search/?api=1&query=${encodeURIComp
   .form input:focus, .form select:focus, .form textarea:focus { outline: 3px solid var(--gold); outline-offset: 1px; border-color: var(--blue); }
   .form .btn { align-self: flex-start; }
   .hp { position: absolute; left: -9999px; }
-  @media (max-width: 900px) { .hero, .times, .contact { grid-template-columns: 1fr; } }
+  @media (max-width: 900px) { .hero, .side, .contact { grid-template-columns: 1fr; } }
 </style>
