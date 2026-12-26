@@ -4,7 +4,7 @@ import Base from '../layouts/Base.astro';
 import Brick from '../components/Brick.astro';
 import Progress from '../components/Progress.astro';
 import Monthly from '../components/Monthly.astro';
-import PrayerSky from '../components/PrayerSky.astro';
+import PrayerSun from '../components/PrayerSun.astro';
 import PrayerScript from '../components/PrayerScript.astro';
 import { links, fund, prayer, dinner, org } from '../data/site';
 import { prayerDay } from '../data/prayer-times';
@@ -67,10 +67,10 @@ const today = prayerDay();
         <p class="small">Start times · <span data-prayer-date>{today.date}</span></p>
         <a class="link-arrow" href="/visit/">Full schedule</a>
       </div>
-      <PrayerSky times={today.times} />
+      <PrayerSun times={today.times} />
       <div class="jumuah">
         <Image src={imam} width={120} height={120} format="webp" alt="" class="jm-photo" />
-        <div><p class="small" style="color:#C9D4EA">Jumuah · every Friday</p><p class="jm-time">{prayer.jumuah}</p><p class="small" style="color:#C9D4EA">Khutbah: {org.imamShort}</p></div>
+        <div><p class="small">Jumuah · every Friday</p><p class="jm-time">{prayer.jumuah}</p><p class="small">Khutbah: {org.imamShort}</p></div>
       </div>
     </div>
   </section>
@@ -193,13 +193,13 @@ const today = prayerDay();
   @media (max-width: 900px) { .progress { grid-template-columns: 1fr; } }
 
   .prayer { border-radius: var(--r); overflow: hidden; }
+  .prayer :global(dl) { border-radius: var(--r) var(--r) 0 0; overflow: hidden; }
   .pt-head { padding: 0 0 18px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 20px; background: #fff; }
   .pt-head .link-arrow { margin-left: auto; }
   .pt-title { font-size: 24px; font-weight: 600; color: var(--ink); }
-  /* Same color as the ground in the drawing, so the two read as one picture */
-  .jumuah { background: #0A1A3E; color: #fff; display: flex; gap: 16px; align-items: center; padding: 18px 26px 24px; }
+  .jumuah { background: var(--tint); display: flex; gap: 16px; align-items: center; padding: 16px 24px; }
   .jumuah :global(.jm-photo) { width: 60px; height: 60px; border-radius: 50%; object-fit: cover; object-position: 50% 30%; border: 2px solid #fff; flex: none; }
-  .jm-time { font-size: 28px; font-weight: 600; line-height: 1.1; }
+  .jm-time { font-size: 24px; font-weight: 600; line-height: 1.2; color: var(--blue); }
 
   .bleed { position: relative; min-height: 640px; display: flex; align-items: flex-end; overflow: hidden; }
   .bleed :global(.bleed-img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 40% 45%; }
