@@ -1,1 +1,10 @@
 /history/*  /about/  301
+# Links from the old Wix site
+/blank-2 /about/ 301
+/blank-3 /dinner/ 301
+/blank-4 /services/ 301
+/blank-5 /donate/ 301
+/blank-6 /visit/#contact 301
+/blog / 301
+/faculties / 301
+/faculties/* / 301
