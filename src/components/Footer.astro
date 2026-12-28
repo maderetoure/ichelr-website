@@ -42,5 +42,6 @@ import { org } from '../data/site';
   .nw { white-space: nowrap; }
   .copy { font-size: 14px; color: var(--muted); padding-bottom: 40px; }
   @media (max-width: 960px) { .ft { grid-template-columns: 1fr 1fr; } .brand { grid-column: 1 / -1; } }
-  @media (max-width: 520px) { .ft { grid-template-columns: 1fr; } .brand img { width: 240px; height: 76px; } .tag { font-size: 26px; } }
+  @media (max-width: 760px) { nav { gap: 0; } nav a { display: flex; align-items: center; min-height: 44px; } }
+  @media (max-width: 520px) { .ft { gap: 28px 20px; } address { grid-column: 1 / -1; } .brand img { width: 240px; height: 76px; } .tag { font-size: 26px; } }
 </style>

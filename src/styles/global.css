@@ -113,7 +113,7 @@ p { margin: 0; }
 .deflist dt, .deflist dd { margin: 0; padding: 14px 0; border-bottom: 1px solid var(--line); }
 .deflist dt { color: var(--muted); font-size: 15px; }
 .deflist dd { font-weight: 600; }
-@media (max-width: 560px) { .deflist { grid-template-columns: 1fr; } .deflist dt { border-bottom: 0; padding-bottom: 0; } }
+@media (max-width: 560px) { .deflist { grid-template-columns: 122px minmax(0, 1fr); } .deflist dd { overflow-wrap: anywhere; } }
 
 /* Steps / timeline lists */
 .steps { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--blue); }
@@ -150,3 +150,8 @@ figcaption { font-size: 14px; color: var(--muted); margin-top: 12px; }
 }
 @media (prefers-reduced-motion: reduce) { .givebar { transition: none; } }
 @media print { .givebar, .site-header nav, .announce { display: none !important; } }
+
+/* Phones: easier taps and tidier line breaks */
+@media (max-width: 760px) {
+  .link-arrow { display: inline-flex; align-items: center; min-height: 44px; margin-block: -8px; }
+}
