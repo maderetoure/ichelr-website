@@ -11,7 +11,7 @@ const options = [
   { name: 'Give once', price: 'Any amount', text: 'Your gift goes to the building fund for the new masjid.', cta: 'Donate now', href: links.donate, track: 'donate', img: arrival, alt: "Architect's picture of the new masjid seen from the parking lot" },
   { name: 'Give every month', price: 'Any amount', text: 'A steady gift keeps construction moving. Choose Monthly on the form.', cta: 'Give monthly', href: links.donate, track: 'donate', img: foundation, alt: 'The concrete foundation of the new masjid' },
   { name: 'Sponsor a brick', price: bricks.price, text: "Your family's name, or a loved one's, engraved on a brick in the garden beside the new masjid. You can pay in installments.", cta: 'Sponsor a brick', href: '/bricks/', track: 'bricks' },
-  { name: 'Come to the dinner', price: '$1,000 a seat', text: `${dinner.title}: ${dinner.date}, North Little Rock. Family seat $150, table $10,000.`, cta: 'Reserve a seat', href: '/dinner/', track: 'dinner', img: flyer, alt: `${dinner.title} flyer`, flyer: true, until: dinner.isoStart.slice(0, 10) },
+  { name: 'Come to the 100 Men/Imams Dinner', price: '$1,000 a seat', text: `${dinner.date}, North Little Rock. Family seat $150, table $10,000.`, cta: 'Reserve a seat', href: '/dinner/', track: 'dinner', img: flyer, alt: `${dinner.title} flyer`, flyer: true, until: dinner.isoStart.slice(0, 10) },
 ];
 const pic = { widths: [480, 960, 1400], sizes: '(max-width: 900px) 100vw, 50vw', formats: ['webp' as const], loading: 'lazy' as const };
 ---
@@ -48,7 +48,7 @@ const pic = { widths: [480, 960, 1400], sizes: '(max-width: 900px) 100vw, 50vw',
   summary { display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; gap: 16px; align-items: center; padding: 18px 0; cursor: pointer; list-style: none; }
   summary::-webkit-details-marker { display: none; }
   .dot { width: 24px; height: 24px; border: 2px solid rgba(255, 255, 255, .7); border-radius: 50%; }
-  .name { font: 600 clamp(28px, 2.6vw, 38px)/1.05 var(--display); }
+  .name { font: 600 clamp(28px, 2.6vw, 38px)/1.05 var(--display); text-wrap: balance; }
   .amt { font-size: 21px; font-weight: 600; color: #fff; white-space: nowrap; }
   summary:hover .name { color: #F2B632; }
   details[open] summary { cursor: default; padding-bottom: 8px; }
