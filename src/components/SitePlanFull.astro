@@ -1,5 +1,6 @@
 ---
 // The whole preliminary plat (src/assets/site-plan.png) redrawn as a clean blueprint: every lot, street and building, no survey text.
+// Street names are ICHE's: Potter Street runs beside the masjid, and the cul-de-sac (Potter Street on the 2020 plat) is WD Mohammed Way.
 // Wide screens get it turned on its side so it runs across the page; phones get it upright. Labels stay level in both.
 import { HALF, STALLS, LOT, TREES, LOWER, MASJID } from '../data/site-plan';
 const PROPERTY = 'M42 480V72H792V1327H42V1175M42 640V1000M167 72V272H792M292 72V272M417 72V272M542 72V272M667 72V272M242 272V480M42 397H76M197 397H242M242 640V848M42 723H242M42 848H792M167 848V1047M292 848V1047M417 848V1047M542 848V1012M167 1127V1327M292 1127V1327M417 1127V1327M542 1162V1327M792 848L628 1030M651 1087H792M628 1144L792 1327';
@@ -10,7 +11,7 @@ const nums: number[][] = [[1, 730, 172], [2, 604, 172], [3, 480, 172], [4, 354, 
 const words: { t: string[]; x: number; y: number }[] = [
   { t: ['Park'], x: 104, y: 150 }, { t: ['Education', 'building'], x: 433, y: 502 }, { t: ['Mosque'], x: 628, y: 562 },
 ];
-const views = [{ name: 'upright', turned: false, box: '0 0 800 1348' }, { name: 'turned', turned: true, box: '0 0 1348 800' }];
+const views = [{ name: 'upright', turned: false, box: '-42 0 842 1348' }, { name: 'turned', turned: true, box: '0 0 1348 842' }];
 const label = 'Full site plan at 40th and Potter: the new masjid in gold with its parking beside a park, the education building, playground and a larger mosque in the middle, and numbered lots around them';
 ---
 {views.map(({ name, turned, box }) => {
@@ -39,8 +40,8 @@ const label = 'Full site plan at 40th and Potter: the new masjid in gold with it
         <g font-size={turned ? 25 : 27}>
           {words.map((w) => w.t.map((t, i) => <text {...at(w.x, w.y)} dy={`${.35 + (i - (w.t.length - 1) / 2) * 1.05}em`}>{t}</text>))}
           {turned
-            ? <><text x="334" y="588">New masjid</text><text transform="translate(622 367) rotate(-90)" dy=".35em">Playground</text><text transform="translate(22 400) rotate(-90)" dy=".35em">40th Street</text><text transform="translate(1087 560) rotate(-90)" dy=".35em">Potter Street</text></>
-            : <><text x="433" y="622" dy=".35em">Playground</text><text x="182" y="300" text-anchor="start">New</text><text x="182" y="328" text-anchor="start" dx="8">masjid</text><text x="405" y="24" dy=".35em">40th Street</text><text x="250" y="1087" dy=".35em">Potter Street</text></>}
+            ? <><text x="334" y="588">New masjid</text><text transform="translate(622 367) rotate(-90)" dy=".35em">Playground</text><text transform="translate(22 400) rotate(-90)" dy=".35em">40th Street</text><text x="780" y="812" dy=".35em">Potter Street</text><text transform="translate(1087 560) rotate(-90)" dy=".35em">WD Mohammed Way</text></>
+            : <><text x="433" y="622" dy=".35em">Playground</text><text x="182" y="300" text-anchor="start">New</text><text x="182" y="328" text-anchor="start" dx="8">masjid</text><text x="405" y="24" dy=".35em">40th Street</text><text transform="translate(-13 760) rotate(-90)" dy=".35em">Potter Street</text><text x="270" y="1087" dy=".35em">WD Mohammed Way</text></>}
         </g>
       </g>
     </svg>
