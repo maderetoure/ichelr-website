@@ -66,10 +66,10 @@ const orgLd = {
       <slot />
     </main>
     <Footer />
-    <div class="givebar" aria-label="Give">
+    {path !== links.donate && <div class="givebar" aria-label="Give">
       <a class="btn fill" href={links.donate} data-track="donate" data-track-place="mobile-bar">Donate</a>
       <a class="btn" href="/bricks/">Sponsor a brick</a>
-    </div>
+    </div>}
     <script>
       // Phone give bar appears once the visitor scrolls past the top of the page (on the homepage, past the drawing).
       const gb = document.querySelector('.givebar');
@@ -78,7 +78,7 @@ const orgLd = {
       // Counts clicks on giving links. Completed gifts are counted in Zeffy, not here.
       document.addEventListener('click', (e) => {
         const a = (e.target as HTMLElement).closest('a');
-        if (!a || !a.href.includes('zeffy.com')) return;
+        if (!a || !(a.dataset.track || a.href.includes('zeffy.com'))) return;
         const type = a.dataset.track || (a.href.includes('bricks') ? 'bricks' : a.href.includes('dinner') ? 'dinner' : 'donate');
         const props = { type, place: a.dataset.trackPlace || 'page', page: location.pathname };
         const w = window as any;

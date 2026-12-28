@@ -18,7 +18,9 @@ export const org = {
 };
 
 export const links = {
-  donate: 'https://www.zeffy.com/en-US/donation-form/donate-for-new-masjid',
+  donate: '/donate/', // every Donate button; the Zeffy form is shown on that page
+  donateForm: 'https://www.zeffy.com/embed/donation-form/donate-for-new-masjid', // the address inside Zeffy's embed code
+  donateZeffy: 'https://www.zeffy.com/en-US/donation-form/donate-for-new-masjid', // backup link if the form does not show
   bricks: 'https://www.zeffy.com/en-US/ticketing/personalized-engraded-bricks',
   dinner: 'https://www.zeffy.com/en-US/ticketing/the-100-muslim-menimams-new-masjid-fundraising-dinner',
 };

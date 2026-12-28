@@ -2,6 +2,7 @@
 import { nav, links } from '../data/site';
 interface Props { overlay?: boolean; current?: string }
 const { overlay = false, current = '' } = Astro.props;
+const donate = current === links.donate ? '#form' : links.donate; // on the Donate page, do not reload a half-filled form
 const logo = overlay ? '/brand/ICHE_Primary_White_Gold.svg' : '/brand/ICHE_Primary.svg';
 ---
 <header class:list={['site-header', { overlay }]}>
@@ -14,7 +15,7 @@ const logo = overlay ? '/brand/ICHE_Primary_White_Gold.svg' : '/brand/ICHE_Prima
     </nav>
     <div class="actions">
       <a class:list={['btn contact', overlay ? 'ghost-white' : '']} href="/visit/#contact">Contact</a>
-      <a class="btn fill" href={links.donate} data-track="donate" data-track-place="header">Donate</a>
+      <a class="btn fill" href={donate} data-track="donate" data-track-place="header">Donate</a>
     </div>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu">
       <span class="sr-only">Menu</span>
@@ -25,7 +26,7 @@ const logo = overlay ? '/brand/ICHE_Primary_White_Gold.svg' : '/brand/ICHE_Prima
     <nav aria-label="Mobile" class="wrap">
       {nav.map((n) => (<a href={n.href} aria-current={current === n.href ? 'page' : undefined}>{n.label}</a>))}
       <a href="/visit/#contact">Contact</a>
-      <a class="btn fill lg" href={links.donate} data-track="donate" data-track-place="mobile-menu">Donate to build the masjid</a>
+      <a class="btn fill lg" href={donate} data-track="donate" data-track-place="mobile-menu">Donate to build the masjid</a>
     </nav>
   </div>
 </header>

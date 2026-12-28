@@ -1,0 +1,37 @@
+---
+import Base from '../layouts/Base.astro';
+import Progress from '../components/Progress.astro';
+import { fund, links, org } from '../data/site';
+---
+<Base title="Donate" description="Give to the ICHE building fund, once or every month, and help build a new masjid at 40th and Potter in Little Rock.">
+  <section class="wrap give">
+    <div class="about">
+      <h1 class="h1">Donate to build the masjid</h1>
+      <p class="lead">Every gift goes to the building fund for the new masjid at 40th and Potter. Give once, or choose Monthly on the form.</p>
+      <div class="so-far">
+        <p><b>{fund.raisedLabel}</b> raised of ${fund.goal.toLocaleString('en-US')}</p>
+        <Progress />
+      </div>
+      <p class="small">Zeffy processes the payment securely and emails your tax receipt. {org.name} is a {org.status}.</p>
+    </div>
+    <div class="form" id="form">
+      <iframe src={links.donateForm} title="Donation form for the new masjid, by Zeffy" allow="payment"></iframe>
+      <p class="small">Form not showing? <a href={links.donateZeffy} data-track="donate" data-track-place="donate-page-backup">Give on Zeffy instead</a></p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .give { padding-top: clamp(32px, 5vw, 72px); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 5vw, 80px); align-items: start; }
+  .about { display: flex; flex-direction: column; gap: 22px; position: sticky; top: 32px; }
+  .so-far { border-top: 1px solid var(--line); padding-top: 20px; }
+  .so-far p { margin-bottom: 12px; }
+  .so-far b { font: 600 38px/1 var(--display); color: var(--blue); }
+  .form { scroll-margin-top: 16px; }
+  iframe { display: block; width: 100%; height: 1000px; border: 1px solid var(--line); border-radius: var(--r); background: var(--tint); }
+  .form p { margin-top: 12px; }
+  @media (max-width: 900px) {
+    .give { grid-template-columns: minmax(0, 1fr); }
+    .about { position: static; gap: 16px; }
+  }
+</style>
