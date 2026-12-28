@@ -50,7 +50,10 @@ const pic = { widths: [480, 960, 1400], sizes: '(max-width: 900px) 100vw, 50vw',
   .dot { width: 24px; height: 24px; border: 2px solid rgba(255, 255, 255, .7); border-radius: 50%; }
   .name { font: 600 clamp(28px, 2.6vw, 38px)/1.05 var(--display); text-wrap: balance; }
   .amt { font-size: 21px; font-weight: 600; color: #fff; white-space: nowrap; }
+  .name, .dot { transition: color .2s, border-color .2s, translate .25s; }
   summary:hover .name { color: #F2B632; }
+  summary:hover .dot { border-color: #F2B632; }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) { details:not([open]) summary:hover .name { translate: 6px 0; } }
   details[open] summary { cursor: default; padding-bottom: 8px; }
   details[open] .name, details[open] .amt { color: #F2B632; }
   details[open] .dot { border: 7px solid #F2B632; background: var(--navy); }

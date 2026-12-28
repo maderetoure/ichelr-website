@@ -32,6 +32,8 @@ import { bricks, dinner, fund, org } from '../data/site';
   .also b { font: 600 23px/1.1 var(--display); }
   .also span { white-space: nowrap; font-weight: 600; color: var(--blue); }
   .also span::after { content: '\203A'; margin-left: 10px; font-size: 22px; line-height: 1; }
+  .also span::after { display: inline-block; transition: translate .2s; }
+  .also a:hover span::after { translate: 5px 0; }
   .also a:hover b { text-decoration: underline; text-underline-offset: 4px; }
   .so-far p { margin-bottom: 12px; }
   .so-far b { font: 600 38px/1 var(--display); color: var(--blue); }

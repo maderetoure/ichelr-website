@@ -1,0 +1,30 @@
+/* Motion, kept quiet. Everything here is skipped for visitors who ask their device for less motion. */
+
+/* Hover: only things that can be clicked respond */
+.btn { transition: background-color .2s, border-color .2s, color .2s, box-shadow .2s, transform .2s; }
+.btn:active { transform: scale(.98); }
+main a:not(.btn), footer a { transition: color .2s, text-decoration-color .2s; }
+@media (hover: hover) {
+  .btn:hover { box-shadow: 0 6px 16px rgba(0, 20, 60, .2); }
+  main a:not(.btn):hover { text-decoration-color: var(--gold); }
+  .card { transition: border-color .2s, box-shadow .2s; }
+  .card:has(a):hover { border-color: var(--blue); box-shadow: 0 8px 24px rgba(0, 31, 82, .1); }
+  .faq summary { transition: color .2s; }
+  .faq summary:hover { color: var(--blue); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Sections ease in once, the first time they are reached (see components/Motion.astro) */
+  .ease { opacity: 0; translate: 0 22px; }
+  .ease.in { opacity: 1; translate: none; transition: opacity .6s var(--late, 0s) ease-out, translate .7s var(--late, 0s) cubic-bezier(.2, .7, .2, 1); }
+
+  /* Progress bars fill when they come into view */
+  .bar > span { transform-origin: left; transition: transform 1.1s .2s cubic-bezier(.3, 0, .2, 1); }
+  .bar.wait > span { transform: scaleX(0); transition: none; }
+
+  /* Questions open smoothly where the browser can */
+  .faq { interpolate-size: allow-keywords; }
+  .faq details::details-content { block-size: 0; overflow: clip; transition: block-size .3s ease, content-visibility .3s allow-discrete; }
+  .faq details[open]::details-content { block-size: auto; }
+}
+@media print { .ease { opacity: 1; translate: none; } }

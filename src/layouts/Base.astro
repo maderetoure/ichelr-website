@@ -1,5 +1,7 @@
 ---
 import '../styles/global.css';
+import '../styles/motion.css';
+import Motion from '../components/Motion.astro';
 import TopBars from '../components/TopBars.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
@@ -38,6 +40,12 @@ const orgLd = {
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
+    <!-- From page to page: a short cross-fade. First in the page so it is known before anything is drawn. -->
+    <style is:inline>
+      @view-transition { navigation: auto; }
+      ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .28s; }
+      @media (prefers-reduced-motion: reduce) { ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; } }
+    </style>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     {noindex && <meta name="robots" content="noindex" />}
@@ -66,6 +74,7 @@ const orgLd = {
       <slot />
     </main>
     <Footer />
+    <Motion />
     {path !== links.donate && <div class="givebar" aria-label="Give">
       <a class="btn fill" href={links.donate} data-track="donate" data-track-place="mobile-bar">Donate</a>
       <a class="btn" href="/bricks/">Sponsor a brick</a>

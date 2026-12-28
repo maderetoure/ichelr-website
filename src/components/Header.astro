@@ -49,8 +49,8 @@ const logo = overlay ? '/brand/ICHE_Primary_White_Gold.svg' : '/brand/ICHE_Prima
   .logo img { width: 208px; height: 66px; }
   .links { display: flex; justify-content: flex-end; flex: 1; gap: clamp(20px, 2.1vw, 34px); font-size: clamp(16px, 1.25vw, 18px); font-weight: 500; }
   .links a { white-space: nowrap; }
-  .links a { color: var(--ink); text-decoration: none; }
-  .links a:hover, .links a[aria-current='page'] { color: var(--blue); text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px; }
+  .links a { color: var(--ink); text-decoration: none; padding-bottom: 5px; background: linear-gradient(currentColor, currentColor) 0 100% / 0 2px no-repeat; transition: background-size .25s ease, color .2s; }
+  .links a:hover, .links a[aria-current='page'] { color: var(--blue); background-size: 100% 2px; }
   .overlay .links a { color: #fff; text-shadow: 0 1px 8px rgba(0, 20, 54, .45); }
   .actions { display: flex; gap: 8px; }
   .actions .btn { min-height: 44px; }

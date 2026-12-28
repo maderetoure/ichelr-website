@@ -1,0 +1,27 @@
+---
+// Eases sections in the first time they are reached, and starts the bars that fill (.bar, [data-fill]).
+// Only touches what is still below the screen when the page opens, so nothing already visible moves, and without scripts everything simply shows.
+---
+<script>
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const below = (el: Element) => el.getBoundingClientRect().top > innerHeight * .95;
+    const seen = new IntersectionObserver((entries) => {
+      let n = 0;
+      entries.filter((e) => e.isIntersecting).forEach(({ target }) => {
+        const el = target as HTMLElement;
+        seen.unobserve(el);
+        el.classList.remove('wait');
+        if (!el.classList.contains('ease')) return;
+        el.style.setProperty('--late', `${Math.min(n++, 3) * .09}s`); // neighbors follow each other
+        el.classList.add('in');
+        setTimeout(() => { el.classList.remove('ease', 'in'); el.style.removeProperty('--late'); }, 1100);
+      });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    document.querySelectorAll('main > section').forEach((section) => {
+      const box = section.matches('.wrap, .board') ? section : section.querySelector(':scope > .wrap');
+      // Not the payment forms, and not the giving list: its picture is placed against the whole section
+      [...(box?.children ?? [])].filter((el) => !el.matches('script, .zform, .give .list') && below(el)).forEach((el) => { el.classList.add('ease'); seen.observe(el); });
+    });
+    document.querySelectorAll('main .bar, [data-fill]').forEach((el) => { if (below(el)) { el.classList.add('wait'); seen.observe(el); } });
+  }
+</script>
