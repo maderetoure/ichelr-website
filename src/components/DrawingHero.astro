@@ -1,11 +1,12 @@
 ---
 // Homepage opening: a line drawing of the masjid, filled in to the share of money raised.
+// On load the whole building draws itself in lines from the ground up, then the filled part rises.
 // Scrolling raises the walls, then brings the architect's full rendering into color.
 import { Picture } from 'astro:assets';
 import Header from './Header.astro';
 import front from '../assets/rendering-front.jpg';
 import { links, fund } from '../data/site';
-import { OUT, LAND, PLAN, GROUND, ROOF, TOP } from '../data/masjid-drawing';
+import { OUT, LAND, LINES, STONE, EDGES, GROUND, ROOF, TOP } from '../data/masjid-drawing';
 const poly = OUT.map(([x, y]) => `${(x / 24).toFixed(3)}% ${(y / 13.5).toFixed(3)}%`).join(',');
 const level = Math.round(GROUND - (GROUND - ROOF) * Math.min(1, fund.raised / fund.goal));
 const goal = `$${fund.goal.toLocaleString('en-US')}`;
@@ -18,10 +19,9 @@ const pic = { src: front, widths: [900, 1400, 2000, 2400], sizes: '(max-width: 6
       <div class="real"><Picture {...pic} alt="Architect's rendering of the new masjid, with a blue entrance, stone walls and a tall minaret" loading="eager" fetchpriority="high" /></div>
       <svg class="lines" viewBox="0 0 2400 1350" aria-hidden="true">
         <path class="land" d={LAND} />
-        <path class="stone" pathLength="1" d={PLAN.d} />
-        <path pathLength="1" d={PLAN.b} />
-        <path pathLength="1" d={PLAN.c} />
-        <path class="outline" pathLength="1" d={PLAN.a} />
+        {STONE.map((l) => <path class="stone" d={l.d} style={`--wait:${l.wait.toFixed(2)}s`} />)}
+        {LINES.map((l) => <path class:list={['ink', { down: l.down }]} pathLength="1" d={l.d} style={`--wait:${l.wait.toFixed(2)}s;--time:${l.time.toFixed(2)}s`} />)}
+        {EDGES.map((l) => <path class="ink outline" pathLength="1" d={l.d} style={`--wait:${l.wait}s;--time:${l.time}s`} />)}
       </svg>
       <div class="built" style={`clip-path:polygon(${poly})`}><Picture {...pic} alt="" loading="eager" /></div>
       <svg class="dims" viewBox="0 0 2400 1350" role="img" aria-label={`${fund.raisedLabel} raised of the ${goal} goal`}>
@@ -63,11 +63,14 @@ const pic = { src: front, widths: [900, 1400, 2000, 2400], sizes: '(max-width: 6
   const ease = (a: number, b: number, v: number) => { const k = Math.max(0, Math.min(1, (v - a) / (b - a))); return k * k * (3 - 2 * k); };
   const set = (name: string, v: number | string) => stage.style.setProperty(name, String(v));
   let queued = 0;
+  let hurried = false;
   const draw = () => {
     queued = 0;
     const at = track.getBoundingClientRect().top;
     stage.classList.toggle('tight', track.offsetTop > 90); // two or more bars above: less text on phones
     const p = Math.max(0, Math.min(1, -at / (track.offsetHeight - stage.offsetHeight || 1)));
+    // Scrolled before the opening finished: let it catch up quickly
+    if (p > .01 && !hurried) { hurried = true; stage.getAnimations({ subtree: true }).forEach((a) => a.updatePlaybackRate(5)); }
     const y = level - ease(.04, .5, p) * (level - roof) - ease(.44, .6, p) * (roof - top);
     set('--y', `${(y / 13.5).toFixed(2)}%`);
     set('--color', ease(.52, .8, p).toFixed(3));
@@ -84,7 +87,7 @@ const pic = { src: front, widths: [900, 1400, 2000, 2400], sizes: '(max-width: 6
 
 <style>
   .track { height: 280vh; }
-  .stage { --W: max(115vw, 178vh); position: sticky; top: 0; height: 100vh; min-height: 560px; overflow: hidden; color: #fff; background: var(--blue) linear-gradient(rgba(255, 255, 255, .07) 1px, transparent 1px) 0 0 / 40px 40px; }
+  .stage { --px: 1.45px; --W: max(115vw, 178vh); position: sticky; top: 0; height: 100vh; min-height: 560px; overflow: hidden; color: #fff; background: var(--blue) linear-gradient(rgba(255, 255, 255, .07) 1px, transparent 1px) 0 0 / 40px 40px; }
   @supports (height: 1svh) { .stage { --W: max(115vw, 178svh); height: 100svh; } }
   .stage::before { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(255, 255, 255, .07) 1px, transparent 1px) 0 0 / 40px 40px; }
   .stage::after { content: ''; position: absolute; inset: 0; z-index: 2; opacity: var(--color, 0); pointer-events: none; background: linear-gradient(rgba(0, 31, 82, .78), transparent 22%), linear-gradient(20deg, rgba(0, 31, 82, .96) 8%, rgba(0, 31, 82, .5) 34%, transparent 52%); }
@@ -94,10 +97,10 @@ const pic = { src: front, widths: [900, 1400, 2000, 2400], sizes: '(max-width: 6
   .real { opacity: var(--color, 0); }
   .built :global(img) { clip-path: inset(var(--y) 0 0 0); }
   .lines { opacity: calc(1 - var(--color, 0)); }
-  .lines path { fill: none; stroke: #fff; stroke-width: 1.5; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
-  .lines .outline { stroke-width: 2.4; }
-  .lines .stone { opacity: .5; stroke-width: 1; }
-  .lines .land { opacity: .26; stroke-width: 1.2; }
+  .lines path { fill: none; stroke: #fff; stroke-width: calc(1.5 * var(--px)); stroke-linejoin: round; } /* --px: about one screen pixel in the drawing's units */
+  .lines .outline { stroke-width: calc(2.4 * var(--px)); stroke-linecap: round; }
+  .lines .stone { opacity: .5; stroke-width: var(--px); }
+  .lines .land { opacity: .26; stroke-width: calc(1.2 * var(--px)); }
   .dims { opacity: var(--marks, 1); }
   .dims path { fill: none; stroke: var(--track); stroke-width: 1.6; }
   .dims .level { stroke: var(--gold); stroke-width: 4; stroke-dasharray: 14 9; }
@@ -123,7 +126,7 @@ const pic = { src: front, widths: [900, 1400, 2000, 2400], sizes: '(max-width: 6
   /* Phones and tablets: headline above the building, words and buttons below it */
   @media (max-width: 900px) {
     .track { height: 250vh; }
-    .stage { --W: max(245vw, 70vh); }
+    .stage { --px: 2.5px; --W: max(245vw, 70vh); }
     .stage::after { background: linear-gradient(transparent 58%, var(--navy) 80%); }
     .scene { left: calc(50vw - var(--W) * .506); top: auto; bottom: calc(9vh + var(--shift, 0px) * .6); }
     .real { -webkit-mask-image: linear-gradient(transparent, #000 100px); mask-image: linear-gradient(transparent, #000 100px); }
@@ -143,7 +146,7 @@ const pic = { src: front, widths: [900, 1400, 2000, 2400], sizes: '(max-width: 6
     .tight .scene { bottom: calc(9vh + var(--shift, 0px) * .3); }
   }
   @media (min-width: 600px) and (max-width: 900px) {
-    .stage { --W: max(170vw, 60vh); }
+    .stage { --px: 1.85px; --W: max(170vw, 60vh); }
     h1, .cap h2 { font-size: 92px; }
     .cap { font-size: 18px; }
     .note { font-size: 14px; }
@@ -158,15 +161,22 @@ const pic = { src: front, widths: [900, 1400, 2000, 2400], sizes: '(max-width: 6
     .cap h2 { font-size: 42px; }
   }
   @media (max-width: 900px) and (max-height: 500px) {
-    .stage { --W: 115vw; min-height: 340px; }
+    .stage { --px: 2.6px; --W: 115vw; min-height: 340px; }
     .scene { left: 0; top: 0; bottom: auto; }
     .raised, .note, .after p { display: none; }
     .cap h2 { max-width: 7em; text-shadow: 0 0 18px var(--navy), 0 0 6px rgba(0, 31, 82, .7); }
   }
   @media (prefers-reduced-motion: no-preference) {
-    .lines path:not(.land) { stroke-dasharray: 1; animation: draw 1.8s ease-out both; }
-    .built, .dims { animation: appear .9s 1.3s both; }
+    .ink { stroke-dasharray: 1 1.02; animation: ink var(--time) var(--wait) cubic-bezier(.45, .05, .4, 1) backwards; }
+    .ink.down { animation-name: ink-up; }
+    .stone { animation: appear .35s var(--wait) backwards; }
+    .land { animation: appear 1.6s .3s backwards; }
+    .built { animation: appear .2s 2.8s backwards; }
+    .built :global(img) { animation: fill 1s 2.8s cubic-bezier(.3, 0, .2, 1) backwards; }
+    .dims { animation: appear .6s 3.5s backwards; }
   }
-  @keyframes draw { from { stroke-dashoffset: 1; } }
+  @keyframes ink { from { stroke-dashoffset: 1.01; } }
+  @keyframes ink-up { from { stroke-dashoffset: -1.01; } }
+  @keyframes fill { from { clip-path: inset(55% 0 0 0); } }
   @keyframes appear { from { opacity: 0; } }
 </style>

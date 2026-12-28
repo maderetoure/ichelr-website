@@ -14,9 +14,41 @@ export const LAND = `M130 712C500 880 900 1110 1440 1350M150 708C560 860 1010 10
 // Building: a = outline, b = roof and walls, c = windows and doors, d = stone
 export const PLAN = {
   a: 'M' + OUT.map(p => p.join(' ')).join('L') + 'Z',
-  b: `M850 457L1007 415M1036 408L1101 390H1330L1581 457M854 463L1002 423M1043 420L1103 404H1328L1576 463M1103 404V451M1328 404V451M770 566L1001 536M854 547L1001 527M1434 527L1576 547M1436 536L1661 568M853 553V720M1591 557V718M1007 366L1020 363 1036 366M1020 363V469M1002 427L1020 423 1043 427V459L1020 469M1007 407V426M1036 399V426M1001 427V733H1031V533H1020V527M1020 533L1047 525M1047 459V740M1047 459V451H1388V740H1353V520H1082V740H1047M1082 451V520M1353 451V520M1217 451V520M1388 459L1433 472V733H1415V533L1388 525M1403 531V733M1415 533V468M772 592L852 583M791 590V718M814 587V718M839 585V718M1591 584L1660 592M1622 588V721M1641 590V721`,
+  b: `M850 457L1007 415M1036 408L1101 390H1330L1581 457M854 463L1002 423M1043 420L1103 404H1328L1576 463M1103 404V451M1328 404V451M770 566L1001 536M854 547L1001 527M1434 527L1576 547M1436 536L1661 568M853 553V720M1591 557V718M1007 366L1020 363 1036 366M1020 363V469M1002 427L1020 423 1043 427V459L1020 469M1007 407V426M1036 399V426M1001 733V427M1001 733H1031V533H1020V527M1020 533L1047 525M1047 459V740M1047 459V451H1388V740H1353V520H1082V740H1047M1082 451V520M1353 451V520M1217 451V520M1388 459L1433 472V733M1433 733H1415V533L1388 525M1403 531V733M1415 533V468M772 592L852 583M791 590V718M814 587V718M839 585V718M1591 584L1660 592M1622 588V721M1641 590V721`,
   c: W + side(1095, 1143) + side(1290, 1339) + `M1165 598C1166 565 1190 546 1217 539 1246 546 1269 565 1270 598M1170 598C1171 569 1193 551 1217 544 1242 551 1264 569 1265 598M1138 599H1299V611L1290 615H1146L1138 611ZM1163 738V620H1270V738M1217 620V738M1172 628H1211V732H1172ZM1223 628H1261V732H1223Z` + lamp(1155, -3) + lamp(1282, 4),
   d: stones(853, 1001, 553, 537, 720, 733) + stones(1436, 1591, 538, 557, 731, 719),
 };
 // Heights in the same pixels: ground, roof line and minaret top
 export const GROUND = 735, ROOF = 381, TOP = 108;
+
+// ---- The opening animation: every line draws itself, from the ground up ----
+// Top, bottom, first and last height of one line (all commands above are absolute).
+const heights = (d: string) => {
+  const ys: number[] = [];
+  for (const [, c, args] of d.matchAll(/([MLHVQCAZ])([^MLHVQCAZ]*)/g)) {
+    const n = (args.match(/-?[\d.]+/g) ?? []).map(Number);
+    if (c === 'V') ys.push(...n);
+    else if (c === 'A') ys.push(n[6]);
+    else if (c !== 'H' && c !== 'Z') n.forEach((v, i) => { if (i % 2) ys.push(v); });
+  }
+  return { top: Math.min(...ys), foot: Math.max(...ys), down: ys[0] < ys[ys.length - 1] };
+};
+const split = (d: string) => d.split(/(?=M)/);
+const RISE = 1.7; // seconds for the lines to climb from the ground to the roof
+const wait = (y: number) => Math.max(0, (GROUND - y) / (GROUND - ROOF)) * RISE;
+export interface Line { d: string; wait: number; time: number; down?: boolean }
+// Roof, walls, windows and doors. Lines written top to bottom are drawn in reverse, so they grow upward too.
+export const LINES: Line[] = split(PLAN.b + PLAN.c).map((d) => { const h = heights(d); return { d, wait: .25 + wait(h.foot), time: .45 + (h.foot - h.top) / (GROUND - ROOF) * RISE * .8, down: h.down }; });
+// The stone, one course at a time
+const courses: Record<number, string> = {};
+for (const d of split(PLAN.d)) { const k = Math.round((GROUND - heights(d).foot) / 13); courses[k] = (courses[k] ?? '') + d; }
+export const STONE = Object.entries(courses).map(([k, d]) => ({ d, wait: .4 + wait(GROUND - Number(k) * 13) }));
+// The outline: along the ground, up the right side to the roof, and up the left side to the minaret, which finishes last
+const at = (x: number, y: number) => OUT.findIndex((p) => p[0] === x && p[1] === y);
+const [tip, right, left] = [at(1017, 113), at(1661, 722), at(770, 718)];
+const line = (p: number[][]) => 'M' + p.map((q) => q.join(' ')).join('L');
+export const EDGES: Line[] = [
+  { d: line(OUT.slice(right, left + 1)), wait: 0, time: .7 },
+  { d: line(OUT.slice(tip + 3, right + 1).reverse()), wait: .4, time: 1.9 },
+  { d: line([...OUT.slice(left), ...OUT.slice(0, tip + 4)]), wait: .4, time: 2.4 },
+];
