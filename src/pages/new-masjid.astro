@@ -5,6 +5,7 @@ import Draft from '../components/Draft.astro';
 import Faq from '../components/Faq.astro';
 import Monthly from '../components/Monthly.astro';
 import Progress from '../components/Progress.astro';
+import SitePlan from '../components/SitePlan.astro';
 import { links, fund, org, dinner, SHOW_DRAFTS } from '../data/site';
 import front from '../assets/rendering-front.jpg';
 import parking from '../assets/rendering-parking.jpg';
@@ -68,26 +69,25 @@ const faq = [
     </div>
   </section>
 
-  <section id="plans" class="wrap sec" aria-labelledby="plans-h">
-    <div class="sec-head">
+  <section id="plans" class="ways sec" aria-labelledby="plans-h">
+    <div class="wrap">
       <h2 id="plans-h" class="h2">The plans</h2>
-      <p class="body">Drawings are published with ICHE's approval. Each one says whether it is final or a concept.</p>
-    </div>
-    <div class="cols-3 plans">
-      <figure>
-        <div class="plan-box"><Picture src={siteplan} widths={[600, 1200]} sizes="(max-width: 680px) 100vw, 33vw" formats={['webp']} alt="Site plan showing the masjid, education building, playground and residential lots" loading="lazy" /></div>
-        <figcaption><strong>Site plan</strong><br />Masjid, education building and playground at 40th and Potter · preliminary plat, Nov 2020, ETC Engineers</figcaption>
-      </figure>
-      {SHOW_DRAFTS && (
-        <figure>
-          <div class="plan-box ph">Floor plan</div>
-          <figcaption><strong>Floor plan</strong><br />Sheet A1.1 · <span class="draft">requested from Woods Group Architects</span></figcaption>
-        </figure>
-      )}
-      <figure>
-        <div class="plan-box photo"><Picture src={parking} widths={[600, 1200]} sizes="(max-width: 680px) 100vw, 33vw" formats={['webp']} alt="The new masjid seen from the parking lot" loading="lazy" /></div>
-        <figcaption><strong>Entrance and parking</strong><br />Rendering by Woods Group Architects</figcaption>
-      </figure>
+      <div class="cards">
+        <article>
+          <div class="media"><SitePlan /></div>
+          <div class="text"><h3 class="h3">Site plan</h3><p>The new masjid, its parking and the education building at 40th and Potter. Redrawn from the preliminary plat by ETC Engineers, November 2020.</p><a class="btn" href={siteplan.src} target="_blank" rel="noopener">See the full plan</a></div>
+        </article>
+        {SHOW_DRAFTS && (
+          <article>
+            <div class="media"></div>
+            <div class="text"><h3 class="h3">Floor plan</h3><p>Sheet A1.1 · <span class="draft">requested from Woods Group Architects</span></p></div>
+          </article>
+        )}
+        <article>
+          <div class="media shot"><Picture src={parking} widths={[600, 1200]} sizes="(max-width: 640px) 100vw, 420px" formats={['webp']} alt="The new masjid seen from the parking lot" loading="lazy" /></div>
+          <div class="text"><h3 class="h3">Entrance and parking</h3><p>How the new masjid will look as you arrive. Rendering by Woods Group Architects.</p><a class="btn" href={parking.src} target="_blank" rel="noopener">See it larger</a></div>
+        </article>
+      </div>
     </div>
   </section>
 
@@ -138,10 +138,7 @@ const faq = [
   .facts.two > div:nth-child(2) { padding-left: 16px; border-left: 1px solid var(--line); }
   .facts.two > div:nth-child(3) { grid-column: 1 / -1; }
   .stack { display: flex; flex-direction: column; gap: 18px; }
-  .sec-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; margin-bottom: 36px; }
-  .plan-box { height: 300px; border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; background: #fff; display: flex; align-items: center; justify-content: center; }
-  .plan-box :global(picture) { width: 100%; height: 100%; }
-  .plan-box :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .shot :global(img) { width: 100%; height: 100%; object-fit: cover; }
   .money { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: start; }
   .money-panel { display: flex; flex-direction: column; gap: 18px; }
   .amount { line-height: 1.1; color: var(--blue); }
