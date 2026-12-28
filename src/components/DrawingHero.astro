@@ -29,7 +29,7 @@ const pic = { src: front, widths: [900, 1400, 2000, 2400], sizes: '(max-width: 6
         <g class="side">
           <path d={`M1716 ${ROOF}V${GROUND}M1702 ${ROOF}H1730M1702 ${GROUND}H1730M1702 ${level}H1730M1600 ${ROOF}H1690`} />
           <text x="1744" y={ROOF + 15}>{goal}</text><text x="1744" y={ROOF + 47} class="s">the goal</text>
-          <text x="1744" y={level + 15} class="g">{fund.raisedLabel}</text><text x="1744" y={level + 47} class="s">raised so far</text>
+          <text x="1744" y={level + 15} class="g">{fund.raisedLabel}</text><text x="1744" y={level + 47} class="s">raised so far:</text><text x="1744" y={level + 79} class="s">money, not construction</text>
         </g>
       </svg>
     </div>
@@ -38,6 +38,7 @@ const pic = { src: front, widths: [900, 1400, 2000, 2400], sizes: '(max-width: 6
       <div class="swap">
         <div class="before">
           <p class="raised"><b>{fund.raisedLabel}</b> raised of {goal}</p>
+          <p class="means">Money raised, not construction.</p>
           <p class="lead-in">The first Muslim community to establish a place of worship in Arkansas is building a new home for prayer, learning and community. Help us raise {goal} to build it.</p>
         </div>
         <div class="after">
@@ -49,7 +50,7 @@ const pic = { src: front, widths: [900, 1400, 2000, 2400], sizes: '(max-width: 6
         <a class="btn fill lg" href={links.donate} data-track="donate" data-track-place="hero">Donate to build the masjid</a>
         <a class="plans" href="/new-masjid/">See the plans</a>
       </div>
-      <p class="note"><span class="before">The filled part shows money raised, not construction. Updated {fund.updated}.</span><span class="after">Rendering by Woods Group Architects.</span></p>
+      <p class="note"><span class="before">Updated {fund.updated}.</span><span class="after">Rendering by Woods Group Architects.</span></p>
     </div>
     <p class="cue" aria-hidden="true">Scroll to see it built</p>
   </div>
@@ -67,7 +68,8 @@ const pic = { src: front, widths: [900, 1400, 2000, 2400], sizes: '(max-width: 6
   const draw = () => {
     queued = 0;
     const at = track.getBoundingClientRect().top;
-    stage.classList.toggle('tight', track.offsetTop > 90); // two or more bars above: less text on phones
+    set('--bars', `${track.offsetTop}px`);
+    stage.classList.toggle('tight', track.offsetTop > 110); // two or more bars above: less text on phones
     const p = Math.max(0, Math.min(1, -at / (track.offsetHeight - stage.offsetHeight || 1)));
     // Scrolled before the opening finished: let it catch up quickly
     if (p > .01 && !hurried) { hurried = true; stage.getAnimations({ subtree: true }).forEach((a) => a.updatePlaybackRate(5)); }
@@ -116,12 +118,20 @@ const pic = { src: front, widths: [900, 1400, 2000, 2400], sizes: '(max-width: 6
   .before { opacity: var(--before, 1); }
   .after { opacity: var(--after, 0); }
   .cap h2 { color: #fff; font-size: clamp(42px, 5vw, 76px); line-height: .94; margin-bottom: 14px; }
-  .raised { display: none; }
+  .raised, .means { display: none; }
   .acts { display: flex; align-items: center; gap: 24px; }
   .plans { display: inline-flex; align-items: center; min-height: 44px; color: #fff; font-weight: 600; white-space: nowrap; text-underline-offset: 5px; }
   .note { display: grid; margin-top: 14px; font-size: 14px; color: #E6ECF6; }
   .cue { position: absolute; z-index: 3; right: var(--pad); bottom: calc(clamp(20px, 4vh, 44px) + var(--shift, 0px)); font-weight: 600; opacity: var(--marks, 1); }
   .cue::after { content: ''; display: inline-block; width: 9px; height: 9px; margin: 0 4px 4px 12px; border: solid; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+
+  /* Tablets on their side and squarer laptops: no room beside the building, so the amount joins the words */
+  @media (min-width: 901px) and (max-aspect-ratio: 153/100) {
+    .dims .side { display: none; }
+    .raised, .means { display: block; }
+    .raised b { font: 600 40px/1 var(--display); color: #F0B429; }
+    .means { margin-bottom: 10px; font-weight: 600; }
+  }
 
   /* Phones and tablets: headline above the building, words and buttons below it */
   @media (max-width: 900px) {
@@ -136,7 +146,8 @@ const pic = { src: front, widths: [900, 1400, 2000, 2400], sizes: '(max-width: 6
     .cap { top: 88px; bottom: calc(18px + var(--shift, 0px)); display: flex; flex-direction: column; justify-content: flex-end; font-size: 16px; line-height: 1.42; }
     .cap h2 { position: absolute; top: 0; left: 0; right: 0; font-size: clamp(46px, 14vw, 84px); line-height: .9; }
     .swap { margin-bottom: 12px; }
-    .raised { display: block; margin-bottom: 6px; }
+    .raised { display: block; margin-bottom: 2px; }
+    .means { display: block; margin-bottom: 6px; font-size: 17px; font-weight: 600; }
     .raised b { font: 600 34px/1 var(--display); color: #F0B429; }
     .acts { gap: 18px; }
     .acts .btn { min-height: 50px; padding: 0 22px; font-size: 17px; }
@@ -162,13 +173,13 @@ const pic = { src: front, widths: [900, 1400, 2000, 2400], sizes: '(max-width: 6
   }
   /* Shorter phones: the building is sized to fit between the headline and the words, standing just above them */
   @media (max-width: 599px) and (min-height: 501px) and (max-height: 820px), (min-width: 400px) and (max-width: 599px) and (min-height: 501px) and (max-height: 880px) {
-    .stage { --room: 1720px; --base: calc(195px + var(--shift, 0px)); --W: min(245vw, 383vh - var(--room)); }
+    .stage { --room: calc(1513px + 3.83 * var(--bars, 98px)); --base: calc(195px + var(--shift, 0px)); --W: min(245vw, 383vh - var(--room)); }
     .stage::after { background: linear-gradient(transparent calc(100% - 215px), var(--navy) calc(100% - 150px)); }
     .lead-in { display: none; }
     .scene, .tight .scene { bottom: calc(var(--base) - var(--W) * .2563); }
     @supports (height: 1svh) { .stage { --W: min(245vw, 383svh - var(--room)); } }
   }
-  @media (max-width: 599px) and (min-height: 501px) and (max-height: 700px) { .stage { --room: 1320px; --base: 195px; } }
+  @media (max-width: 599px) and (min-height: 501px) and (max-height: 700px) { .stage { --room: calc(1287px + 3.83 * var(--bars, 98px)); --base: calc(171px + var(--shift, 0px)); } .cap { bottom: calc(var(--shift, 0px) - 6px); } }
   @media (max-width: 900px) and (max-height: 500px) {
     .stage { --px: 2.6px; --W: 115vw; min-height: 340px; }
     .scene { left: 0; top: 0; bottom: auto; }

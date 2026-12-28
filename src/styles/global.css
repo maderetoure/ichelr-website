@@ -129,6 +129,7 @@ p { margin: 0; }
 .deflist dt, .deflist dd { margin: 0; padding: 14px 0; border-bottom: 1px solid var(--line); }
 .deflist dt { color: var(--muted); font-size: 15px; }
 .deflist dd { font-weight: 600; }
+.deflist dd a { display: inline-block; padding: 11px 0; margin: -11px 0; }
 @media (max-width: 560px) { .deflist { grid-template-columns: 122px minmax(0, 1fr); } .deflist dd { overflow-wrap: anywhere; } }
 
 /* Steps / timeline lists */
@@ -140,12 +141,12 @@ p { margin: 0; }
 @media (max-width: 760px) { .steps li { grid-template-columns: 1fr; } }
 
 /* FAQ */
-.faq details { border-bottom: 1px solid var(--line); padding: 22px 0; }
-.faq summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 24px; font-size: clamp(18px, 1.6vw, 21px); font-weight: 600; }
+.faq details { border-bottom: 1px solid var(--line); }
+.faq summary { padding: 20px 0; cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 24px; font-size: clamp(18px, 1.6vw, 21px); font-weight: 600; }
 .faq summary::-webkit-details-marker { display: none; }
 .faq summary::after { content: '+'; color: var(--blue); font-size: 26px; font-weight: 400; line-height: 1; }
 .faq details[open] summary::after { content: '–'; }
-.faq details p { margin-top: 12px; color: var(--text); max-width: 46em; }
+.faq details p { margin-top: -6px; padding-bottom: 22px; color: var(--text); max-width: 46em; }
 
 /* Draft markers (preview builds only) */
 .draft { display: inline-block; font-size: 13px; font-weight: 600; color: #7A5A12; background: #FBF1D9; border-radius: 12px; padding: 3px 10px; }

@@ -11,7 +11,7 @@ const directions = `https://www.google.com/maps/dir/?api=1&destination=${encodeU
   <iframe src={embed} title={`Map of ${addr}`} loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
   <div class="bar-row">
     <p><strong>{org.address.street}</strong><br />{org.address.city}, {org.address.state} {org.address.zip}</p>
-    <a class="btn fill lg" href={directions} target="_blank" rel="noopener">Get directions</a>
+    <a class="btn lg" href={directions} target="_blank" rel="noopener">Get directions</a>
   </div>
 </div>
 

@@ -1,0 +1,15 @@
+---
+// Homepage: the next congregation, visible without scrolling. PrayerScript fills it in; without scripts it is a plain link to today's times.
+---
+<a class="next-prayer" href="#prayer"><span class="wrap"><i>Next prayer</i><span data-up>See today's times</span></span></a>
+
+<style>
+  .next-prayer { display: block; background: #fff; color: var(--navy); text-decoration: none; }
+  .wrap { display: flex; justify-content: center; align-items: center; gap: 4px 14px; min-height: 44px; font-size: 17px; }
+  i { font-style: normal; color: var(--text); }
+  .next-prayer :global(b) { font: 600 22px/1 var(--display); margin-right: 4px; }
+  .next-prayer :global([data-up] span) { margin-left: 10px; color: var(--text); }
+  .next-prayer:hover [data-up] { text-decoration: underline; text-underline-offset: 4px; }
+  @media (max-width: 480px) { .wrap { font-size: 16px; } i { display: none; } }
+  @media (max-width: 360px) { .wrap { font-size: 14.5px; white-space: nowrap; } .next-prayer :global(b) { font-size: 19px; } .next-prayer :global([data-up] span) { margin-left: 6px; } }
+</style>

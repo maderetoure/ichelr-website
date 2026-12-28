@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Progress from '../components/Progress.astro';
 import ZeffyForm from '../components/ZeffyForm.astro';
-import { fund, org } from '../data/site';
+import { bricks, dinner, fund, org } from '../data/site';
 ---
 <Base title="Donate" description="Give to the ICHE building fund, once or every month, and help build a new masjid at 40th and Potter in Little Rock.">
   <section class="wrap give">
@@ -13,6 +13,10 @@ import { fund, org } from '../data/site';
         <p><b>{fund.raisedLabel}</b> raised of ${fund.goal.toLocaleString('en-US')}</p>
         <Progress />
       </div>
+      <nav class="also" aria-label="Other ways to give">
+        <a href="/bricks/" data-track="bricks" data-track-place="donate-page"><b>Sponsor a brick</b><span>{bricks.price}</span></a>
+        <a href="/dinner/" data-track="dinner" data-track-place="donate-page" data-until={dinner.isoStart.slice(0, 10)}><b>Come to the 100 Men/Imams Dinner</b><span>$1,000 a seat</span></a>
+      </nav>
       <p class="small">Zeffy processes the payment securely and emails your tax receipt. {org.name} is a {org.status}.</p>
     </div>
     <ZeffyForm type="donate" title="Donation form for the new masjid, by Zeffy" backup="Give on Zeffy instead" lazy={false} />
@@ -23,6 +27,12 @@ import { fund, org } from '../data/site';
   .give { padding-top: clamp(32px, 5vw, 72px); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 5vw, 80px); align-items: start; }
   .about { display: flex; flex-direction: column; gap: 22px; position: sticky; top: 32px; }
   .so-far { border-top: 1px solid var(--line); padding-top: 20px; }
+  .also a { display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 52px; padding: 8px 0; border-top: 1px solid var(--line); color: var(--navy); text-decoration: none; }
+  .also a:last-child { border-bottom: 1px solid var(--line); }
+  .also b { font: 600 23px/1.1 var(--display); }
+  .also span { white-space: nowrap; font-weight: 600; color: var(--blue); }
+  .also span::after { content: '\203A'; margin-left: 10px; font-size: 22px; line-height: 1; }
+  .also a:hover b { text-decoration: underline; text-underline-offset: 4px; }
   .so-far p { margin-bottom: 12px; }
   .so-far b { font: 600 38px/1 var(--display); color: var(--blue); }
   @media (max-width: 900px) {

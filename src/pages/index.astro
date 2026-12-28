@@ -4,6 +4,7 @@ import Base from '../layouts/Base.astro';
 import DrawingHero from '../components/DrawingHero.astro';
 import Announcements from '../components/Announcements.astro';
 import WaysToGive from '../components/WaysToGive.astro';
+import NextPrayer from '../components/NextPrayer.astro';
 import Map from '../components/Map.astro';
 import Video from '../components/Video.astro';
 import Monthly from '../components/Monthly.astro';
@@ -22,6 +23,7 @@ const directions = `https://www.google.com/maps/dir/?api=1&destination=${encodeU
 const third = { widths: [480, 960], sizes: '(max-width: 900px) 100vw, 33vw', formats: ['webp' as const], loading: 'lazy' as const };
 ---
 <Base title="Home" ownHeader description="The Islamic Center for Human Excellence, the first Muslim community to establish a place of worship in Arkansas, is raising $600,000 to build a new masjid at 40th and Potter in Little Rock.">
+  <NextPrayer slot="hero" />
   <DrawingHero slot="hero" />
 
   <section class="wrap log" aria-labelledby="log-h">
@@ -42,6 +44,8 @@ const third = { widths: [480, 960], sizes: '(max-width: 900px) 100vw, 33vw', for
     </div>
   </section>
 
+  <WaysToGive />
+
   <section class="wrap watch" aria-labelledby="watch-h">
     <div>
       <h2 id="watch-h" class="h2">{video.title}</h2>
@@ -58,7 +62,7 @@ const third = { widths: [480, 960], sizes: '(max-width: 900px) 100vw, 33vw', for
         <p><span data-prayer-date>{today.date}</span><br />{org.address.street} · <a href="/visit/">Full schedule</a></p>
       </div>
       <PrayerDay times={today.times} iqamah={today.iqamah} />
-      <p class="khutbah">Jumuah khutbah by {org.imamShort}.</p>
+      <p class="khutbah">Jumuah khutbah by {org.imam}.</p>
     </div>
   </section>
 
@@ -72,11 +76,9 @@ const third = { widths: [480, 960], sizes: '(max-width: 900px) 100vw, 33vw', for
         <li><b>Every Fri</b><span>Jumuah Salah<small>{prayer.jumuah}, {org.address.street}</small></span></li>
         <li><b>Every Sun</b><span>Sunday Taaleem<small>{prayer.taaleem}, {org.address.street}</small></span></li>
       </ul>
-      <div class="where"><span>{org.address.street}<br />{org.address.city}, {org.address.state} {org.address.zip}</span><a class="btn fill" href={directions} target="_blank" rel="noopener">Get directions</a></div>
+      <div class="where"><span>{org.address.street}<br />{org.address.city}, {org.address.state} {org.address.zip}</span><a class="btn ghost-white" href={directions} target="_blank" rel="noopener">Get directions</a></div>
     </article>
   </section>
-
-  <WaysToGive />
 
   <section class="people" aria-labelledby="com-h">
     <Picture src={newYear} widths={[500, 900, 1500]} sizes="(max-width: 900px) 100vw, 40vw" formats={['webp']} alt="Five members of the community in the prayer hall, wearing and holding green Happy Islamic New Year 1448 AH shirts" loading="lazy" />
@@ -137,7 +139,6 @@ const third = { widths: [480, 960], sizes: '(max-width: 900px) 100vw, 33vw', for
 
 
   .watch { padding-block: clamp(56px, 7vw, 104px); display: grid; grid-template-columns: 4fr 8fr; gap: 28px clamp(28px, 4vw, 64px); align-items: center; }
-  .log + .watch { padding-top: 0; }
   .watch > div { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; }
 
   .people { position: relative; display: grid; grid-template-columns: 1.3fr 1fr 1fr; }

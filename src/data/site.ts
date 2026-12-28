@@ -14,7 +14,6 @@ export const org = {
   phone: null as string | null, // ICHE to provide
   facebook: 'https://www.facebook.com/ICHExcellence/',
   imam: 'Imam Faruq Bilal Rasheed',
-  imamShort: 'Imam Faruq Rasheed',
 };
 
 // Every Donate button goes to /donate/. The three Zeffy forms are shown on our own pages (ZeffyForm.astro):

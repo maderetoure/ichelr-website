@@ -2,13 +2,16 @@
 // Refreshes the prayer date, athan and iqamah times in the browser. Without JavaScript the build day's times stay, labeled with their date.
 ---
 <script>
-  import { prayerDay } from '../data/prayer-times';
+  import { nextAtMasjid, prayerDay } from '../data/prayer-times';
   const update = () => {
     const day = prayerDay();
     document.querySelectorAll<HTMLElement>('[data-prayer-date]').forEach((el) => { el.textContent = day.date; });
     document.querySelectorAll<HTMLElement>('[data-prayer]').forEach((el) => { el.textContent = day.times[el.dataset.prayer!]; });
     document.querySelectorAll<HTMLElement>('[data-iqamah]').forEach((el) => { el.textContent = day.iqamah[el.dataset.iqamah!]; });
     document.querySelectorAll<HTMLElement>('[data-next]').forEach((el) => el.classList.toggle('next', el.dataset.next === day.next));
+    const up = nextAtMasjid();
+    const bar = document.querySelector('[data-up]');
+    if (up && bar) bar.innerHTML = `<b>${up.name}${up.tomorrow ? ' tomorrow' : ''}</b> ${up.athan} <span>${up.iqamah}</span>`;
   };
   update();
   setInterval(update, 60_000); // rolls over at midnight if the page is left open
