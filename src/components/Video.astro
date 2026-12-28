@@ -8,18 +8,33 @@ const { id, title } = Astro.props;
   <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.2v13.6L19 12Z" /></svg></span>
 </a>
 <script>
+  // YouTube's own script tells us when the video ends. If it cannot load, the video still plays.
+  const w = window as any;
+  let api: Promise<any> | undefined;
+  const youtube = () => (api ??= new Promise((ready) => {
+    if (w.YT?.Player) return ready(w.YT);
+    w.onYouTubeIframeAPIReady = () => ready(w.YT);
+    document.head.append(Object.assign(document.createElement('script'), { src: 'https://www.youtube.com/iframe_api' }));
+  }));
   document.querySelectorAll<HTMLAnchorElement>('[data-video]').forEach((a) => a.addEventListener('click', (e) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey) return;
     e.preventDefault();
     const f = document.createElement('iframe');
     f.className = 'video-frame';
-    f.src = `https://www.youtube-nocookie.com/embed/${a.dataset.video}?autoplay=1&rel=0`;
+    f.src = `https://www.youtube-nocookie.com/embed/${a.dataset.video}?autoplay=1&rel=0&playsinline=1&enablejsapi=1&origin=${encodeURIComponent(location.origin)}`;
     f.title = a.dataset.title!;
     f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
     f.referrerPolicy = 'strict-origin-when-cross-origin';
     f.allowFullscreen = true;
     a.replaceWith(f);
     f.focus();
+    // At the end, bring back the cover picture instead of YouTube's suggested videos
+    youtube().then((YT) => new YT.Player(f, { events: { onStateChange: (s: { data: number }) => {
+      if (s.data !== 0 || !f.isConnected) return;
+      const focused = document.activeElement === f;
+      f.replaceWith(a);
+      if (focused) a.focus({ preventScroll: true });
+    } } }));
   }));
 </script>
 <style is:global>
