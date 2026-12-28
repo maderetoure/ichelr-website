@@ -35,6 +35,6 @@ export function nextAtMasjid(now = new Date()) {
     const at = new Date(now.getTime() + ahead * 86_400_000);
     const day = prayerDay(at);
     const name = Object.keys(day.starts).find((n) => day.starts[n] > now);
-    if (name) return { name, tomorrow: ahead === 1, athan: day.times[name], iqamah: day.iqamah[name] };
+    if (name) return { name, athan: day.times[name], iqamah: day.iqamah[name] };
   }
 }

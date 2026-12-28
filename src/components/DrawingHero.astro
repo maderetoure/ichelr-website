@@ -69,7 +69,7 @@ const pic = { src: front, widths: [900, 1400, 2000, 2400], sizes: '(max-width: 6
     queued = 0;
     const at = track.getBoundingClientRect().top;
     set('--bars', `${track.offsetTop}px`);
-    stage.classList.toggle('tight', track.offsetTop > 110); // two or more bars above: less text on phones
+    stage.classList.toggle('tight', track.offsetTop > 90); // two or more bars above: less text on phones
     const p = Math.max(0, Math.min(1, -at / (track.offsetHeight - stage.offsetHeight || 1)));
     // Scrolled before the opening finished: let it catch up quickly
     if (p > .01 && !hurried) { hurried = true; stage.getAnimations({ subtree: true }).forEach((a) => a.updatePlaybackRate(5)); }
@@ -173,13 +173,13 @@ const pic = { src: front, widths: [900, 1400, 2000, 2400], sizes: '(max-width: 6
   }
   /* Shorter phones: the building is sized to fit between the headline and the words, standing just above them */
   @media (max-width: 599px) and (min-height: 501px) and (max-height: 820px), (min-width: 400px) and (max-width: 599px) and (min-height: 501px) and (max-height: 880px) {
-    .stage { --room: calc(1513px + 3.83 * var(--bars, 98px)); --base: calc(195px + var(--shift, 0px)); --W: min(245vw, 383vh - var(--room)); }
+    .stage { --room: calc(1513px + 3.83 * var(--bars, 54px)); --base: calc(195px + var(--shift, 0px)); --W: min(245vw, 383vh - var(--room)); }
     .stage::after { background: linear-gradient(transparent calc(100% - 215px), var(--navy) calc(100% - 150px)); }
     .lead-in { display: none; }
     .scene, .tight .scene { bottom: calc(var(--base) - var(--W) * .2563); }
     @supports (height: 1svh) { .stage { --W: min(245vw, 383svh - var(--room)); } }
   }
-  @media (max-width: 599px) and (min-height: 501px) and (max-height: 700px) { .stage { --room: calc(1287px + 3.83 * var(--bars, 98px)); --base: calc(171px + var(--shift, 0px)); } .cap { bottom: calc(var(--shift, 0px) - 6px); } }
+  @media (max-width: 599px) and (min-height: 501px) and (max-height: 700px) { .stage { --room: calc(1287px + 3.83 * var(--bars, 54px)); --base: calc(171px + var(--shift, 0px)); } .cap { bottom: calc(var(--shift, 0px) - 6px); } }
   @media (max-width: 900px) and (max-height: 500px) {
     .stage { --px: 2.6px; --W: 115vw; min-height: 340px; }
     .scene { left: 0; top: 0; bottom: auto; }

@@ -11,7 +11,7 @@
     document.querySelectorAll<HTMLElement>('[data-next]').forEach((el) => el.classList.toggle('next', el.dataset.next === day.next));
     const up = nextAtMasjid();
     const bar = document.querySelector('[data-up]');
-    if (up && bar) bar.innerHTML = `<b>${up.name}${up.tomorrow ? ' tomorrow' : ''}</b> ${up.athan} <span>${up.iqamah}</span>`;
+    if (up && bar) bar.innerHTML = `<b><i>Next: </i>${up.name} ${up.athan}</b><span>${up.iqamah}</span>`;
   };
   update();
   setInterval(update, 60_000); // rolls over at midnight if the page is left open
