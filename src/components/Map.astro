@@ -1,0 +1,23 @@
+---
+// Google map of the masjid with a button that opens directions (in the Maps app on most phones).
+import { org } from '../data/site';
+const addr = `${org.address.street}, ${org.address.city}, ${org.address.state} ${org.address.zip}`;
+const embed = `https://www.google.com/maps?q=${encodeURIComponent(addr)}&output=embed`;
+const directions = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(addr)}`;
+---
+<div class="mapbox">
+  <iframe src={embed} title={`Map of ${addr}`} loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+  <div class="bar-row">
+    <p><strong>{org.address.street}</strong><br />{org.address.city}, {org.address.state} {org.address.zip}</p>
+    <a class="btn fill lg" href={directions} target="_blank" rel="noopener" data-track="directions">Get directions</a>
+  </div>
+</div>
+
+<style>
+  .mapbox { border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; }
+  iframe { display: block; width: 100%; height: var(--map-h, 300px); border: 0; background: var(--tint); }
+  .bar-row { display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: center; justify-content: space-between; padding: 18px 22px; }
+  p { line-height: 1.45; color: var(--text); }
+  strong { font-size: 18px; font-weight: 600; color: var(--ink); }
+  @media (max-width: 520px) { .btn { width: 100%; } }
+</style>

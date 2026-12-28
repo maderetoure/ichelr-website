@@ -1,14 +1,12 @@
 ---
 import Base from '../layouts/Base.astro';
 import PrayerSky from '../components/PrayerSky.astro';
+import Map from '../components/Map.astro';
 import PrayerScript from '../components/PrayerScript.astro';
 import { org, prayer, SHOW_DRAFTS } from '../data/site';
 import { prayerDay } from '../data/prayer-times';
 const today = prayerDay();
 const showIqamah = SHOW_DRAFTS || Object.values(prayer.iqamah).some(Boolean);
-const addr = `${org.address.street}, ${org.address.city}, ${org.address.state} ${org.address.zip}`;
-const mapEmbed = `https://www.google.com/maps?q=${encodeURIComponent(addr)}&output=embed`;
-const mapLink = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(addr)}`;
 ---
 <Base title="Prayer & Visit" description="Prayer times, Jumuah at 1:15 PM every Friday, and how to visit the Islamic Center for Human Excellence at 1717 Wright Avenue, Little Rock. Everyone is welcome.">
   <section class="wrap hero">
@@ -76,9 +74,8 @@ const mapLink = `https://www.google.com/maps/search/?api=1&query=${encodeURIComp
   <section id="contact" class="wrap sec contact" aria-labelledby="c-h">
     <div class="find">
       <h2 id="c-h" class="h2">Find us <span class="it">&amp; contact us</span></h2>
-      <iframe class="map" src={mapEmbed} title={`Map of ${addr}`} loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      <Map />
       <dl class="deflist">
-        <dt>Address</dt><dd>{addr}<br /><a href={mapLink} target="_blank" rel="noopener" style="font-weight:400">Get directions</a></dd>
         {org.phone && <><dt>Phone</dt><dd><a href={`tel:${org.phone}`}>{org.phone}</a></dd></>}
         <dt>Email</dt><dd><a href={`mailto:${org.email}`}>{org.email}</a></dd>
         <dt>Facebook</dt><dd><a href={org.facebook} target="_blank" rel="noopener">facebook.com/ICHExcellence</a></dd>
@@ -125,7 +122,6 @@ const mapLink = `https://www.google.com/maps/search/?api=1&query=${encodeURIComp
   .side { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 32px; }
   .contact { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: start; }
   .find { display: flex; flex-direction: column; gap: 24px; }
-  .map { width: 100%; height: 280px; border: 0; border-radius: var(--r); background: var(--tint); }
   .form { display: flex; flex-direction: column; gap: 16px; }
   .form label { display: flex; flex-direction: column; gap: 6px; font-size: 15px; font-weight: 600; }
   .form input, .form select, .form textarea { font: inherit; font-weight: 400; padding: 12px 14px; border: 1px solid #C9D2E3; border-radius: 8px; background: #fff; color: var(--ink); }

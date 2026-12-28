@@ -5,6 +5,7 @@ import Brick from '../components/Brick.astro';
 import Progress from '../components/Progress.astro';
 import Monthly from '../components/Monthly.astro';
 import PrayerSun from '../components/PrayerSun.astro';
+import Map from '../components/Map.astro';
 import PrayerScript from '../components/PrayerScript.astro';
 import { links, fund, prayer, dinner, org } from '../data/site';
 import { prayerDay } from '../data/prayer-times';
@@ -162,10 +163,17 @@ const today = prayerDay();
   </section>
 
   <Monthly />
+
+  <section class="wrap sec find" aria-labelledby="find-h">
+    <h2 id="find-h" class="h2">Find <span class="it">us</span></h2>
+    <Map />
+  </section>
   <PrayerScript />
 </Base>
 
 <style>
+  .find { --map-h: clamp(300px, 32vw, 420px); }
+  .find .h2 { margin-bottom: 28px; }
   /* Hero: the rendering runs behind the header; the text sits on a navy panel to the right */
   .hero { position: relative; height: 900px; overflow: hidden; background: var(--navy); }
   .hero-media { position: absolute; inset: 0; }
