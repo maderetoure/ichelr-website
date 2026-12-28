@@ -1,0 +1,86 @@
+---
+// Homepage prayer times: one day from dawn to night, with the sun at its place for each prayer.
+// PrayerScript keeps the times current and marks the next prayer.
+import { prayer } from '../data/site';
+import { PLAN } from '../data/masjid-drawing';
+interface Props { times: Record<string, string>; iqamah: Record<string, string> }
+const { times, iqamah } = Astro.props;
+// Each tile is a 200 x 150 window onto one 1000-wide sky, so the sun's path and the hills run through all five.
+const SKY: Record<string, { when: string; top: string; low: string; sun?: [number, number] }> = {
+  Fajr: { when: 'Dawn', top: '#0A2A63', low: '#E9B65A', sun: [100, 141] },
+  Dhuhr: { when: 'Midday', top: '#3E6DB8', low: '#A9C3E8', sun: [300, 42] },
+  Asr: { when: 'Afternoon', top: '#3A65AC', low: '#E6D3A0', sun: [500, 72] },
+  Maghrib: { when: 'Sunset', top: '#1D3D79', low: '#DE9A2C', sun: [700, 127] },
+  Isha: { when: 'Night', top: '#000F2E', low: '#17356F' },
+};
+// Fajr begins before sunrise (only the glow shows) and Maghrib just as the sun goes down.
+const PATH = 'M100 141C160 66 226 42 300 42S436 48 500 72 650 104 700 127';
+const HILLS = 'M0 122C70 108 130 124 210 118S360 106 440 116 590 126 680 114 850 108 1000 120V150H0Z';
+const STARS = [[822, 30, 1.6], [846, 66, 1.1], [868, 22, 1], [884, 84, 1.4], [948, 74, 1.2], [972, 34, 1.7], [958, 100, 1], [836, 98, 1.1], [908, 104, 1]];
+const rays = (x: number, y: number, r1: number, r2: number, half: boolean) => Array.from({ length: half ? 9 : 16 }, (_, i) => { const a = Math.PI * (half ? 1 + i / 8 : i / 8), c = Math.cos(a), s = Math.sin(a); return `M${(x + c * r1).toFixed(1)} ${(y + s * r1).toFixed(1)}L${(x + c * r2).toFixed(1)} ${(y + s * r2).toFixed(1)}`; }).join('');
+---
+<dl>
+  {Object.entries(times).map(([name, begins], i) => { const k = SKY[name]; const half = name === 'Fajr' || name === 'Maghrib'; return (
+    <div data-next={name}>
+      <svg preserveAspectRatio="xMidYMid slice" viewBox={`${i * 200} 0 200 150`} aria-hidden="true">
+        <defs><linearGradient id={`sky-${name}`} x1="0" y1="0" x2="0" y2="1"><stop offset=".1" stop-color={k.top} /><stop offset=".84" stop-color={k.low} /></linearGradient></defs>
+        <rect x={i * 200} width="200" height="150" fill={`url(#sky-${name})`} />
+        {k.sun
+          ? <>
+              <path d={PATH} fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1.5" stroke-dasharray="2 6" stroke-linecap="round" />
+              <circle cx={k.sun[0]} cy={k.sun[1]} r="34" fill="#FFE7AE" opacity=".28" />
+              <path d={rays(k.sun[0], k.sun[1], 27, half ? 40 : 35, half)} stroke="#FFE7AE" stroke-width="2" stroke-linecap="round" />
+              <circle cx={k.sun[0]} cy={k.sun[1]} r="20" fill="#FFD36B" />
+            </>
+          : <>
+              {STARS.map(([x, y, r]) => <circle cx={x} cy={y} r={r} fill="#fff" />)}
+              <path d="M912 36A24 24 0 1 0 924 78A19 19 0 1 1 912 36Z" fill="#FFE7AE" />
+            </>}
+        <path d={HILLS} fill="#001F52" />
+      </svg>
+      <dt>{name}<small>{k.when}</small></dt>
+      <dd><span data-prayer={name}>{begins}</span><small data-iqamah={name}>{iqamah[name]}</small></dd>
+    </div>
+  ); })}
+  <div class="jumuah">
+    <svg preserveAspectRatio="xMidYMid slice" viewBox="0 0 200 150" aria-hidden="true">
+      <rect width="200" height="150" fill="#2A4F95" />
+      <g transform="translate(-116.5 -13) scale(.178)" fill="none" stroke="#fff" stroke-linejoin="round">
+        <path d={PLAN.a} fill="#1D3D79" stroke-width="11" /><path d={PLAN.b} stroke-width="5" /><path d={PLAN.c} stroke-width="5" />
+      </g>
+      <path d="M0 118H200V150H0Z" fill="#001F52" />
+    </svg>
+    <dt>Jumuah<small>Friday</small></dt>
+    <dd>{prayer.jumuah}<small>Every Friday</small></dd>
+  </div>
+</dl>
+
+<style>
+  dl { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)) 12px minmax(0, 1fr); margin: 32px 0 0; color: #fff; }
+  .jumuah { grid-column: 7; }
+  dl > div { background: var(--navy); }
+  svg { display: block; width: 100%; height: auto; }
+  dt { padding: 4px 16px 0; font-weight: 600; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 8px; }
+  dt small { font-size: 15px; font-weight: 400; color: #D3DCEC; }
+  dd { margin: 0; padding: 2px 16px 18px; font: 600 clamp(28px, 2.9vw, 42px)/1.15 var(--display); white-space: nowrap; }
+  dd small { display: block; font: 400 15px/1.6 Barlow, sans-serif; }
+  dl > .next { background: var(--gold); color: var(--navy); }
+  .next dt small { color: inherit; }
+  @media (max-width: 1180px) { dt { display: block; } dt small { display: block; } }
+  @media (max-width: 900px) {
+    dl { grid-template-columns: minmax(0, 1fr); }
+    .jumuah { grid-column: 1; margin-top: 10px; }
+    dl > div { display: grid; grid-template-columns: 104px minmax(0, 1fr) auto; align-items: center; }
+    dl > div + div:not(.jumuah) { border-top: 1px solid rgba(255, 255, 255, .16); }
+    dt { display: block; padding: 0 0 0 14px; font-size: 19px; line-height: 1.25; }
+    dt small { display: block; }
+    dd { padding: 0 14px 0 8px; font-size: 28px; text-align: right; line-height: 1.1; }
+    dd small { line-height: 1.4; }
+  }
+  @media (max-width: 360px) {
+    dl > div { grid-template-columns: 64px minmax(0, 1fr) auto; }
+    svg { height: 78px; }
+    dt { padding-left: 10px; }
+    dd { font-size: 25px; padding-right: 10px; }
+  }
+</style>

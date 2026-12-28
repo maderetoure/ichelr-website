@@ -6,6 +6,7 @@ import Announcements from '../components/Announcements.astro';
 import Brick from '../components/Brick.astro';
 import Map from '../components/Map.astro';
 import Monthly from '../components/Monthly.astro';
+import PrayerDay from '../components/PrayerDay.astro';
 import PrayerScript from '../components/PrayerScript.astro';
 import { links, prayer, dinner, org } from '../data/site';
 import { prayerDay } from '../data/prayer-times';
@@ -47,12 +48,7 @@ const third = { widths: [480, 960], sizes: '(max-width: 900px) 100vw, 33vw', for
         <h2 id="pt-h" class="h2">Prayer times today</h2>
         <p><span data-prayer-date>{today.date}</span><br />{org.address.street} · <a href="/visit/">Full schedule</a></p>
       </div>
-      <dl>
-        {Object.entries(today.times).map(([name, begins]) => (
-          <div data-next={name}><dt>{name}</dt><dd><span data-prayer={name}>{begins}</span><small data-iqamah={name}>{today.iqamah[name]}</small></dd></div>
-        ))}
-        <div><dt>Jumuah</dt><dd>{prayer.jumuah}<small>Every Friday</small></dd></div>
-      </dl>
+      <PrayerDay times={today.times} iqamah={today.iqamah} />
       <p class="khutbah">Jumuah khutbah by {org.imamShort}.</p>
     </div>
   </section>
@@ -130,12 +126,6 @@ const third = { widths: [480, 960], sizes: '(max-width: 900px) 100vw, 33vw', for
   .prayer h2 { color: #fff; }
   .prayer a { color: inherit; font-weight: 600; text-underline-offset: 4px; }
   .pt-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 16px 40px; }
-  dl { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; margin: 32px 0 0; }
-  dl div { border-top: 2px solid rgba(255, 255, 255, .5); padding: 14px 14px 16px; }
-  dl .next { background: var(--gold); border-color: var(--gold); color: var(--navy); }
-  dt { font-weight: 600; }
-  dd { margin: 0; font: 600 clamp(28px, 2.9vw, 42px)/1.15 var(--display); }
-  dd small { display: block; font: 400 15px/1.6 Barlow, sans-serif; }
   .khutbah { margin-top: 18px; }
 
   .board { display: grid; grid-template-columns: 5fr 3fr 4fr; gap: 16px; padding: clamp(24px, 5vw, 72px) 16px; max-width: 1680px; margin: 0 auto; }
@@ -178,10 +168,6 @@ const third = { widths: [480, 960], sizes: '(max-width: 900px) 100vw, 33vw', for
   @media (max-width: 900px) {
     ol { grid-template-columns: 1fr 1fr; gap: 24px 0; }
     .slab, .three, .board, .board:has(> [data-announcements][hidden]), .board:not(:has(> [data-announcements])) { grid-template-columns: minmax(0, 1fr); }
-    dl { grid-template-columns: 1fr; gap: 0; }
-    dl div { display: flex; justify-content: space-between; align-items: baseline; border-width: 1px; padding: 10px 12px; }
-    dd { font-size: 28px; text-align: right; }
-    dd small { display: inline-block; min-width: 116px; margin-left: 10px; }
     .media, .media :global(img) { height: 200px; }
     .people { grid-template-columns: 1fr 1fr; }
     .people :global(picture:first-child) { grid-column: 1 / -1; }
