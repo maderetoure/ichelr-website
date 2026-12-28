@@ -1,11 +1,12 @@
 ---
 import { org } from '../data/site';
 ---
-<footer class="wrap">
+<footer>
+  <div class="wrap">
   <div class="ft">
     <div class="brand">
-      <img src="/brand/ICHE_Primary.svg" alt="ICHE, Islamic Center for Human Excellence" width="280" height="89" loading="lazy" />
-      <p class="tag">What we build today<br /><span class="it">will serve generations tomorrow.</span></p>
+      <img src="/brand/ICHE_Primary_White_Gold.svg" alt="ICHE, Islamic Center for Human Excellence" width="280" height="89" loading="lazy" />
+      <p class="tag">What we build today<br />will serve generations tomorrow.</p>
       <p>{org.motto}</p>
     </div>
     <nav aria-label="Campaign">
@@ -27,21 +28,25 @@ import { org } from '../data/site';
     </address>
   </div>
   <p class="copy">© {new Date().getFullYear()} {org.name}</p>
+  </div>
 </footer>
 
 <style>
-  footer { margin-top: var(--gap-sec); }
-  .ft { padding: 48px 0 32px; border-top: 1px solid var(--blue); display: grid; grid-template-columns: 1.6fr 1fr 1fr 1.2fr; gap: 40px; font-size: 15px; color: var(--text); }
+  footer { margin-top: var(--gap-sec); background: var(--navy); color: #E1E8F5; }
+  footer a { color: inherit; }
+  footer a:hover { color: #fff; }
+  .ft { padding: 48px 0 32px; display: grid; grid-template-columns: 1.6fr 1fr 1fr 1.2fr; gap: 40px; font-size: 16px; }
   .brand { display: flex; flex-direction: column; gap: 12px; }
   .brand img { width: 280px; height: 89px; margin-bottom: 20px; }
-  .tag { font-size: 30px; line-height: 1.12; color: var(--blue); }
+  .tag { font-size: 30px; line-height: 1.12; color: #fff; font-family: var(--display); font-weight: 600; }
   nav { display: flex; flex-direction: column; gap: 10px; }
   nav a { text-decoration: none; }
   nav a:hover { text-decoration: underline; }
   address { font-style: normal; line-height: 1.7; }
   .nw { white-space: nowrap; }
-  .copy { font-size: 14px; color: var(--muted); padding-bottom: 40px; }
+  .copy { font-size: 14px; color: #B9C6E0; padding-bottom: 40px; }
   @media (max-width: 960px) { .ft { grid-template-columns: 1fr 1fr; } .brand { grid-column: 1 / -1; } }
   @media (max-width: 1024px) { nav { gap: 0; } nav a { display: flex; align-items: center; min-height: 44px; } }
   @media (max-width: 520px) { .ft { gap: 28px 20px; } address { grid-column: 1 / -1; } .brand img { width: 240px; height: 76px; } .tag { font-size: 26px; } }
+  @media (max-width: 760px) { footer { padding-bottom: 76px; } } /* room for the give bar */
 </style>

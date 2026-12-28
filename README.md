@@ -20,13 +20,17 @@ Website for the Islamic Center for Human Excellence (ICHE), Little Rock, built w
 
 Most updates are one line in **`src/data/site.ts`**:
 
-- **Amount raised:** `fund.raised`, `fund.raisedLabel`, `fund.remainingLabel` and `fund.updated`. The progress bar follows `fund.raised`.
-- **Prayer times:** start times update daily by themselves (ISNA method, `src/data/prayer-times.ts`). Iqamah times are hidden until set in `prayer.iqamah`.
+- **Amount raised:** `fund.raised`, `fund.raisedLabel`, `fund.remainingLabel`, `fund.updated` and `fund.headline` (the homepage headline, now "One third of the way up"). The progress bar and the filled part of the homepage drawing follow `fund.raised`.
+- **Prayer times:** start times update daily by themselves (ISNA method, `src/data/prayer-times.ts`). Iqamah follows by the minutes set in `prayer.iqamahAfter`.
 - **Phone number:** `org.phone`. It appears in the footer and on Prayer & Visit once set.
 - **Dinner details:** venue, parking, seats per table, program, dress code, installments.
 - **Bricks details:** engraving limits, brick size, multiple bricks, install date.
 
 Anything set to `null` stays hidden on the live site. Services that ICHE has not confirmed are marked `confirmed: false` in `src/pages/services.astro` and also stay hidden.
+
+## Homepage drawing
+
+The opening is `src/components/DrawingHero.astro`. Its lines (`src/data/masjid-drawing.ts`) are traced over `src/assets/rendering-front.jpg`, so if that picture is replaced the lines must be traced again.
 
 ## Commands
 
@@ -54,7 +58,7 @@ Other hosts (Cloudflare Pages, Vercel) also work for the pages. The contact form
 
 ## Before launch
 
-- [ ] Add iqamah times (`prayer.iqamah`) from ICHE's schedule.
+- [x] Add iqamah times from ICHE's schedule.
 - [ ] Add the phone number.
 - [x] Imam reviews the Qur'an 9:18 Arabic and English on the homepage.
 - [ ] Imam answers whether Zakat can go to the building fund (Common questions on The New Masjid).

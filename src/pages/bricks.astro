@@ -26,7 +26,7 @@ const ideas = [
   <section class="wrap hero">
     <div class="hero-text">
       <p class="eyebrow">Personalized Engraved Bricks</p>
-      <h1 class="h1">Leave your mark.<br /><span class="it">Build a legacy.</span></h1>
+      <h1 class="h1">Leave your mark.<br />Build a legacy.</h1>
       <p class="lead">Put your family's name, or the name of someone you love, on a brick set in the garden beside the new masjid. Every brick goes to the building fund.</p>
       <div class="price-row">
         <p><span class="price it">{bricks.price}</span><br /><span class="small">per brick · installments welcome</span></p>
@@ -44,7 +44,7 @@ const ideas = [
   </section>
 
   <section class="wrap sec split" aria-labelledby="how-h">
-    <h2 id="how-h" class="h2">How it <span class="it">works</span></h2>
+    <h2 id="how-h" class="h2">How it works</h2>
     <ol class="steps">
       <li><span class="k">1</span><span class="t">Choose your words</span><span class="d">A family name, a dedication, or a name in memory.{(bricks.limits || SHOW_DRAFTS) && <> Engraving limits: <Draft value={bricks.limits} label="lines and characters" /></>}</span></li>
       <li><span class="k">2</span><span class="t">Sponsor on Zeffy</span><span class="d">{bricks.price} per brick, paid at once or in installments. You can add a donation to the building fund at checkout.</span></li>
@@ -54,7 +54,7 @@ const ideas = [
 
   <section class="wrap sec" aria-labelledby="ideas-h">
     <div class="split" style="align-items:end">
-      <h2 id="ideas-h" class="h2">Ideas for <span class="it">your brick</span></h2>
+      <h2 id="ideas-h" class="h2">Ideas for your brick</h2>
       <p class="body">Families often honor parents and grandparents, remember someone who has passed, or dedicate a brick to their children. These are sample inscriptions.</p>
     </div>
     <div class="cols-4" style="margin-top:36px">
@@ -65,7 +65,7 @@ const ideas = [
   <section class="wrap sec garden">
     <Picture src={front} widths={[800, 1400]} sizes="(max-width: 900px) 100vw, 60vw" formats={['webp']} alt="The new masjid, beside which the brick garden will be built" loading="lazy" class="garden-img" />
     <div class="garden-text">
-      <h2 class="h2">A garden beside <span class="it">the masjid</span></h2>
+      <h2 class="h2">A garden beside the masjid</h2>
       <p class="lead">The bricks will be installed in the garden area next to the new masjid at 40th and Potter: a place your family can visit and point to for years to come.</p>
       <a class="btn" href="/new-masjid/">About the new masjid</a>
     </div>
@@ -75,7 +75,7 @@ const ideas = [
 
   <section class="wrap sec">
     <div class="cta-band">
-      <h2 class="h2">One brick. One name. <span class="it" style="display:inline-block">A lasting legacy.</span></h2>
+      <h2 class="h2">One brick. One name. <span style="display:inline-block">A lasting legacy.</span></h2>
       <a class="btn white lg" href={links.bricks} data-track="bricks" data-track-place="bricks-band">Sponsor a brick · {bricks.price}</a>
     </div>
   </section>
@@ -85,7 +85,7 @@ const ideas = [
   .hero { padding-top: clamp(40px, 5vw, 64px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 560px); gap: clamp(32px, 5vw, 72px); align-items: center; }
   .hero-text { display: flex; flex-direction: column; gap: 26px; }
   .price-row { display: flex; align-items: center; gap: 28px; flex-wrap: wrap; border-top: 1px solid var(--blue); padding-top: 24px; }
-  .price { font-size: 44px; color: var(--blue); line-height: 1; }
+  .price { font-size: 60px; color: var(--blue); line-height: 1; }
   .wall { background: #D9CFC0; border-radius: var(--r); padding: 40px 0; overflow: hidden; display: flex; flex-direction: column; gap: 6px; }
   .row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0 -18%; }
   .row.mid { grid-template-columns: 1fr; margin: 0 14%; }

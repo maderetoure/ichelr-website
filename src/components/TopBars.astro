@@ -1,0 +1,28 @@
+---
+// Thin bars above the menu: yellow for urgent announcements (top: true), then the dinner.
+import { links, dinner } from '../data/site';
+import { current as currentAnnouncements, today } from '../data/announcements';
+const notices = currentAnnouncements().filter((a) => a.top);
+---
+{notices.map((a) => (
+  <p class="notice" data-until={a.until} data-from={a.from} hidden={!!a.from && a.from > today()}><strong>{a.title}.</strong> {a.text}{a.href && <> <a href={a.href}>{a.cta}</a></>}</p>
+))}
+<a class="announce" data-until={dinner.isoStart.slice(0, 10)} href={links.dinner} data-track="dinner" data-track-place="announcement">
+  <span>{dinner.title} · {dinner.date}</span> <span class="announce-cta">Reserve your seat</span>
+</a>
+
+<script>
+  import { today } from '../data/announcements';
+  // Announcements come and go on their dates, even if the site has not been rebuilt since.
+  document.querySelectorAll<HTMLElement>('[data-until]').forEach((el) => { if (el.dataset.until! < today()) el.remove(); else el.hidden = (el.dataset.from ?? '') > today(); });
+  document.querySelectorAll('[data-announcements]').forEach((s) => { (s as HTMLElement).hidden = !s.querySelector('[data-until]:not([hidden])'); });
+</script>
+
+<style>
+  .notice { background: #F9DE9A; color: var(--ink); text-align: center; font-size: 16px; padding: 12px var(--pad); text-wrap: balance; }
+  .notice a { font-weight: 600; white-space: nowrap; }
+  .notice + .notice { border-top: 1px solid rgba(22, 33, 58, .2); }
+  .announce { display: block; background: var(--navy); color: #fff; text-align: center; font-size: 15px; padding: 11px var(--pad); text-decoration: none; }
+  .announce:hover { color: #fff; background: var(--navy); }
+  .announce-cta { font-weight: 600; text-decoration: underline; white-space: nowrap; }
+</style>

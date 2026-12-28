@@ -19,6 +19,7 @@ export function prayerDay(now = new Date()) {
   return {
     date: now.toLocaleDateString('en-US', { timeZone: TZ, weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }),
     times: each((_, d) => time(d)),
+    next: Object.keys(begins).find((n) => begins[n] > now) ?? null, // null after Isha
     // On Fridays Jumuah takes the place of the Dhuhr congregation.
     iqamah: each((n, d) => friday && n === 'Dhuhr' ? `Jumuah ${prayer.jumuah}` : `Iqamah ${time(new Date(d.getTime() + prayer.iqamahAfter[n] * 60_000))}`),
   };

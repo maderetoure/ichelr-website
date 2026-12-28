@@ -1,29 +1,28 @@
 ---
+// Announcements card on the homepage. Items come and go on their dates (script in TopBars).
 import { current, today } from '../data/announcements';
 const items = current();
 ---
 {items.length > 0 && (
-  <section id="announcements" class="wrap sec" aria-labelledby="an-h" data-announcements>
-    <div class="panel">
-      <h2 id="an-h" class="h2"><span class="it">Announcements</span></h2>
-      <ul>
-        {items.map((a) => (
-          <li data-until={a.until} data-from={a.from} hidden={!!a.from && a.from > today()}>
-            <p class="eyebrow">{a.label}</p>
-            <div><h3 class="h3">{a.title}</h3><p class="body">{a.text}</p></div>
-            {a.href && <a class="link-arrow" href={a.href}>{a.cta}</a>}
-          </li>
-        ))}
-      </ul>
-    </div>
-  </section>
+  <article id="announcements" class="ann" data-announcements aria-labelledby="an-h">
+    <h2 id="an-h">Announcements</h2>
+    <ul>
+      {items.map((a) => (
+        <li data-until={a.until} data-from={a.from} hidden={!!a.from && a.from > today()}>
+          <h3 class="h3">{a.title}</h3>
+          <p>{a.text}</p>
+          {a.href && <a href={a.href}>{a.cta}</a>}
+        </li>
+      ))}
+    </ul>
+  </article>
 )}
 
 <style>
-  ul { list-style: none; margin: 24px 0 0; padding: 0; border-top: 1px solid var(--blue); }
-  li[hidden] { display: none; }
-  li:not([hidden]) { display: grid; grid-template-columns: 150px minmax(0, 1fr) auto; gap: 6px 24px; align-items: baseline; padding: 20px 0; border-bottom: 1px solid var(--track); }
-  li:last-child { border-bottom: 0; padding-bottom: 0; }
-  .body { margin-top: 4px; }
-  @media (max-width: 760px) { li:not([hidden]) { grid-template-columns: 1fr; padding: 18px 0; } .h3 { font-size: 20px; } .link-arrow { justify-self: start; margin-block: 0 -8px; } }
+  .ann { background: var(--tint); color: var(--navy); }
+  .ann[hidden], li[hidden] { display: none; }
+  ul { list-style: none; margin: 0; padding: 0; }
+  li { padding: 16px 0; border-top: 2px solid var(--blue); }
+  li p { margin-top: 4px; text-wrap: pretty; }
+  a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; color: inherit; text-underline-offset: 5px; }
 </style>

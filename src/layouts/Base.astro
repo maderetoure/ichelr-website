@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import TopBars from '../components/TopBars.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { org, links } from '../data/site';
@@ -7,12 +8,12 @@ import { org, links } from '../data/site';
 interface Props {
   title: string;
   description: string;
-  overlayHeader?: boolean;
+  ownHeader?: boolean; // the page places <Header> itself (homepage)
   image?: string;
   jsonLd?: Record<string, unknown>;
   noindex?: boolean;
 }
-const { title, description, overlayHeader = false, image = '/og-image.jpg', jsonLd, noindex = false } = Astro.props;
+const { title, description, ownHeader = false, image = '/og-image.jpg', jsonLd, noindex = false } = Astro.props;
 const path = Astro.url.pathname;
 const canonical = new URL(path, Astro.site).href;
 const ogImage = new URL(image, Astro.site).href;
@@ -57,7 +58,8 @@ const orgLd = {
   <body>
     <a class="skip" href="#main">Skip to content</a>
     <div class="top">
-      <Header overlay={overlayHeader} current={path} />
+      <TopBars />
+      {!ownHeader && <Header current={path} />}
       <slot name="hero" />
     </div>
     <main id="main">
@@ -69,9 +71,9 @@ const orgLd = {
       <a class="btn" href="/bricks/">Sponsor a brick</a>
     </div>
     <script>
-      // Phone give bar appears once the visitor scrolls past the top of the page.
+      // Phone give bar appears once the visitor scrolls past the top of the page (on the homepage, past the drawing).
       const gb = document.querySelector('.givebar');
-      const onScroll = () => gb?.classList.toggle('show', window.scrollY > 520);
+      const onScroll = () => gb?.classList.toggle('show', (() => { const t = document.querySelector('.track'); return t ? t.getBoundingClientRect().bottom < innerHeight * .6 : scrollY > 520; })());
       addEventListener('scroll', onScroll, { passive: true }); onScroll();
       // Counts clicks on giving links. Completed gifts are counted in Zeffy, not here.
       document.addEventListener('click', (e) => {

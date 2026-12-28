@@ -28,6 +28,7 @@ export const fund = {
   goal: 600000,
   raised: 200000,
   raisedLabel: '$200,000+',
+  headline: 'One third of the way up', // homepage headline: change it when `raised` changes. The drawing fills in by itself.
   remainingLabel: 'Under $400,000',
   updated: 'December 2026',
   useOfFunds: null as string | null, // ICHE statement

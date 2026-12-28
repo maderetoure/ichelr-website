@@ -1,12 +1,21 @@
 ---
+// Last section of a page: runs straight into the footer.
 import { links } from '../data/site';
 ---
-<section class="wrap sec">
-  <div class="cta-band">
+<section class="monthly" aria-labelledby="mo-h">
+  <div class="wrap">
+    <h2 id="mo-h">Become a monthly builder</h2>
     <div>
-      <h2 class="h2">Become a <span class="it">monthly builder</span></h2>
       <p>Any amount, every month. A steady gift keeps construction moving, and the good of a masjid continues long after it is built: Sadaqah Jariyah.</p>
+      <a class="btn fill lg" href={links.donate} data-track="donate" data-track-place="monthly-band">Give monthly</a>
     </div>
-    <a class="btn white lg" href={links.donate} data-track="donate" data-track-place="monthly-band">Give monthly</a>
   </div>
 </section>
+
+<style>
+  .monthly { margin-top: var(--gap-sec); margin-bottom: calc(var(--gap-sec) * -1); background: var(--navy); color: #fff; }
+  .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 20px clamp(36px, 6vw, 96px); align-items: center; padding-block: clamp(56px, 7vw, 100px) clamp(28px, 4vw, 56px); }
+  h2 { color: #fff; font-size: clamp(44px, 6vw, 92px); line-height: .98; }
+  p { margin-bottom: 22px; max-width: 34em; }
+  @media (max-width: 900px) { .wrap { grid-template-columns: 1fr; } }
+</style>
