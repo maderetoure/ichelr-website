@@ -1,0 +1,13 @@
+---
+// The gold engraved brick. Every [data-brick] on the page changes together when a visitor types a name.
+import { styles, layout } from '../data/brick';
+const s = styles[0];
+---
+<svg data-brick viewBox="0 0 560 250" role="img" aria-label="Sample engraved brick">
+  <rect width="560" height="250" rx="8" fill="#E3A51F" />
+  <rect x="14" y="14" width="532" height="222" rx="4" fill="none" stroke="#001F52" stroke-opacity=".45" stroke-width="2" />
+  <g fill="#001F52" font-family="Cinzel, Georgia, serif" font-weight="700" text-anchor="middle" letter-spacing="1.5">
+    {layout(s.before, s.sample, s.after).map((l) => <text x="280" y={l.y} font-size={l.s}>{l.t}</text>)}
+  </g>
+</svg>
+<style>svg { display: block; width: 100%; height: auto; }</style>

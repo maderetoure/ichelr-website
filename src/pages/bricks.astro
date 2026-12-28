@@ -1,11 +1,12 @@
 ---
 import { Picture } from 'astro:assets';
 import Base from '../layouts/Base.astro';
-import Brick from '../components/Brick.astro';
+import GoldBrick from '../components/GoldBrick.astro';
 import Draft from '../components/Draft.astro';
 import Faq from '../components/Faq.astro';
 import ZeffyForm from '../components/ZeffyForm.astro';
 import { bricks, SHOW_DRAFTS } from '../data/site';
+import { styles } from '../data/brick';
 import front from '../assets/rendering-front.jpg';
 
 const faq = [
@@ -16,67 +17,65 @@ const faq = [
   { q: 'When will the bricks be installed?', a: bricks.installDate },
   { q: 'Will I get a receipt?', a: 'Zeffy emails a receipt. An extra donation added at checkout is marked tax-receipt eligible.' },
 ];
-const ideas = [
-  ['The', 'Family name', 'Family'],
-  ['In loving memory of', 'Your loved one', ''],
-  ['In honor of', 'Our parents', ''],
-  ['For our children', 'And theirs', ''],
-];
+// The wall behind the opening: line-drawn bricks, a few of them lighter
+const W = 176, H = 84, G = 8, COLS = 5, ROWS = 4;
+const wall = Array.from({ length: ROWS * (COLS + 1) }, (_, n) => {
+  const r = Math.floor(n / (COLS + 1)), c = n % (COLS + 1), k = c % COLS;
+  return { x: c * (W + G) - (r % 2 ? (W + G) / 2 : 0), y: r * (H + G) + G / 2, o: [0.04, 0.11, 0.02, 0.07, 0.15, 0.03, 0.09][(r * 3 + k * 2) % 7] };
+});
 ---
 <Base title="Personalized Engraved Bricks" description="Sponsor a personalized engraved brick for $150, set in the garden beside ICHE's new masjid at 40th and Potter in Little Rock. Installments welcome.">
-  <section class="wrap hero">
-    <div class="hero-text">
-      <p class="eyebrow">Personalized Engraved Bricks</p>
-      <h1 class="h1">Leave your mark.<br />Build a legacy.</h1>
-      <p class="lead">Put your family's name, or the name of someone you love, on a brick set in the garden beside the new masjid. Every brick goes to the building fund.</p>
-      <div class="price-row">
-        <p><span class="price it">{bricks.price}</span><br /><span class="small">per brick · installments welcome</span></p>
-        <a class="btn fill lg" href="#form" data-track="bricks" data-track-place="bricks-hero">Sponsor a brick</a>
+  <section class="hero" aria-labelledby="b-h">
+    <svg class="wall" aria-hidden="true">
+      <defs><pattern id="bricks" width={COLS * (W + G)} height={ROWS * (H + G)} patternUnits="userSpaceOnUse">
+        <g fill="#fff" stroke="#fff" stroke-opacity=".3" stroke-width="1.5">{wall.map((b) => <rect x={b.x} y={b.y} width={W} height={H} rx="4" fill-opacity={b.o} />)}</g>
+      </pattern></defs>
+      <rect width="100%" height="100%" fill="url(#bricks)" />
+    </svg>
+    <div class="wrap hero-in">
+      <div class="hero-text">
+        <h1 id="b-h" class="h1">Leave your mark.<br />Build a legacy.</h1>
+        <p class="lead">Put your family's name, or the name of someone you love, on a brick set in the garden beside the new masjid. Every brick goes to the building fund.</p>
+        <div class="price-row">
+          <p><span class="price it">{bricks.price}</span><br />per brick, installments welcome</p>
+          <a class="btn fill lg" href="#form" data-track="bricks" data-track-place="bricks-hero">Sponsor a brick</a>
+        </div>
       </div>
-    </div>
-    <figure>
-      <div class="wall" aria-hidden="true">
-        <div class="row"><Brick /><Brick /></div>
-        <div class="row mid"><Brick line1="The" line2="Your family name" line3="Family" /></div>
-        <div class="row"><Brick /><Brick /></div>
+      <div class="try">
+        <div class="set"><GoldBrick /></div>
+        <form class="controls" hidden>
+          <label for="brick-name">Type a name to see it on a brick</label>
+          <input id="brick-name" type="text" maxlength="24" autocomplete="off" spellcheck="false" placeholder="Your name" />
+          <fieldset>
+            <legend class="sr-only">Kind of dedication</legend>
+            {styles.map((t, i) => <label class="pick"><input type="radio" name="style" value={i} checked={i === 0} /><span>{t.label}</span></label>)}
+          </fieldset>
+          <p class="fine">A preview only. The finished brick may look different.{(bricks.size || SHOW_DRAFTS) && <> Brick size and lettering: <Draft value={bricks.size} label="brick size and lettering" /></>}</p>
+        </form>
       </div>
-      <figcaption>Sample inscription.{(bricks.size || SHOW_DRAFTS) && <> Final brick size and lettering: <Draft value={bricks.size} label="brick size and lettering" /></>}</figcaption>
-    </figure>
-  </section>
-
-  <section class="wrap sec split" aria-labelledby="how-h">
-    <h2 id="how-h" class="h2">How it works</h2>
-    <ol class="steps">
-      <li><span class="k">1</span><span class="t">Choose your words</span><span class="d">A family name, a dedication, or a name in memory.{(bricks.limits || SHOW_DRAFTS) && <> Engraving limits: <Draft value={bricks.limits} label="lines and characters" /></>}</span></li>
-      <li><span class="k">2</span><span class="t">Fill in the form</span><span class="d">{bricks.price} per brick, paid at once or in installments. You can add a donation to the building fund at checkout.</span></li>
-      <li><span class="k">3</span><span class="t">Set in the garden</span><span class="d">Your brick is installed in the garden area next to the new masjid, where it stays for as long as the masjid stands.</span></li>
-    </ol>
-  </section>
-
-  <section class="wrap sec" aria-labelledby="ideas-h">
-    <div class="split" style="align-items:end">
-      <h2 id="ideas-h" class="h2">Ideas for your brick</h2>
-      <p class="body">Families often honor parents and grandparents, remember someone who has passed, or dedicate a brick to their children. These are sample inscriptions.</p>
-    </div>
-    <div class="cols-4" style="margin-top:36px">
-      {ideas.map(([a, b, c]) => <Brick line1={a} line2={b} line3={c} />)}
     </div>
   </section>
 
   <section class="wrap sec split" aria-labelledby="s-h">
     <div class="side">
       <h2 id="s-h" class="h2">Sponsor your brick</h2>
-      <p class="body">{bricks.price} per brick, paid at once or in installments. Zeffy processes the payment securely and emails your receipt.</p>
+      <div class="yours"><GoldBrick /></div>
+      <button class="btn copy-words" type="button" hidden>Copy my words</button>
+      <ol class="how">
+        <li><b>Choose your words.</b> A family name, a dedication, or a name in memory.{(bricks.limits || SHOW_DRAFTS) && <> Engraving limits: <Draft value={bricks.limits} label="lines and characters" /></>}</li>
+        <li><b>Fill in the form.</b> {bricks.price} per brick, paid at once or in installments. Zeffy processes the payment securely and emails your receipt.</li>
+        <li><b>See it in the garden.</b> Your brick is set beside the new masjid, where it stays for as long as the masjid stands.</li>
+      </ol>
     </div>
     <ZeffyForm type="bricks" title="Engraved brick form, by Zeffy" backup="Sponsor on Zeffy instead" />
   </section>
 
-  <section class="wrap sec garden">
-    <Picture src={front} widths={[800, 1400]} sizes="(max-width: 900px) 100vw, 60vw" formats={['webp']} alt="The new masjid, beside which the brick garden will be built" loading="lazy" class="garden-img" />
-    <div class="garden-text">
-      <h2 class="h2">A garden beside the masjid</h2>
-      <p class="lead">The bricks will be installed in the garden area next to the new masjid at 40th and Potter: a place your family can visit and point to for years to come.</p>
-      <a class="btn" href="/new-masjid/">About the new masjid</a>
+  <section class="sec garden" aria-labelledby="g-h">
+    <Picture src={front} widths={[800, 1400, 2000]} sizes="100vw" formats={['webp']} alt="The new masjid, beside which the brick garden will be built" loading="lazy" class="garden-img" />
+    <div class="wrap garden-text">
+      <h2 id="g-h" class="h2">A garden beside the masjid</h2>
+      <p class="lead">A place at 40th and Potter your family can visit and point to for years to come.</p>
+      <a class="btn ghost-white" href="/new-masjid/">About the new masjid</a>
     </div>
   </section>
 
@@ -90,17 +89,75 @@ const ideas = [
   </section>
 </Base>
 
+<script>
+  import { styles, layout } from '../data/brick';
+  const form = document.querySelector<HTMLFormElement>('.controls')!;
+  const input = form.querySelector<HTMLInputElement>('#brick-name')!;
+  const copy = document.querySelector<HTMLButtonElement>('.copy-words')!;
+  let words = '';
+  const draw = () => {
+    const s = styles[Number(new FormData(form).get('style'))], name = input.value.trim();
+    input.placeholder = s.sample;
+    words = [s.before, name || s.sample, s.after].filter(Boolean).join(' ');
+    document.querySelectorAll('[data-brick]').forEach((svg) => {
+      svg.setAttribute('aria-label', `Engraved brick reading: ${words}`);
+      const text = svg.querySelectorAll('text');
+      layout(s.before, name || s.sample, s.after).forEach((l, i) => { text[i].textContent = l.t; text[i].setAttribute('y', String(l.y)); text[i].setAttribute('font-size', String(l.s)); });
+    });
+    copy.hidden = !name;
+    copy.textContent = 'Copy my words';
+  };
+  form.hidden = false;
+  form.addEventListener('input', draw);
+  form.addEventListener('submit', (e) => { e.preventDefault(); input.blur(); });
+  copy.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(words); copy.textContent = 'Copied. Paste it in the form'; } catch { copy.textContent = words; }
+  });
+  draw();
+</script>
+
 <style>
-  .hero { padding-top: clamp(40px, 5vw, 64px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 560px); gap: clamp(32px, 5vw, 72px); align-items: center; }
-  .hero-text { display: flex; flex-direction: column; gap: 26px; }
-  .price-row { display: flex; align-items: center; gap: 28px; flex-wrap: wrap; border-top: 1px solid var(--blue); padding-top: 24px; }
-  .price { font-size: 60px; color: var(--blue); line-height: 1; }
-  .wall { background: #D9CFC0; border-radius: var(--r); padding: 40px 0; overflow: hidden; display: flex; flex-direction: column; gap: 6px; }
-  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0 -18%; }
-  .row.mid { grid-template-columns: 1fr; margin: 0 14%; }
-  .side { display: flex; flex-direction: column; gap: 16px; }
-  .garden { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 64px); align-items: center; }
-  :global(.garden-img) { width: 100%; height: clamp(280px, 34vw, 460px); object-fit: cover; border-radius: var(--r); }
-  .garden-text { display: flex; flex-direction: column; gap: 20px; align-items: flex-start; }
-  @media (max-width: 900px) { .hero, .garden { grid-template-columns: 1fr; } }
+  .hero { position: relative; overflow: hidden; background: var(--blue); color: #fff; }
+  .wall { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0, 31, 82, .92) 18%, rgba(0, 31, 82, .55) 50%, transparent 78%); }
+  .hero-in { position: relative; z-index: 1; padding-block: clamp(44px, 6vw, 96px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 80px); align-items: center; }
+  .hero-text { display: flex; flex-direction: column; gap: 24px; }
+  .hero h1, .hero .lead { color: #fff; }
+  .price-row { display: flex; align-items: center; gap: 28px; flex-wrap: wrap; }
+  .price { font-size: 68px; color: #F2B632; line-height: 1; }
+  .set { background: var(--blue); padding: 8px; border-radius: 10px; }
+  .controls { margin-top: 16px; background: var(--navy); border-radius: var(--r); padding: 20px 22px; }
+  .controls > label { display: block; font-weight: 600; margin-bottom: 8px; }
+  .controls input[type='text'] { width: 100%; min-height: 52px; padding: 0 16px; border: 0; border-radius: var(--r); background: #fff; color: var(--ink); font: 500 19px Barlow, Amiri, sans-serif; }
+  fieldset { border: 0; margin: 14px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .pick { position: relative; }
+  .pick input { position: absolute; inset: 0; opacity: 0; cursor: pointer; margin: 0; width: 100%; height: 100%; }
+  .pick span { display: flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid rgba(255, 255, 255, .55); border-radius: var(--r); font-size: 16px; font-weight: 500; }
+  .pick input:checked + span { background: #F2B632; border-color: #F2B632; color: var(--navy); font-weight: 600; }
+  .pick input:focus-visible + span { outline: 3px solid #fff; outline-offset: 2px; }
+  .fine { margin-top: 12px; font-size: 14px; color: #D5DEEE; }
+  .side { display: flex; flex-direction: column; gap: 18px; }
+  .yours { max-width: 360px; }
+  .copy-words { max-width: 360px; }
+  .copy-words[hidden] { display: none; }
+  .how { margin: 6px 0 0; padding-left: 1.2em; display: grid; gap: 14px; color: var(--text); font-size: 17px; }
+  .how b { color: var(--navy); }
+  .how li::marker { color: var(--blue); font-weight: 600; }
+  .garden { position: relative; background: var(--navy); }
+  .garden :global(.garden-img) { width: 100%; height: clamp(440px, 46vw, 680px); object-fit: cover; object-position: 50% 60%; }
+  .garden::after { content: ''; position: absolute; inset: 0; background: linear-gradient(20deg, rgba(0, 31, 82, .96) 16%, rgba(0, 31, 82, .62) 42%, transparent 66%); }
+  .garden-text { position: absolute; z-index: 1; left: 0; right: 0; bottom: clamp(28px, 5vw, 72px); display: flex; flex-direction: column; gap: 16px; align-items: flex-start; }
+  .garden h2, .garden .lead { color: #fff; max-width: 15em; }
+  @media (max-width: 900px) {
+    .hero::after { background: linear-gradient(rgba(0, 31, 82, .9), rgba(0, 31, 82, .72) 45%, transparent 75%); }
+    .hero-in { grid-template-columns: minmax(0, 1fr); }
+    .yours:has(+ .copy-words[hidden]) { display: none; } /* the same sample brick is just above */
+    .garden::after { display: none; }
+    .garden :global(.garden-img) { height: auto; aspect-ratio: 4 / 3; }
+    .garden-text { position: static; padding-block: 28px 40px; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .set { animation: lay .7s .25s cubic-bezier(.2, .8, .3, 1) backwards; }
+  }
+  @keyframes lay { from { opacity: 0; transform: translateY(-36px); } }
 </style>
