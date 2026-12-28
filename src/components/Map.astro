@@ -1,11 +1,13 @@
 ---
+// `wide` (homepage): the map runs edge to edge in greyscale, with the address above it.
 // Google map of the masjid with a button that opens directions (in the Maps app on most phones).
 import { org } from '../data/site';
+const { wide = false } = Astro.props as { wide?: boolean };
 const addr = `${org.address.street}, ${org.address.city}, ${org.address.state} ${org.address.zip}`;
 const embed = `https://www.google.com/maps?q=${encodeURIComponent(addr)}&output=embed`;
 const directions = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(addr)}`;
 ---
-<div class="mapbox">
+<div class:list={['mapbox', { wide }]}>
   <iframe src={embed} title={`Map of ${addr}`} loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
   <div class="bar-row">
     <p><strong>{org.address.street}</strong><br />{org.address.city}, {org.address.state} {org.address.zip}</p>
@@ -19,5 +21,8 @@ const directions = `https://www.google.com/maps/dir/?api=1&destination=${encodeU
   .bar-row { display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: center; justify-content: space-between; padding: 18px 22px; }
   p { line-height: 1.45; color: var(--text); }
   strong { font-size: 18px; font-weight: 600; color: var(--ink); }
+  .wide { border: 0; border-radius: 0; display: flex; flex-direction: column-reverse; }
+  .wide iframe { filter: grayscale(1); }
+  .wide .bar-row { width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 var(--pad) 28px; }
   @media (max-width: 520px) { .btn { width: 100%; } }
 </style>
