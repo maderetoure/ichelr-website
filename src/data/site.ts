@@ -63,16 +63,9 @@ export const bricks = {
   installDate: null as string | null,
 };
 
-// Start times are calculated daily in prayer-times.ts. Iqamah times stay hidden until ICHE shares
-// its schedule: replace null with a time such as '6:15 AM' and the Iqamah column appears.
+// Athan times are calculated daily in prayer-times.ts; iqamah follows by this many minutes.
 export const prayer = {
-  iqamah: {
-    Fajr: null,
-    Dhuhr: null,
-    Asr: null,
-    Maghrib: null,
-    Isha: null,
-  } as Record<string, string | null>,
+  iqamahAfter: { Fajr: 30, Dhuhr: 15, Asr: 15, Maghrib: 15, Isha: 15 } as Record<string, number>,
   jumuah: '1:15 PM',
   taaleem: '1:30 PM', // year-round
 };

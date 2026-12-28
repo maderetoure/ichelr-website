@@ -32,12 +32,13 @@ const eventLd = {
   <section class="wrap hero">
     <Picture src={flyer} widths={[500, 1000]} sizes="(max-width: 900px) 100vw, 480px" formats={['webp']} alt={`${dinner.fullTitle} flyer`} class="flyer" loading="eager" />
     <div class="hero-text">
-      <p class="eyebrow">New Masjid Fundraising Dinner · {dinner.date}</p>
+      <p class="eyebrow">New Masjid Fundraising Dinner</p>
       <h1 class="h1">The 100 Muslim Men/Imams <span class="it">Dinner</span></h1>
       <dl class="deflist">
         <dt>Date</dt><dd>{dinner.date}</dd>
         <dt>Time</dt><dd>{dinner.time}</dd>
         <dt>Venue</dt><dd>{(dinner.venue || SHOW_DRAFTS) && <><Draft value={dinner.venue} label="venue name" /><br /></>}<span style="font-weight:400">{dinner.address}</span></dd>
+        <dt>Tickets</dt><dd>Seat $1,000<br />Family seat $150<br />Table $10,000</dd>
       </dl>
       <div class="btn-row">
         <a class="btn fill lg" href={links.dinner} data-track="dinner" data-track-place="dinner-hero">Reserve your seat</a>
@@ -102,5 +103,5 @@ const eventLd = {
   .ticket { gap: 12px; align-items: flex-start; }
   .tprice { font-size: 40px; color: var(--blue); line-height: 1.1; }
   .ticket .btn { margin-top: auto; }
-  @media (max-width: 900px) { .hero { grid-template-columns: 1fr; } :global(.flyer) { max-width: 480px; } }
+  @media (max-width: 900px) { .hero { grid-template-columns: 1fr; } .hero-text { order: -1; } :global(.flyer) { max-width: 480px; } }
 </style>

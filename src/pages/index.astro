@@ -12,7 +12,7 @@ import PrayerScript from '../components/PrayerScript.astro';
 import { links, fund, prayer, dinner, org } from '../data/site';
 import { prayerDay } from '../data/prayer-times';
 import front from '../assets/rendering-front.jpg';
-import parking from '../assets/rendering-parking.jpg';
+import foundation from '../assets/community/foundation.jpg';
 import siteplan from '../assets/site-plan.png';
 import flyer from '../assets/dinner-flyer.jpg';
 import imam from '../assets/imam-faruq-rasheed.jpg';
@@ -25,6 +25,7 @@ const today = prayerDay();
       <div class="hero-shade" aria-hidden="true"></div>
       <p class="credit">Rendering: Woods Group Architects</p>
     </div>
+    <a class="pt-jump" href="#prayer">Today's prayer times <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg></a>
     <div class="hero-panel">
       <p class="eyebrow">New masjid · 40th St &amp; Potter St, Little Rock</p>
       <h1 id="hero-h">Building a Masjid.<br /><span class="it">Building a Legacy.</span></h1>
@@ -41,52 +42,41 @@ const today = prayerDay();
     <dl class="facts" style="margin-top:40px">
       <div><dt>Building goal</dt><dd>$600,000</dd></div>
       <div><dt>Jumuah</dt><dd>Fridays, {prayer.jumuah}</dd></div>
-      <div><dt>Engraved bricks</dt><dd>$150, installments welcome</dd></div>
+      <div><dt>Engraved bricks</dt><dd>$150 each</dd></div>
       <div><dt>Pray with us</dt><dd>{org.address.street}</dd></div>
     </dl>
   </div>
 
-  <section class="wrap" style="margin-top:64px" aria-labelledby="p-h">
-    <div class="panel progress">
-      <div>
-        <h2 id="p-h" class="eyebrow">Building fund</h2>
+  <section class="wrap built" aria-labelledby="fd-h">
+    <Picture src={foundation} widths={[500, 960]} sizes="(max-width: 900px) 100vw, 55vw" formats={['webp']} alt="The new masjid's freshly poured concrete foundation with a rounded front, houses and trees behind it" class="photo" loading="lazy" />
+    <div class="built-text">
+      <h2 id="fd-h" class="h2">The foundation <span class="it">is in</span></h2>
+      <p class="lead">For decades this community has prayed in a converted theater on Wright Avenue. On September 28, 2026, the concrete was poured for its new home at 40th and Potter.</p>
+      <div class="fund">
+        <p class="eyebrow">Building fund</p>
         <p class="amount"><span class="it">{fund.raisedLabel}</span> <span class="of">of $600,000</span></p>
-      </div>
-      <div>
         <Progress />
-        <p class="small" style="margin-top:10px">Updated {fund.updated} · Figures from ICHE and Zeffy</p>
+        <p class="small">Updated {fund.updated} · Figures from ICHE and Zeffy</p>
       </div>
       <div class="btn-row">
-        <a class="btn fill" href={links.donate} data-track="donate" data-track-place="progress">Give once</a>
-        <a class="btn" href={links.donate} data-track="donate" data-track-place="progress-monthly" style="background:#fff">Give monthly</a>
+        <a class="btn fill lg" href={links.donate} data-track="donate" data-track-place="progress">Help raise the walls</a>
+        <a class="btn lg" href="/new-masjid/">Follow the project</a>
       </div>
     </div>
   </section>
 
-  <section class="wrap" style="margin-top:48px" aria-labelledby="pt-h">
+  <section id="prayer" class="wrap sec" aria-labelledby="pt-h">
     <div class="prayer">
       <div class="pt-head">
         <h2 id="pt-h" class="pt-title">Prayer times</h2>
-        <p class="small">Start times · <span data-prayer-date>{today.date}</span></p>
+        <p class="small">Athan and iqamah · <span data-prayer-date>{today.date}</span></p>
         <a class="link-arrow" href="/visit/">Full schedule</a>
       </div>
-      <PrayerSun times={today.times} />
+      <PrayerSun times={today.times} iqamah={today.iqamah} />
       <div class="jumuah">
         <Image src={imam} width={120} height={120} format="webp" alt="" class="jm-photo" />
         <div><p class="small">Jumuah · every Friday</p><p class="jm-time">{prayer.jumuah}</p><p class="small">Khutbah: {org.imamShort}</p></div>
       </div>
-    </div>
-  </section>
-
-  <section class="sec bleed" aria-labelledby="wa-h">
-    <Picture src={parking} widths={[900, 1440, 2400]} sizes="100vw" formats={['webp']} alt="The new masjid seen from the parking lot" class="bleed-img" />
-    <div class="bleed-shade" aria-hidden="true"></div>
-    <div class="wrap bleed-text">
-      <div>
-        <h2 id="wa-h" class="h2" style="color:#fff">From Wright Avenue to 40th &amp; Potter</h2>
-        <p style="color:#E8EDF7;margin-top:14px;max-width:34em;font-size:18px">For decades this community has prayed in a converted theater on Wright Avenue. The building is old. The new masjid will serve the next generation of worship, learning and service.</p>
-      </div>
-      <div class="btn-row"><a class="btn white" href="/new-masjid/">See the plans</a><a class="btn ghost-white" href="/about/">Our history</a></div>
     </div>
   </section>
 
@@ -98,17 +88,11 @@ const today = prayerDay();
 
   <section class="sec imam-band" aria-labelledby="im-h">
     <div class="wrap imam">
-      <Picture src={imam} widths={[440, 880]} sizes="(max-width: 900px) 100vw, 440px" formats={['webp']} alt="Portrait of Imam Faruq Bilal Rasheed" class="imam-photo" loading="lazy" />
+      <Picture src={imam} widths={[320, 640]} sizes="(max-width: 900px) 200px, 320px" formats={['webp']} alt="Portrait of Imam Faruq Bilal Rasheed" class="imam-photo" loading="lazy" />
       <div class="imam-text">
         <p class="eyebrow" style="color:#C9D4EA">Our Resident Imam</p>
         <h2 id="im-h" class="h2" style="color:#fff">Imam <span class="it">Faruq Bilal Rasheed</span></h2>
-        <p>Imam Faruq embraced Al-Islam in 1976 at Masjid Mu'min in Oklahoma City. In 1979 he was selected Imam of Masjid Al-Falah in Lawton, Oklahoma, and in 1980 he performed Hajj with 300 members of the community of Imam W. Deen Mohammed.</p>
-        <p>After witnessing the groundbreaking for the New Africa Subdivision in Little Rock in 2007, he built a home there and moved from Oklahoma in 2011. He joined ICHE and has served as its Resident Imam since 2018. Today he leads the work of building a new masjid for the next generation and beyond.</p>
-        <dl class="imam-facts">
-          <div><dt>Embraced Islam</dt><dd class="it">1976</dd></div>
-          <div><dt>First served as Imam</dt><dd class="it">1979</dd></div>
-          <div><dt>Resident Imam, ICHE</dt><dd class="it">Since 2018</dd></div>
-        </dl>
+        <p>Imam Faruq embraced Al-Islam in 1976 and has served as ICHE's Resident Imam since 2018. Today he leads the work of building a new masjid for the next generation and beyond.</p>
         <a class="btn ghost-white" href="/about/#imam">Read his story</a>
       </div>
     </div>
@@ -136,9 +120,7 @@ const today = prayerDay();
         <div class="way-body">
           <h3 class="h3">New Masjid Building Fund</h3>
           <p class="body">Give once or every month. Every gift goes to the building fund, with a tax receipt by email.</p>
-          <Progress />
-          <p class="small">{fund.raisedLabel} of $600,000</p>
-          <a class="btn fill" href={links.donate} data-track="donate" data-track-place="ways">Donate</a>
+          <a class="btn" href="/new-masjid/#money">See the progress</a>
         </div>
       </article>
       <article class="way">
@@ -146,7 +128,7 @@ const today = prayerDay();
         <div class="way-body">
           <h3 class="h3">Personalized Engraved Bricks</h3>
           <p class="body">A name for your family or a loved one, set in the garden beside the new masjid. $150, payable in installments.</p>
-          <a class="btn fill" href="/bricks/">Sponsor a brick · $150</a>
+          <a class="btn fill" href="/bricks/">Sponsor a brick</a>
         </div>
       </article>
       <article class="way">
@@ -211,10 +193,16 @@ const today = prayerDay();
     .credit { left: auto; right: 12px; }
   }
 
-  .progress { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 24px 56px; align-items: center; }
+  .pt-jump { display: none; }
+  @media (max-width: 900px) { .pt-jump { display: flex; align-items: center; justify-content: space-between; min-height: 52px; padding: 0 var(--pad); background: var(--blue); color: #fff; font-weight: 600; text-decoration: none; } }
+
+  .built { margin-top: 64px; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 6fr); gap: clamp(28px, 5vw, 72px); align-items: center; }
+  .built :global(.photo) { aspect-ratio: 4 / 3; object-fit: cover; }
+  .built-text { display: flex; flex-direction: column; gap: 22px; }
+  .fund { display: flex; flex-direction: column; gap: 10px; }
   .amount { margin-top: 4px; font-size: clamp(34px, 3.2vw, 44px); line-height: 1.1; color: var(--blue); }
   .amount .of { font-size: clamp(18px, 2vw, 22px); color: var(--text); white-space: nowrap; }
-  @media (max-width: 900px) { .progress { grid-template-columns: 1fr; } }
+  @media (max-width: 900px) { .built { grid-template-columns: 1fr; margin-top: 48px; } }
 
   .prayer { border-radius: var(--r); overflow: hidden; }
   .prayer :global(dl) { border-radius: var(--r) var(--r) 0 0; overflow: hidden; }
@@ -226,28 +214,17 @@ const today = prayerDay();
   .jumuah :global(.jm-photo) { width: 60px; height: 60px; border-radius: 50%; object-fit: cover; object-position: 50% 30%; border: 2px solid #fff; flex: none; }
   .jm-time { font-size: 24px; font-weight: 600; line-height: 1.2; color: var(--blue); }
 
-  .bleed { position: relative; min-height: 640px; display: flex; align-items: flex-end; overflow: hidden; }
-  .bleed :global(.bleed-img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 40% 45%; }
-  .bleed-shade { position: absolute; left: 0; right: 0; bottom: 0; height: 70%; background: linear-gradient(0deg, rgba(0, 31, 82, .88) 0%, rgba(0, 31, 82, .5) 55%, rgba(0, 31, 82, 0) 100%); }
-  .bleed-text { position: relative; display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; flex-wrap: wrap; padding-bottom: 56px; }
-  @media (max-width: 680px) { .bleed { min-height: 560px; } .bleed-shade { height: 92%; background: linear-gradient(0deg, rgba(0, 31, 82, .92) 0%, rgba(0, 31, 82, .7) 60%, rgba(0, 31, 82, 0) 100%); } }
-
   .verse { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 16px; }
   .ar { font-family: Amiri, serif; font-size: clamp(30px, 3.6vw, 48px); line-height: 1.7; color: var(--blue); }
   .en { font-size: clamp(22px, 2.2vw, 30px); color: var(--ink); max-width: 30em; text-wrap: balance; }
 
   .imam-band { background: var(--navy); color: #fff; padding: clamp(56px, 7vw, 96px) 0; }
-  .imam { display: grid; grid-template-columns: 440px minmax(0, 1fr); gap: clamp(32px, 5vw, 72px); align-items: center; }
+  .imam { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: clamp(32px, 5vw, 72px); align-items: center; }
   .imam :global(.imam-photo) { width: 100%; aspect-ratio: 44 / 54; object-fit: cover; object-position: 50% 25%; border-radius: 8px; background: #000; }
   .imam-text { display: flex; flex-direction: column; gap: 20px; align-items: flex-start; }
   .imam-text > p:not(.eyebrow) { font-size: 18px; color: #DDE4F2; max-width: 38em; }
-  .imam-facts { margin: 8px 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid rgba(255,255,255,.5); width: 100%; }
-  .imam-facts div { padding: 16px 20px 0 0; }
-  .imam-facts div + div { padding-left: 20px; border-left: 1px solid rgba(255,255,255,.18); }
-  .imam-facts dt { font-size: 15px; color: #C9D4EA; }
-  .imam-facts dd { margin: 2px 0 0; font-size: 26px; }
-  @media (max-width: 900px) { .imam { grid-template-columns: 1fr; } .imam :global(.imam-photo) { max-width: 420px; } }
-  @media (max-width: 480px) { .imam-facts dd { font-size: 20px; } .imam-facts div + div { padding-left: 12px; } }
+  @media (max-width: 900px) { .imam { grid-template-columns: 200px minmax(0, 1fr); } }
+  @media (max-width: 680px) { .imam-band { padding: 40px 0; } .imam { grid-template-columns: 104px minmax(0, 1fr); gap: 20px; align-items: start; } .imam-text { gap: 14px; } .imam-text > p:not(.eyebrow) { font-size: 17px; } .imam-text .h2 { font-size: 26px; } }
 
   .ways { margin-top: 40px; }
   .way { border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; display: flex; flex-direction: column; }
@@ -266,4 +243,21 @@ const today = prayerDay();
   .date { width: 72px; flex: none; display: flex; flex-direction: column; align-items: center; border-right: 1px solid var(--line); padding-right: 16px; }
   .date span:first-child { font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
   .date span:last-child { font-size: 30px; font-weight: 700; font-style: italic; color: var(--blue); line-height: 1.1; }
+
+  /* Phones: small picture beside the words */
+  @media (max-width: 680px) {
+    .ways { margin-top: 28px; gap: 14px; }
+    .way { display: grid; grid-template-columns: 104px minmax(0, 1fr); }
+    .way-media { height: auto; position: relative; }
+    .way-media :global(picture) { position: absolute; inset: 0; }
+    .way-media.brick { padding: 10px; }
+    .way-media.plan { border-bottom: 0; border-right: 1px solid var(--line); }
+    .way-body { padding: 18px; gap: 10px; }
+    .way-body .h3 { font-size: 19px; }
+    .way-body .body { font-size: 16px; }
+    .way-body .btn { padding: 0 18px; }
+    .way-body .btn, .way-body .h3 { max-width: 100%; }
+    .events { margin-top: 28px; gap: 14px; }
+    .event { padding: 16px 18px; }
+  }
 </style>

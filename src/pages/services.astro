@@ -7,12 +7,12 @@ import { prayer, org, SHOW_DRAFTS } from '../data/site';
 const files = import.meta.glob<{ default: ImageMetadata }>('../assets/art/services/*.svg', { eager: true });
 const art = (name: string) => files[`../assets/art/services/${name}.svg`].default.src;
 
-type Svc = { art: string; title: string; text: string; meta: string; href: string; cta: string; confirmed: boolean };
+type Svc = { art: string; title: string; text: string; meta: string; href: string; cta: string; confirmed: boolean; main?: boolean };
 const groups: { id: string; title: string; intro: string; items: Svc[] }[] = [
   { id: 'worship', title: 'Worship and learning', intro: 'Prayer and learning are at the heart of ICHE, and everyone is welcome.', items: [
-    { art: 'daily-prayers', title: 'Five daily prayers', text: 'The five daily salah are held in congregation at 1717 Wright Avenue.', meta: 'Daily · Fajr to Isha', href: '/visit/', cta: 'See prayer times', confirmed: true },
-    { art: 'jumuah', title: 'Jumuah', text: `Friday congregational prayer with a khutbah by ${org.imamShort}.`, meta: `Fridays · ${prayer.jumuah}, year-round`, href: '/visit/', cta: 'Plan your visit', confirmed: true },
-    { art: 'taaleem', title: 'Sunday Taaleem', text: 'Weekly Islamic learning for adults, open to all.', meta: `Sundays · ${prayer.taaleem}, year-round`, href: '/visit/', cta: 'Plan your visit', confirmed: true },
+    { art: 'daily-prayers', title: 'Five daily prayers', text: 'The five daily salah are held in congregation at 1717 Wright Avenue.', meta: 'Daily · Fajr to Isha', href: '/visit/', cta: 'See prayer times', confirmed: true, main: true },
+    { art: 'jumuah', title: 'Jumuah', text: `Friday congregational prayer with a khutbah by ${org.imamShort}.`, meta: `Fridays · ${prayer.jumuah}, year-round`, href: '/visit/', cta: 'Plan your visit', confirmed: true, main: true },
+    { art: 'taaleem', title: 'Sunday Taaleem', text: 'Weekly Islamic learning for adults, open to all.', meta: `Sundays · ${prayer.taaleem}, year-round`, href: '/visit/', cta: 'Plan your visit', confirmed: true, main: true },
     { art: 'ramadan-eid', title: 'Ramadan and Eid', text: 'Taraweeh prayers, community iftars and Eid prayer during the blessed month.', meta: 'Schedule posted before Ramadan', href: '/visit/#contact', cta: 'Ask about this', confirmed: true },
     { art: 'quran-classes', title: 'Quran classes', text: 'Learning to read and understand the Quran, for adults and young people.', meta: 'Days and times to come', href: '/visit/#contact', cta: 'Ask about this', confirmed: true },
     { art: 'youth-families', title: 'Youth and families', text: 'Programs that help young Muslims and families grow in faith together.', meta: 'Days and times to come', href: '/visit/#contact', cta: 'Ask about this', confirmed: true },
@@ -49,18 +49,33 @@ const shown = groups.map((g) => ({ ...g, items: g.items.filter((i) => i.confirme
         <h2 id={`${g.id}-h`} class="h2">{g.title}</h2>
         <p class="body">{g.intro}</p>
       </div>
-      <div class="cols-3">
-        {g.items.map((s) => (
-          <article class="card">
-            <img class="art" src={art(s.art)} width="84" height="84" alt="" loading="lazy" />
-            <h3 class="h3">{s.title}</h3>
-            <p class="body" style="flex:1">{s.text}</p>
-            <p class="meta">{s.meta}</p>
-            {!s.confirmed && <span class="draft" style="align-self:flex-start">ICHE to confirm</span>}
+      {g.items.some((s) => s.main) && (
+        <div class="cols-3 main">
+          {g.items.filter((s) => s.main).map((s) => (
+            <article class="card">
+              <img class="art" src={art(s.art)} width="84" height="84" alt="" loading="lazy" />
+              <h3 class="h3">{s.title}</h3>
+              <p class="meta">{s.meta}</p>
+              <p class="body" style="flex:1">{s.text}</p>
+              <a class="link-arrow" href={s.href}>{s.cta}</a>
+            </article>
+          ))}
+        </div>
+      )}
+      <ul class="list">
+        {g.items.filter((s) => !s.main).map((s) => (
+          <li>
+            <img src={art(s.art)} width="56" height="56" alt="" loading="lazy" />
+            <div>
+              <h3>{s.title}</h3>
+              <p class="body">{s.text}</p>
+              <p class="small">{s.meta}</p>
+              {!s.confirmed && <span class="draft">ICHE to confirm</span>}
+            </div>
             <a class="link-arrow" href={s.href}>{s.cta}</a>
-          </article>
+          </li>
         ))}
-      </div>
+      </ul>
     </section>
   ))}
 
@@ -79,8 +94,25 @@ const shown = groups.map((g) => ({ ...g, items: g.items.filter((i) => i.confirme
   .art { width: 84px; height: 84px; margin-left: -6px; }
   .hero { padding-top: clamp(40px, 5vw, 64px); display: grid; grid-template-columns: minmax(0, 1fr) 420px; gap: clamp(32px, 5vw, 72px); align-items: end; }
   .hero-text { display: flex; flex-direction: column; gap: 26px; }
-  .jump { display: flex; flex-direction: column; gap: 12px; }
-  .jump a { font-size: 20px; font-weight: 600; text-decoration: none; }
+  .jump { display: flex; flex-direction: column; gap: 0; }
+  /* The three regular gatherings are cards; everything else is a compact list */
+  .main { margin-bottom: 32px; }
+  .list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--blue); }
+  .list li { display: grid; grid-template-columns: 56px minmax(0, 1fr) 170px; gap: 6px 24px; align-items: center; padding: 18px 0; border-bottom: 1px solid var(--line); }
+  .list img { width: 56px; height: 56px; }
+  .list h3 { font-size: 19px; font-weight: 600; color: var(--ink); }
+  .list .small { margin-top: 4px; overflow-wrap: anywhere; }
+  @media (max-width: 1024px) and (min-width: 681px) { .main { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; } .main .card { padding: 20px; } }
+  @media (max-width: 680px) {
+    .main { gap: 14px; }
+    .main .card { padding: 18px; display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 4px 16px; }
+    .main .art { width: 56px; height: 56px; margin: 0; grid-row: 1 / 5; }
+    .list li { grid-template-columns: 44px minmax(0, 1fr); gap: 2px 16px; align-items: start; padding: 16px 0; }
+    .list img { width: 44px; height: 44px; }
+    .list .body { font-size: 16px; }
+    .list .link-arrow { grid-column: 2; justify-self: start; margin-block: 0 -10px; }
+  }
+  .jump a { display: flex; align-items: center; min-height: 44px; font-size: 20px; font-weight: 600; text-decoration: none; }
   .jump a:hover { text-decoration: underline; }
   @media (max-width: 900px) { .hero { grid-template-columns: 1fr; } }
 </style>

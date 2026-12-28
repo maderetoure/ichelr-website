@@ -5,10 +5,9 @@ import Map from '../components/Map.astro';
 import { Picture } from 'astro:assets';
 import meal from '../assets/community/community-meal.jpg';
 import PrayerScript from '../components/PrayerScript.astro';
-import { org, prayer, SHOW_DRAFTS } from '../data/site';
+import { org, prayer } from '../data/site';
 import { prayerDay } from '../data/prayer-times';
 const today = prayerDay();
-const showIqamah = SHOW_DRAFTS || Object.values(prayer.iqamah).some(Boolean);
 ---
 <Base title="Prayer & Visit" description="Prayer times, Jumuah at 1:15 PM every Friday, and how to visit the Islamic Center for Human Excellence at 1717 Wright Avenue, Little Rock. Everyone is welcome.">
   <section class="wrap hero">
@@ -29,17 +28,8 @@ const showIqamah = SHOW_DRAFTS || Object.values(prayer.iqamah).some(Boolean);
       <h2 id="pt-h" class="h2">Prayer <span class="it">times</span></h2>
       <p class="small"><span data-prayer-date>{today.date}</span></p>
     </div>
-    <div class="skybox"><PrayerSky times={today.times} /></div>
-    {showIqamah && (
-      <table class="pt">
-        <thead><tr><th scope="col">Salah</th><th scope="col">Begins</th>{showIqamah && <th scope="col">Iqamah</th>}</tr></thead>
-        <tbody>
-          {Object.entries(today.times).map(([name, begins]) => (<tr><th scope="row">{name}</th><td data-prayer={name}>{begins}</td>{showIqamah && <td class="iq">{prayer.iqamah[name] ?? (SHOW_DRAFTS ? <span class="draft">ICHE to confirm</span> : 'Ask us')}</td>}</tr>))}
-          <tr><th scope="row">Jumuah</th>{showIqamah ? <><td>Fridays</td><td class="iq">{prayer.jumuah}</td></> : <td>Fridays, {prayer.jumuah}</td>}</tr>
-        </tbody>
-      </table>
-    )}
-    <p class="small" style="margin-top:14px">Start times are calculated daily for Little Rock (ISNA method).{!showIqamah && <> Congregational prayer (iqamah) is held after the start time. <a href="#contact">Contact us</a> for the current iqamah times.</>}</p>
+    <div class="skybox"><PrayerSky times={today.times} iqamah={today.iqamah} /></div>
+    <p class="small" style="margin-top:14px">Athan times are calculated daily for Little Rock (ISNA method). Iqamah is 30 minutes after the athan for Fajr and 15 minutes after for the other prayers. On Fridays, Jumuah is at {prayer.jumuah}.</p>
     <div class="side">
       <div class="card">
         <h3 class="h3">Sunday Taaleem</h3>
@@ -122,11 +112,6 @@ const showIqamah = SHOW_DRAFTS || Object.values(prayer.iqamah).some(Boolean);
   .jt { font-size: 56px; font-weight: 600; line-height: 1.05; }
   .skybox { border-radius: var(--r); overflow: hidden; }
   .pt-top { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; }
-  .pt { margin-top: 32px; width: 100%; border-collapse: collapse; font-size: 18px; border-top: 1px solid var(--blue); }
-  .pt th, .pt td { text-align: left; padding: 14px 12px 14px 0; border-bottom: 1px solid var(--line); }
-  .pt thead th { font-size: 14px; color: var(--muted); font-weight: 500; }
-  .pt tbody th { font-weight: 600; }
-  .pt .iq { font-weight: 600; color: var(--blue); }
   .side { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 32px; }
   .contact { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: start; }
   .find { display: flex; flex-direction: column; gap: 24px; }

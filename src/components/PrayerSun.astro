@@ -1,7 +1,7 @@
 ---
 // The quiet homepage version of the prayer times: soft colors and only the sun, at its height for each prayer.
-interface Props { times: Record<string, string> }
-const { times } = Astro.props;
+interface Props { times: Record<string, string>; iqamah: Record<string, string> }
+const { times, iqamah } = Astro.props;
 const sun: Record<string, { y: number; c: string }> = {
   Fajr: { y: 66, c: '#EDB48F' },
   Dhuhr: { y: 18, c: '#F0C557' },
@@ -14,7 +14,7 @@ const sun: Record<string, { y: number; c: string }> = {
   {Object.entries(times).map(([name, begins]) => (
     <div class={name.toLowerCase()}>
       <dt>{name}</dt>
-      <dd data-prayer={name}>{begins}</dd>
+      <dd><span data-prayer={name}>{begins}</span><span class="iq" data-iqamah={name}>{iqamah[name]}</span></dd>
       <svg viewBox="0 0 64 90" aria-hidden="true">
         {name === 'Isha'
           ? <circle cx="32" cy={sun[name].y} r="13" fill="none" stroke="#8C9BC4" stroke-width="1.5" stroke-dasharray="3 3" />
@@ -30,18 +30,19 @@ const sun: Record<string, { y: number; c: string }> = {
   div { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-content: center; align-items: center; column-gap: 6px; padding: 14px 14px 14px clamp(14px, 1.8vw, 24px); }
   dt { font-size: 15px; color: var(--text); align-self: end; }
   dd { margin: 0; grid-row: 2; align-self: start; font-size: clamp(18px, 1.8vw, 23px); font-weight: 600; line-height: 1.3; white-space: nowrap; color: var(--blue); }
+  .iq { display: block; font-size: 14px; font-weight: 500; color: var(--text); }
   svg { grid-column: 2; grid-row: 1 / 3; width: 50px; height: 70px; }
   .fajr { background: #F5EAE8; }
   .dhuhr { background: #E8F1FA; }
   .asr { background: #F8F3E3; }
   .maghrib { background: #F9E9DE; }
   .isha { background: #E4E8F4; }
-  @media (max-width: 1000px) and (min-width: 701px) { svg { display: none; } }
+  @media (max-width: 1180px) and (min-width: 701px) { svg { display: none; } div { grid-template-columns: 1fr; padding: 14px 6px 14px 12px; } .iq { font-size: 13px; } }
   @media (max-width: 700px) {
     dl { grid-template-columns: 1fr; }
-    div { grid-template-columns: 44px minmax(0, 1fr) auto; padding: 4px 18px 4px 10px; }
+    div { grid-template-columns: 44px minmax(0, 1fr) auto; padding: 5px 18px 5px 10px; }
     svg { grid-column: 1; grid-row: 1; width: 36px; height: 50px; }
     dt { grid-column: 2; grid-row: 1; align-self: center; font-size: 17px; color: var(--ink); }
-    dd { grid-column: 3; grid-row: 1; align-self: center; font-size: 19px; }
+    dd { grid-column: 3; grid-row: 1; align-self: center; font-size: 19px; text-align: right; }
   }
 </style>

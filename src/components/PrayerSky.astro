@@ -1,13 +1,13 @@
 ---
 // Today's five prayer times, each over the color of its sky. PrayerScript keeps the times current.
 import sky from '../assets/art/prayer-sky.svg';
-interface Props { times: Record<string, string> }
-const { times } = Astro.props;
+interface Props { times: Record<string, string>; iqamah: Record<string, string> }
+const { times, iqamah } = Astro.props;
 ---
 <div class="sky">
   <img src={sky.src} width="1200" height="330" alt="" />
   <dl>
-    {Object.entries(times).map(([name, begins]) => (<div><dt>{name}</dt><dd data-prayer={name}>{begins}</dd></div>))}
+    {Object.entries(times).map(([name, begins]) => (<div><dt>{name}</dt><dd><span data-prayer={name}>{begins}</span><span class="iq" data-iqamah={name}>{iqamah[name]}</span></dd></div>))}
   </dl>
 </div>
 
@@ -18,10 +18,12 @@ const { times } = Astro.props;
   dl div { padding: 22px 8px 0 clamp(14px, 2vw, 26px); text-shadow: 0 1px 5px rgba(10, 26, 62, .7); }
   dt { font-size: 16px; font-weight: 600; }
   dd { margin: 0; font-size: clamp(19px, 2.3vw, 30px); line-height: 1.25; font-weight: 600; white-space: nowrap; }
+  .iq { display: block; font-size: clamp(14px, 1.2vw, 16px); }
   @media (max-width: 700px) {
     img { display: none; }
     dl { position: static; grid-template-columns: 1fr; }
-    dl div { display: flex; justify-content: space-between; align-items: baseline; padding: 14px 20px; }
+    dl div { display: flex; justify-content: space-between; align-items: center; padding: 10px 20px; }
+    dd { text-align: right; }
     dt { font-size: 17px; }
     dl div:nth-child(1) { background: linear-gradient(90deg, #22315F, #A65F50); }
     dl div:nth-child(2) { background: linear-gradient(90deg, #22588F, #3A78B2); }

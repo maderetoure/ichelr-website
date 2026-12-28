@@ -45,12 +45,11 @@ const faq = [
         <a class="btn lg" href="#plans">See the plans</a>
       </div>
     </div>
+    <figure>
+      <Picture src={front} widths={[600, 1000, 1600]} sizes="(max-width: 1000px) 100vw, 48vw" formats={['webp']} alt="Architectural rendering of the new ICHE masjid at 40th and Potter" class="intro-img" loading="eager" />
+      <figcaption>Rendering of the new masjid · Woods Group Architects, Little Rock</figcaption>
+    </figure>
   </section>
-
-  <figure class="wrap" style="margin-top:56px">
-    <Picture src={front} widths={[800, 1400, 2400]} sizes="(max-width: 1440px) 100vw, 1280px" formats={['webp']} alt="Architectural rendering of the new ICHE masjid at 40th and Potter" class="wide-img" loading="eager" />
-    <figcaption>Rendering of the new masjid, corner of 40th St and Potter St · Woods Group Architects, Little Rock</figcaption>
-  </figure>
 
   <section class="wrap sec split">
     <h2 class="h2">Why we are <span class="it">building</span></h2>
@@ -92,7 +91,7 @@ const faq = [
     </div>
   </section>
 
-  <section class="wrap sec money" aria-labelledby="money-h">
+  <section id="money" class="wrap sec money" aria-labelledby="money-h">
     <div class="panel money-panel">
       <h2 id="money-h" class="h2">Where the <span class="it">money stands</span></h2>
       <p class="body">Every figure comes from ICHE's records and Zeffy, and shows the date it was last updated.</p>
@@ -130,11 +129,14 @@ const faq = [
 <style>
   .built { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(28px, 5vw, 72px); align-items: center; }
   @media (max-width: 900px) { .built { grid-template-columns: 1fr; } }
-  .intro { padding-top: clamp(40px, 5vw, 72px); }
-  .intro-text { display: flex; flex-direction: column; gap: 26px; max-width: 900px; }
-  .facts.two { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  @media (max-width: 900px) { .facts.two { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  :global(.wide-img) { width: 100%; height: clamp(320px, 46vw, 640px); object-fit: cover; border-radius: var(--r); }
+  .intro { padding-top: clamp(40px, 5vw, 72px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 4.5vw, 64px); align-items: center; }
+  .intro :global(.intro-img) { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; object-position: 42% 50%; border-radius: var(--r); }
+  @media (max-width: 1000px) { .intro { grid-template-columns: 1fr; } .intro :global(.intro-img) { aspect-ratio: 4 / 3; } }
+  .intro-text { display: flex; flex-direction: column; gap: 26px; }
+  .facts.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .facts.two > div { padding: 16px 16px 16px 0; border-left: 0; border-bottom: 1px solid var(--line); }
+  .facts.two > div:nth-child(2) { padding-left: 16px; border-left: 1px solid var(--line); }
+  .facts.two > div:nth-child(3) { grid-column: 1 / -1; }
   .stack { display: flex; flex-direction: column; gap: 18px; }
   .sec-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; margin-bottom: 36px; }
   .plan-box { height: 300px; border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; background: #fff; display: flex; align-items: center; justify-content: center; }

@@ -1,5 +1,5 @@
 ---
-// Refreshes the prayer date and start times in the browser. Without JavaScript the build day's times stay, labeled with their date.
+// Refreshes the prayer date, athan and iqamah times in the browser. Without JavaScript the build day's times stay, labeled with their date.
 ---
 <script>
   import { prayerDay } from '../data/prayer-times';
@@ -7,6 +7,7 @@
     const day = prayerDay();
     document.querySelectorAll<HTMLElement>('[data-prayer-date]').forEach((el) => { el.textContent = day.date; });
     document.querySelectorAll<HTMLElement>('[data-prayer]').forEach((el) => { el.textContent = day.times[el.dataset.prayer!]; });
+    document.querySelectorAll<HTMLElement>('[data-iqamah]').forEach((el) => { el.textContent = day.iqamah[el.dataset.iqamah!]; });
   };
   update();
   setInterval(update, 60_000); // rolls over at midnight if the page is left open
