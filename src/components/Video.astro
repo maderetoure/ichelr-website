@@ -1,0 +1,34 @@
+---
+// A YouTube video. Only the cover picture loads with the page; the player loads when someone presses play.
+interface Props { id: string; title: string }
+const { id, title } = Astro.props;
+---
+<a class="video" href={`https://www.youtube.com/watch?v=${id}`} target="_blank" rel="noopener" data-video={id} data-title={title} aria-label={`Play video: ${title}`}>
+  <slot />
+  <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.2v13.6L19 12Z" /></svg></span>
+</a>
+<script>
+  document.querySelectorAll<HTMLAnchorElement>('[data-video]').forEach((a) => a.addEventListener('click', (e) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault();
+    const f = document.createElement('iframe');
+    f.className = 'video-frame';
+    f.src = `https://www.youtube-nocookie.com/embed/${a.dataset.video}?autoplay=1&rel=0`;
+    f.title = a.dataset.title!;
+    f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    f.referrerPolicy = 'strict-origin-when-cross-origin';
+    f.allowFullscreen = true;
+    a.replaceWith(f);
+    f.focus();
+  }));
+</script>
+<style is:global>
+  .video, .video-frame { display: block; position: relative; width: 100%; aspect-ratio: 16 / 9; border: 0; overflow: hidden; background: var(--navy); }
+  .video img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
+  .video .play { position: absolute; inset: 0; margin: auto; width: 88px; height: 88px; border-radius: 50%; background: var(--gold); display: grid; place-items: center; box-shadow: 0 8px 30px rgba(0, 15, 46, .45); }
+  .video .play svg { width: 44px; fill: var(--navy); }
+  .video:hover img { transform: scale(1.02); }
+  .video:focus-visible { outline: 4px solid var(--gold); outline-offset: 4px; }
+  @media (max-width: 600px) { .video .play { width: 68px; height: 68px; } .video .play svg { width: 34px; } }
+  @media (prefers-reduced-motion: reduce) { .video img { transition: none; } }
+</style>

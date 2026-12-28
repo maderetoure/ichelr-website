@@ -6,14 +6,16 @@ import Announcements from '../components/Announcements.astro';
 import BrickPath from '../components/BrickPath.astro';
 import SitePlan from '../components/SitePlan.astro';
 import Map from '../components/Map.astro';
+import Video from '../components/Video.astro';
 import Monthly from '../components/Monthly.astro';
 import PrayerDay from '../components/PrayerDay.astro';
 import PrayerScript from '../components/PrayerScript.astro';
-import { links, prayer, dinner, org } from '../data/site';
+import { links, prayer, dinner, org, video } from '../data/site';
 import { prayerDay } from '../data/prayer-times';
 import foundation from '../assets/community/foundation.jpg';
 import album from '../assets/community/photo-album.jpg';
 import newYear from '../assets/community/islamic-new-year.jpg';
+import cover from '../assets/community/video-cover.jpg';
 import table from '../assets/community/at-the-table.jpg';
 import meal from '../assets/community/community-meal.jpg';
 import flyer from '../assets/dinner-flyer.jpg';
@@ -87,6 +89,14 @@ const third = { widths: [480, 960], sizes: '(max-width: 900px) 100vw, 33vw', for
     </div>
   </section>
 
+  <section class="wrap watch" aria-labelledby="watch-h">
+    <div>
+      <h2 id="watch-h" class="h2">{video.title}</h2>
+      <p>Press play to hear their voices.</p>
+    </div>
+    <Video id={video.id} title={video.title}><Picture src={cover} widths={[640, 1280]} sizes="(max-width: 900px) 100vw, 65vw" formats={['webp']} alt="" loading="lazy" /></Video>
+  </section>
+
   <section class="people" aria-labelledby="com-h">
     <Picture src={newYear} widths={[500, 900, 1500]} sizes="(max-width: 900px) 100vw, 40vw" formats={['webp']} alt="Five members of the community in the prayer hall, wearing and holding green Happy Islamic New Year 1448 AH shirts" loading="lazy" />
     <Picture src={table} widths={[500, 900, 1500]} sizes="(max-width: 900px) 80vw, 45vw" formats={['webp']} alt="Three people laughing together over a bowl of candy at a table, with a picture of the Kaaba on the green wall behind them" loading="lazy" />
@@ -154,6 +164,9 @@ const third = { widths: [480, 960], sizes: '(max-width: 900px) 100vw, 33vw', for
   .text { flex: 1; padding: 26px; display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
   .text .btn { margin-top: auto; }
 
+  .watch { padding-block: clamp(56px, 7vw, 104px); display: grid; grid-template-columns: 4fr 8fr; gap: 28px clamp(28px, 4vw, 64px); align-items: center; }
+  .watch .h2 { margin-bottom: 14px; }
+
   .people { position: relative; display: grid; grid-template-columns: 1.3fr 1fr 1fr; }
   .people :global(img) { width: 100%; height: clamp(260px, 33vw, 500px); object-fit: cover; }
   .people h2 { position: absolute; left: 0; bottom: -.12em; background: #fff; padding: 12px 26px 0 var(--pad); }
@@ -166,7 +179,7 @@ const third = { widths: [480, 960], sizes: '(max-width: 900px) 100vw, 33vw', for
 
   @media (max-width: 900px) {
     ol { grid-template-columns: 1fr 1fr; gap: 24px 0; }
-    .slab, .cards, .board, .board:has(> [data-announcements][hidden]), .board:not(:has(> [data-announcements])) { grid-template-columns: minmax(0, 1fr); }
+    .watch, .slab, .cards, .board, .board:has(> [data-announcements][hidden]), .board:not(:has(> [data-announcements])) { grid-template-columns: minmax(0, 1fr); }
     .people { grid-template-columns: 1fr 1fr; }
     .people :global(picture:first-child) { grid-column: 1 / -1; }
   }
