@@ -1,9 +1,14 @@
 ---
 import { nav, links, dinner } from '../data/site';
+import { current as currentAnnouncements } from '../data/announcements';
+const urgent = currentAnnouncements().filter((a) => a.urgent);
 interface Props { overlay?: boolean; current?: string }
 const { overlay = false, current = '' } = Astro.props;
 const logo = overlay ? '/brand/ICHE_Primary_White_Gold.svg' : '/brand/ICHE_Primary.svg';
 ---
+{urgent.map((a) => (
+  <p class="urgent" data-until={a.until}><strong>{a.title}.</strong> {a.text}{a.href && <> <a href={a.href}>{a.cta}</a></>}</p>
+))}
 <a class="announce" href={links.dinner} data-track="dinner" data-track-place="announcement">
   <span>{dinner.title} · {dinner.date}</span> <span class="announce-cta">Reserve your seat</span>
 </a>
@@ -34,6 +39,10 @@ const logo = overlay ? '/brand/ICHE_Primary_White_Gold.svg' : '/brand/ICHE_Prima
 </header>
 
 <script>
+  import { today } from '../data/announcements';
+  // Hides announcements whose last day has passed since the site was built.
+  document.querySelectorAll<HTMLElement>('[data-until]').forEach((el) => { if (el.dataset.until! < today()) el.remove(); });
+  document.querySelectorAll('[data-announcements]').forEach((s) => { if (!s.querySelector('[data-until]')) s.remove(); });
   const btn = document.querySelector<HTMLButtonElement>('.menu-btn');
   const menu = document.getElementById('mobile-menu');
   menu?.addEventListener('click', (e) => { if ((e.target as HTMLElement).closest('a')) btn?.click(); }); // so Contact works from the page it is on
@@ -46,6 +55,7 @@ const logo = overlay ? '/brand/ICHE_Primary_White_Gold.svg' : '/brand/ICHE_Prima
 </script>
 
 <style>
+  .urgent { background: #FBF1D9; color: var(--ink); text-align: center; font-size: 16px; padding: 12px var(--pad); }
   .announce { display: block; background: var(--blue); color: #fff; text-align: center; font-size: 15px; padding: 11px var(--pad); text-decoration: none; }
   .announce:hover { color: #fff; background: var(--blue-dark); }
   .announce-cta { font-weight: 600; text-decoration: underline; white-space: nowrap; }

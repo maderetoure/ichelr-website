@@ -5,6 +5,7 @@ import Brick from '../components/Brick.astro';
 import Progress from '../components/Progress.astro';
 import Monthly from '../components/Monthly.astro';
 import PrayerSun from '../components/PrayerSun.astro';
+import Announcements from '../components/Announcements.astro';
 import Map from '../components/Map.astro';
 import newYear from '../assets/community/islamic-new-year.jpg';
 import table from '../assets/community/at-the-table.jpg';
@@ -79,6 +80,8 @@ const today = prayerDay();
       </div>
     </div>
   </section>
+
+  <Announcements />
 
   <section class="wrap sec verse" aria-label="Qur'an 9:18">
     <p lang="ar" dir="rtl" class="ar">إِنَّمَا يَعْمُرُ مَسَاجِدَ ٱللَّهِ مَنْ ءَامَنَ بِٱللَّهِ وَٱلْيَوْمِ ٱلْءَاخِرِ</p>
