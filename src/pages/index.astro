@@ -3,8 +3,7 @@ import { Picture } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import DrawingHero from '../components/DrawingHero.astro';
 import Announcements from '../components/Announcements.astro';
-import BrickPath from '../components/BrickPath.astro';
-import SitePlan from '../components/SitePlan.astro';
+import WaysToGive from '../components/WaysToGive.astro';
 import Map from '../components/Map.astro';
 import Video from '../components/Video.astro';
 import Monthly from '../components/Monthly.astro';
@@ -18,7 +17,6 @@ import newYear from '../assets/community/islamic-new-year.jpg';
 import cover from '../assets/community/video-cover.jpg';
 import table from '../assets/community/at-the-table.jpg';
 import meal from '../assets/community/community-meal.jpg';
-import flyer from '../assets/dinner-flyer.jpg';
 const today = prayerDay();
 const directions = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`${org.address.street}, ${org.address.city}, ${org.address.state} ${org.address.zip}`)}`;
 const third = { widths: [480, 960], sizes: '(max-width: 900px) 100vw, 33vw', formats: ['webp' as const], loading: 'lazy' as const };
@@ -78,25 +76,7 @@ const third = { widths: [480, 960], sizes: '(max-width: 900px) 100vw, 33vw', for
     </article>
   </section>
 
-  <section class="ways" aria-labelledby="g-h">
-    <div class="wrap">
-      <h2 id="g-h" class="h2">Ways to build</h2>
-      <div class="cards">
-        <article>
-          <div class="media"><SitePlan /></div>
-          <div class="text"><h3 class="h3">New Masjid Building Fund</h3><p>Give once or every month. Every gift goes to the building fund, with a tax receipt by email.</p><a class="btn fill" href={links.donate} data-track="donate" data-track-place="ways">Donate</a></div>
-        </article>
-        <article>
-          <div class="media"><BrickPath /></div>
-          <div class="text"><h3 class="h3">Personalized Engraved Bricks</h3><p>A name for your family or a loved one, set in the garden beside the new masjid. $150, payable in installments.</p><a class="btn fill" href="/bricks/">Sponsor a brick</a></div>
-        </article>
-        <article>
-          <div class="media flyer"><Picture src={flyer} {...third} alt="The 100 Muslim Men/Imams dinner flyer" /></div>
-          <div class="text"><h3 class="h3">{dinner.title}</h3><p>{dinner.date}, North Little Rock. Seat $1,000, family seat $150, table $10,000.</p><a class="btn fill" href="/dinner/">Reserve a seat</a></div>
-        </article>
-      </div>
-    </div>
-  </section>
+  <WaysToGive />
 
   <section class="people" aria-labelledby="com-h">
     <Picture src={newYear} widths={[500, 900, 1500]} sizes="(max-width: 900px) 100vw, 40vw" formats={['webp']} alt="Five members of the community in the prayer hall, wearing and holding green Happy Islamic New Year 1448 AH shirts" loading="lazy" />
@@ -155,8 +135,6 @@ const third = { widths: [480, 960], sizes: '(max-width: 900px) 100vw, 33vw', for
   .soon small { display: block; font-size: 15px; font-weight: 400; }
   .where { margin-top: auto; padding-top: 20px; border-top: 2px solid rgba(255, 255, 255, .45); display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center; }
 
-  .flyer :global(picture) { display: grid; place-items: center; height: 100%; }
-  .flyer :global(img) { display: block; width: auto; height: 88%; min-height: 0; border-radius: 4px; box-shadow: 0 10px 28px rgba(0, 10, 35, .55); }
 
   .watch { padding-block: clamp(56px, 7vw, 104px); display: grid; grid-template-columns: 4fr 8fr; gap: 28px clamp(28px, 4vw, 64px); align-items: center; }
   .log + .watch { padding-top: 0; }

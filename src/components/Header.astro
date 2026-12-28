@@ -14,7 +14,6 @@ const logo = overlay ? '/brand/ICHE_Primary_White_Gold.svg' : '/brand/ICHE_Prima
       ))}
     </nav>
     <div class="actions">
-      <a class:list={['btn contact', overlay ? 'ghost-white' : '']} href="/visit/#contact">Contact</a>
       <a class="btn fill" href={donate} data-track="donate" data-track-place="header">Donate</a>
     </div>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu">
@@ -25,7 +24,6 @@ const logo = overlay ? '/brand/ICHE_Primary_White_Gold.svg' : '/brand/ICHE_Prima
   <div id="mobile-menu" class="mobile-menu" hidden>
     <nav aria-label="Mobile" class="wrap">
       {nav.map((n) => (<a href={n.href} aria-current={current === n.href ? 'page' : undefined}>{n.label}</a>))}
-      <a href="/visit/#contact">Contact</a>
       <a class="btn fill lg" href={donate} data-track="donate" data-track-place="mobile-menu">Donate to build the masjid</a>
     </nav>
   </div>
@@ -46,16 +44,16 @@ const logo = overlay ? '/brand/ICHE_Primary_White_Gold.svg' : '/brand/ICHE_Prima
 <style>
   .site-header { position: relative; z-index: 20; border-bottom: 1px solid var(--line); background: #fff; }
   .site-header.overlay { position: absolute; left: 0; right: 0; background: transparent; border-bottom: 0; }
-  .hdr { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-top: 16px; padding-bottom: 16px; }
+  .hdr { display: flex; align-items: center; justify-content: space-between; gap: clamp(24px, 2.6vw, 40px); padding-top: 16px; padding-bottom: 16px; }
   .logo { line-height: 0; flex: none; }
   .logo img { width: 208px; height: 66px; }
-  .links { display: flex; gap: clamp(16px, 2vw, 28px); font-size: 17px; font-weight: 500; }
+  .links { display: flex; justify-content: flex-end; flex: 1; gap: clamp(20px, 2.1vw, 34px); font-size: clamp(16px, 1.25vw, 18px); font-weight: 500; }
+  .links a { white-space: nowrap; }
   .links a { color: var(--ink); text-decoration: none; }
   .links a:hover, .links a[aria-current='page'] { color: var(--blue); text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px; }
   .overlay .links a { color: #fff; text-shadow: 0 1px 8px rgba(0, 20, 54, .45); }
   .actions { display: flex; gap: 8px; }
   .actions .btn { min-height: 44px; }
-  .overlay .actions .ghost-white { background: rgba(0, 20, 54, .25); }
   .menu-btn { display: none; background: none; border: 0; padding: 8px; color: var(--blue); cursor: pointer; border-radius: 8px; }
   .overlay .menu-btn { color: #fff; }
   .mobile-menu { max-height: calc(100vh - 84px); overflow-y: auto; background: #fff; border-top: 1px solid var(--line); box-shadow: 0 12px 24px rgba(0, 31, 82, .12); }
@@ -66,7 +64,7 @@ const logo = overlay ? '/brand/ICHE_Primary_White_Gold.svg' : '/brand/ICHE_Prima
   .overlay.menu-open { background: #fff; }
   .overlay.menu-open .menu-btn { color: var(--blue); }
   @media (max-width: 1180px) {
-    .links, .actions .contact { display: none; }
+    .links { display: none; }
     .actions { margin-left: auto; }
     .hdr { gap: 12px; }
     .menu-btn { display: block; }

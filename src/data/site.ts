@@ -74,13 +74,16 @@ export const prayer = {
   taaleem: '1:30 PM', // year-round
 };
 
+// The menu, in this order, on computers and phones: first the masjid, then the building project.
 export const nav = [
-  { href: '/new-masjid/', label: 'The New Masjid' },
+  { href: '/', label: 'Home' },
+  { href: '/about/', label: 'About Us' },
   { href: '/services/', label: 'Services' },
   { href: '/visit/', label: 'Prayer & Visit' },
-  { href: '/dinner/', label: 'Dinner' },
+  { href: '/new-masjid/', label: 'New Masjid' },
   { href: '/bricks/', label: 'Bricks' },
-  { href: '/about/', label: 'About Us' },
+  { href: '/dinner/', label: 'Dinner' },
+  { href: '/visit/#contact', label: 'Contact' },
 ];
 
 // Homepage video (YouTube). `id` is the part after v= in the link.

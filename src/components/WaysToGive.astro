@@ -1,0 +1,77 @@
+---
+// "How would you like to give?": a list of choices. The open one shows its picture, a short explanation and its button.
+// Works without scripts (native <details>, one open at a time). The dinner leaves the list after its date.
+import { Picture } from 'astro:assets';
+import BrickPath from './BrickPath.astro';
+import { links, dinner, bricks } from '../data/site';
+import arrival from '../assets/rendering-parking.jpg';
+import foundation from '../assets/community/foundation.jpg';
+import flyer from '../assets/dinner-flyer.jpg';
+const options = [
+  { name: 'Give once', price: 'Any amount', text: 'Your gift goes to the building fund for the new masjid.', cta: 'Donate now', href: links.donate, track: 'donate', img: arrival, alt: "Architect's picture of the new masjid seen from the parking lot" },
+  { name: 'Give every month', price: 'Any amount', text: 'A steady gift keeps construction moving. Choose Monthly on the form.', cta: 'Give monthly', href: links.donate, track: 'donate', img: foundation, alt: 'The concrete foundation of the new masjid' },
+  { name: 'Sponsor a brick', price: bricks.price, text: "Your family's name, or a loved one's, engraved on a brick in the garden beside the new masjid. You can pay in installments.", cta: 'Sponsor a brick', href: '/bricks/', track: 'bricks' },
+  { name: 'Come to the dinner', price: '$1,000 a seat', text: `${dinner.title}: ${dinner.date}, North Little Rock. Family seat $150, table $10,000.`, cta: 'Reserve a seat', href: '/dinner/', track: 'dinner', img: flyer, alt: `${dinner.title} flyer`, flyer: true, until: dinner.isoStart.slice(0, 10) },
+];
+const pic = { widths: [480, 960, 1400], sizes: '(max-width: 900px) 100vw, 50vw', formats: ['webp' as const], loading: 'lazy' as const };
+---
+<section class="give" id="give" aria-labelledby="give-h">
+  <div class="wrap">
+    <div class="list">
+      <h2 id="give-h" class="h2">How would you like to give?</h2>
+      {options.map((o, i) => (
+        <details name="give" open={i === 0} data-until={o.until}>
+          <summary><span class="dot"></span><span class="name">{o.name}</span><span class="amt">{o.price}</span></summary>
+          <div class="more">
+            <div class:list={['pic', { flyer: o.flyer }]}>{o.img ? <Picture src={o.img} {...pic} alt={o.alt!} /> : <BrickPath />}</div>
+            <p>{o.text}</p>
+            <a class="btn fill lg" href={o.href} data-track={o.track} data-track-place="ways">{o.cta}</a>
+          </div>
+        </details>
+      ))}
+      <p class="safe">You pay securely on our website through Zeffy, and your receipt comes by email.</p>
+    </div>
+  </div>
+</section>
+
+<script>
+  // One choice is always open: clicking the open one does not close it.
+  document.querySelectorAll('.give summary').forEach((s) => s.addEventListener('click', (e) => { if ((s.parentElement as HTMLDetailsElement).open) e.preventDefault(); }));
+</script>
+
+<style>
+  .give { position: relative; background: var(--navy); color: #fff; scroll-margin-top: 0; }
+  .wrap { min-height: 830px; display: flex; align-items: center; padding-block: clamp(56px, 6vw, 92px); }
+  .list { width: calc(50% - 24px); }
+  h2 { color: #fff; margin-bottom: 28px; }
+  details { border-top: 1px solid rgba(255, 255, 255, .22); }
+  summary { display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; gap: 16px; align-items: center; padding: 18px 0; cursor: pointer; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  .dot { width: 24px; height: 24px; border: 2px solid rgba(255, 255, 255, .7); border-radius: 50%; }
+  .name { font: 600 clamp(28px, 2.6vw, 38px)/1.05 var(--display); }
+  .amt { font-size: 21px; font-weight: 600; color: #fff; white-space: nowrap; }
+  summary:hover .name { color: #F2B632; }
+  details[open] summary { cursor: default; padding-bottom: 8px; }
+  details[open] .name, details[open] .amt { color: #F2B632; }
+  details[open] .dot { border: 7px solid #F2B632; background: var(--navy); }
+  .more { padding: 0 0 26px 42px; }
+  .more p { max-width: 30em; margin-bottom: 18px; font-size: 19px; }
+  .safe { border-top: 1px solid rgba(255, 255, 255, .22); padding-top: 18px; font-size: 16px; color: #D5DEEE; }
+  .pic { position: absolute; top: 0; right: 0; bottom: 0; width: calc(50% - 24px); overflow: hidden; background: var(--blue); }
+  .pic :global(picture) { display: block; height: 100%; }
+  .pic :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 12% 50%; }
+  .flyer :global(source) { display: none; }
+  .flyer :global(picture) { display: grid; grid-template-rows: 100%; place-items: center; }
+  .flyer :global(img) { width: 78%; height: 88%; object-fit: contain; object-position: center; }
+  @media (max-width: 900px) {
+    .wrap { min-height: 0; padding-block: 48px; }
+    .list { width: 100%; }
+    summary { gap: 12px; padding: 16px 0; }
+    .amt { font-size: 18px; }
+    .pic { position: static; width: 100%; aspect-ratio: 1.6; margin: 8px 0 16px; border-radius: var(--r); }
+    .more { padding-left: 0; }
+    .more .btn { width: 100%; }
+  }
+  @media (prefers-reduced-motion: no-preference) { .pic { animation: show .45s both; } }
+  @keyframes show { from { opacity: 0; } }
+</style>
