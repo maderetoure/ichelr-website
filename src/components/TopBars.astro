@@ -1,15 +1,12 @@
 ---
-// Thin bars above the menu: yellow for urgent announcements (top: true), then the dinner.
-import { links, dinner } from '../data/site';
+// Thin bars above the menu: yellow for urgent announcements (top: true), then the Basmalah.
 import { current as currentAnnouncements, today } from '../data/announcements';
 const notices = currentAnnouncements().filter((a) => a.top);
 ---
 {notices.map((a) => (
   <p class="notice" data-until={a.until} data-from={a.from} hidden={!!a.from && a.from > today()}><strong>{a.title}.</strong> {a.text}{a.href && <> <a href={a.href}>{a.cta}</a></>}</p>
 ))}
-<a class="announce" data-until={dinner.isoStart.slice(0, 10)} href={links.dinner} data-track="dinner" data-track-place="announcement">
-  <span>{dinner.title} · {dinner.date}</span> <span class="announce-cta">Reserve your seat</span>
-</a>
+<p class="basmalah" lang="ar" dir="rtl">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>
 
 <script>
   import { today } from '../data/announcements';
@@ -22,7 +19,6 @@ const notices = currentAnnouncements().filter((a) => a.top);
   .notice { background: #F9DE9A; color: var(--ink); text-align: center; font-size: 16px; padding: 12px var(--pad); text-wrap: balance; }
   .notice a { font-weight: 600; white-space: nowrap; }
   .notice + .notice { border-top: 1px solid rgba(22, 33, 58, .2); }
-  .announce { display: block; background: var(--navy); color: #fff; text-align: center; font-size: 15px; padding: 11px var(--pad); text-decoration: none; }
-  .announce:hover { color: #fff; background: var(--navy); }
-  .announce-cta { font-weight: 600; text-decoration: underline; white-space: nowrap; }
+  .basmalah { background: var(--navy); color: #fff; text-align: center; font: 400 27px/40px Amiri, serif; padding: 15px var(--pad) 11px; }
+  @media (max-width: 600px) { .basmalah { font-size: 25px; } }
 </style>

@@ -146,7 +146,7 @@ figcaption { font-size: 14px; color: var(--muted); margin-top: 12px; }
   .givebar .btn { flex: 1; min-height: 46px; }
 }
 @media (prefers-reduced-motion: reduce) { .givebar { transition: none; } }
-@media print { .givebar, .site-header nav, .announce { display: none !important; } }
+@media print { .givebar, .site-header nav { display: none !important; } }
 
 /* Phones: easier taps and tidier line breaks */
 @media (max-width: 1024px) {
