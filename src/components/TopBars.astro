@@ -6,7 +6,7 @@ const notices = currentAnnouncements().filter((a) => a.top);
 {notices.map((a) => (
   <p class="notice" data-until={a.until} data-from={a.from} hidden={!!a.from && a.from > today()}><strong>{a.title}.</strong> {a.text}{a.href && <> <a href={a.href}>{a.cta}</a></>}</p>
 ))}
-<p class="basmalah" lang="ar" dir="rtl">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>
+<p class="basmalah" lang="ar"><span role="img" aria-label="بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ">&#xFDFD;</span></p>
 
 <script>
   import { today } from '../data/announcements';
@@ -19,6 +19,7 @@ const notices = currentAnnouncements().filter((a) => a.top);
   .notice { background: #F9DE9A; color: var(--ink); text-align: center; font-size: 16px; padding: 12px var(--pad); text-wrap: balance; }
   .notice a { font-weight: 600; white-space: nowrap; }
   .notice + .notice { border-top: 1px solid rgba(22, 33, 58, .2); }
-  .basmalah { background: var(--navy); color: #fff; text-align: center; font: 400 27px/40px Amiri, serif; padding: 15px var(--pad) 11px; }
+  /* One calligraphy character (U+FDFD) drawn in the Amiri typeface */
+  .basmalah { background: var(--navy); color: #F2B632; text-align: center; font: 400 clamp(29px, 8.2vw, 42px)/1.5 Amiri, serif; padding: 6px 12px 10px; white-space: nowrap; overflow: hidden; }
   @media (max-width: 600px) { .basmalah { font-size: 25px; } }
 </style>
