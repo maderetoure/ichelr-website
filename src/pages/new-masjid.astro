@@ -5,12 +5,11 @@ import Draft from '../components/Draft.astro';
 import Faq from '../components/Faq.astro';
 import Monthly from '../components/Monthly.astro';
 import Progress from '../components/Progress.astro';
-import SitePlan from '../components/SitePlan.astro';
+import SitePlanFull from '../components/SitePlanFull.astro';
 import { links, fund, org, dinner, SHOW_DRAFTS } from '../data/site';
 import front from '../assets/rendering-front.jpg';
 import parking from '../assets/rendering-parking.jpg';
 import foundation from '../assets/community/foundation.jpg';
-import siteplan from '../assets/site-plan.png';
 
 const milestones = [
   { k: 'Done', t: 'Architectural plans', d: 'Woods Group Architects' },
@@ -73,10 +72,10 @@ const faq = [
     <div class="wrap">
       <h2 id="plans-h" class="h2">The plans</h2>
       <div class="cards">
-        <article>
-          <div class="media"><SitePlan /></div>
-          <div class="text"><h3 class="h3">Site plan</h3><p>The new masjid, its parking and the education building at 40th and Potter. Redrawn from the preliminary plat by ETC Engineers, November 2020.</p><a class="btn" href={siteplan.src} target="_blank" rel="noopener">See the full plan</a></div>
-        </article>
+        <figure class="plan">
+          <SitePlanFull />
+          <figcaption><h3 class="h3">Site plan</h3><p>The building fund is for the new masjid, shown in gold. The plan also shows an education building, a playground, a larger mosque and numbered lots. Redrawn from the preliminary plat by ETC Engineers, November 2020.</p></figcaption>
+        </figure>
         {SHOW_DRAFTS && (
           <article>
             <div class="media"></div>
@@ -85,7 +84,7 @@ const faq = [
         )}
         <article>
           <div class="media shot"><Picture src={parking} widths={[600, 1200]} sizes="(max-width: 640px) 100vw, 420px" formats={['webp']} alt="The new masjid seen from the parking lot" loading="lazy" /></div>
-          <div class="text"><h3 class="h3">Entrance and parking</h3><p>How the new masjid will look as you arrive. Rendering by Woods Group Architects.</p><a class="btn" href={parking.src} target="_blank" rel="noopener">See it larger</a></div>
+          <div class="text"><h3 class="h3">Entrance and parking</h3><p>How the new masjid will look as you arrive. Rendering by Woods Group Architects.</p></div>
         </article>
       </div>
     </div>
@@ -138,6 +137,10 @@ const faq = [
   .facts.two > div:nth-child(2) { padding-left: 16px; border-left: 1px solid var(--line); }
   .facts.two > div:nth-child(3) { grid-column: 1 / -1; }
   .stack { display: flex; flex-direction: column; gap: 18px; }
+  .plan { background: var(--blue); }
+  .plan figcaption { margin: 0; background: #fff; color: var(--navy); font-size: 18px; padding: 26px clamp(24px, 4vw, 60px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr); gap: 8px 32px; align-items: baseline; }
+  .plan .h3 { font-size: clamp(27px, 2.7vw, 38px); }
+  @media (max-width: 900px) { .plan figcaption { grid-template-columns: minmax(0, 1fr); padding: 24px; gap: 12px; } }
   .shot :global(img) { width: 100%; height: 100%; object-fit: cover; }
   .money { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: start; }
   .money-panel { display: flex; flex-direction: column; gap: 18px; }

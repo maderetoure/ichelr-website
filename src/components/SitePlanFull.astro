@@ -1,0 +1,53 @@
+---
+// The whole preliminary plat (src/assets/site-plan.png) redrawn as a clean blueprint: every lot, street and building, no survey text.
+// Wide screens get it turned on its side so it runs across the page; phones get it upright. Labels stay level in both.
+import { HALF, STALLS, LOT, TREES, LOWER, MASJID } from '../data/site-plan';
+const PROPERTY = 'M42 480V72H792V1327H42V1175M42 640V1000M167 72V272H792M292 72V272M417 72V272M542 72V272M667 72V272M242 272V480M42 397H76M197 397H242M242 640V848M42 723H242M42 848H792M167 848V1047M292 848V1047M417 848V1047M542 848V1012M167 1127V1327M292 1127V1327M417 1127V1327M542 1162V1327M792 848L628 1030M651 1087H792M628 1144L792 1327';
+const EDGE = 'M42 1000Q42 1047 90 1047H478Q497 1047 510 1035A80 80 0 1 1 510 1139Q497 1127 478 1127H90Q42 1127 42 1175';
+const STREET = 'M18 100Q18 48 70 48H800M18 1000Q18 1060 70 1060H484Q506 1060 521 1038A70 70 0 1 1 521 1136Q506 1114 484 1114H70Q18 1114 18 1170V1348';
+const DETENTION = 'M742 278C772 276 786 302 781 345C776 480 778 620 789 750C794 815 776 842 750 842C718 842 704 812 714 790C724 775 748 785 745 765C738 735 716 745 714 705C712 680 678 690 682 660C686 640 712 655 726 640C745 620 738 590 730 575C746 550 738 520 722 500C712 470 700 478 688 468C676 440 718 440 722 405C740 385 752 350 742 322C735 305 712 320 711 300C712 284 726 279 742 278Z';
+const nums: number[][] = [[1, 730, 172], [2, 604, 172], [3, 480, 172], [4, 354, 172], [5, 230, 172], [9, 142, 662], [10, 142, 786], [11, 104, 948], [12, 229, 948], [13, 354, 948], [14, 480, 940], [15, 618, 925], [16, 726, 1000], [17, 726, 1180], [18, 622, 1250], [19, 480, 1235], [20, 354, 1227], [21, 229, 1227], [22, 104, 1227]];
+const words: { t: string[]; x: number; y: number }[] = [
+  { t: ['Park'], x: 104, y: 150 }, { t: ['Education', 'building'], x: 433, y: 502 }, { t: ['Mosque'], x: 628, y: 562 },
+];
+const views = [{ name: 'upright', turned: false, box: '0 0 800 1348' }, { name: 'turned', turned: true, box: '0 0 1348 800' }];
+const label = 'Full site plan at 40th and Potter: the new masjid in gold with its parking beside a park, the education building, playground and a larger mosque in the middle, and numbered lots around them';
+---
+{views.map(({ name, turned, box }) => {
+  const at = (x: number, y: number) => (turned ? { x: y, y: 800 - x } : { x, y });
+  return (
+    <svg class={name} viewBox={box} role="img" aria-label={label}>
+      <g transform={turned ? 'matrix(0 -1 1 0 0 800)' : undefined}>
+        <g fill="none" stroke="#fff" stroke-linejoin="round" stroke-linecap="round">
+          <g stroke-opacity=".34" stroke-width="1.6"><path d={PROPERTY} /><path d={EDGE} /></g>
+          <path d={DETENTION} fill="#fff" fill-opacity=".05" stroke-opacity=".45" stroke-width="1.6" stroke-dasharray="7 6" />
+          <g stroke-opacity=".42" stroke-width="1.5"><path d={STALLS} /><path d={STALLS} transform="matrix(1 0 0 -1 0 1124)" /><path d={LOT} /></g>
+          <path d="M42 369H92Q106 369 114 361" stroke-opacity=".28" stroke-width="20" stroke-linecap="butt" />
+          <path d="M136 376V405" stroke="#E3A51F" stroke-width="9" stroke-linecap="butt" />
+          <g stroke-width="3" stroke-opacity=".9">
+            <path d={HALF} /><path d={LOWER} /><path d={STREET} />
+            <rect x="358" y="442" width="150" height="120" fill="#fff" fill-opacity=".14" />
+            <rect x="361" y="572" width="144" height="100" stroke-dasharray="2 8" />
+            <path d="M538 487H719V543A19 19 0 0 1 719 581V637H538Z" fill="#fff" fill-opacity=".14" />
+          </g>
+          <g fill="#fff" fill-opacity=".1" stroke-opacity=".4" stroke-width="1.5">{TREES.filter(([x, y]) => x < 700 && y !== 184 && y !== 385).map(([x, y, r]) => <circle cx={x} cy={y} r={r} />)}</g>
+        </g>
+        <path d={MASJID} fill="#E3A51F" />
+      </g>
+      <g font-family="Barlow, sans-serif" font-weight="600" fill="#fff" text-anchor="middle">
+        <g font-size="24" fill-opacity=".62">{nums.map(([t, x, y]) => <text {...at(x, y)} dy=".35em">{t}</text>)}</g>
+        <g font-size={turned ? 25 : 27}>
+          {words.map((w) => w.t.map((t, i) => <text {...at(w.x, w.y)} dy={`${.35 + (i - (w.t.length - 1) / 2) * 1.05}em`}>{t}</text>))}
+          {turned
+            ? <><text x="334" y="588">New masjid</text><text transform="translate(622 367) rotate(-90)" dy=".35em">Playground</text><text transform="translate(22 400) rotate(-90)" dy=".35em">40th Street</text><text transform="translate(1087 560) rotate(-90)" dy=".35em">Potter Street</text></>
+            : <><text x="433" y="622" dy=".35em">Playground</text><text x="182" y="300" text-anchor="start">New</text><text x="182" y="328" text-anchor="start" dx="8">masjid</text><text x="405" y="24" dy=".35em">40th Street</text><text x="250" y="1087" dy=".35em">Potter Street</text></>}
+        </g>
+      </g>
+    </svg>
+  );
+})}
+<style>
+  svg { display: block; width: 100%; height: auto; }
+  .upright { display: none; }
+  @media (max-width: 640px) { .upright { display: block; } .turned { display: none; } }
+</style>

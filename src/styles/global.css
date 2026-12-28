@@ -92,6 +92,7 @@ p { margin: 0; }
 .ways .text p { max-width: 34em; }
 .ways .text .h3 { font-size: clamp(27px, 2.7vw, 38px); }
 .ways .text .btn { grid-area: 1 / 2 / 3; min-width: 164px; }
+.ways .text:not(:has(.btn)) { grid-template-columns: minmax(0, 1fr); }
 @media (max-width: 900px) {
   .ways .text { grid-template-columns: minmax(0, 1fr); padding: 24px; gap: 12px; justify-items: start; }
   .ways .text .btn { grid-area: auto; }
