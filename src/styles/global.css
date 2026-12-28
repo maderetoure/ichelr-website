@@ -136,6 +136,7 @@ p { margin: 0; }
 
 /* Figures */
 figure { margin: 0; }
+.photo { display: block; width: 100%; height: auto; border-radius: var(--r); }
 figcaption { font-size: 14px; color: var(--muted); margin-top: 12px; }
 .ph { background: var(--tint); border-radius: var(--r); display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 15px; text-align: center; padding: 24px; }
 

@@ -8,10 +8,12 @@ import Progress from '../components/Progress.astro';
 import { links, fund, org, dinner, SHOW_DRAFTS } from '../data/site';
 import front from '../assets/rendering-front.jpg';
 import parking from '../assets/rendering-parking.jpg';
+import foundation from '../assets/community/foundation.jpg';
 import siteplan from '../assets/site-plan.png';
 
 const milestones = [
   { k: 'Done', t: 'Architectural plans', d: 'Woods Group Architects' },
+  { k: 'Sep 28, 2026', t: 'Foundation poured', d: '40th St and Potter St' },
   { k: 'Now', t: 'Raising $600,000', d: 'Donations, engraved bricks and the fundraising dinner' },
   { k: 'Mar 20, 2027', t: 'Fundraising dinner', d: 'North Little Rock' },
   ...(fund.groundbreaking || SHOW_DRAFTS ? [{ k: fund.groundbreaking ?? 'Date', t: 'Groundbreaking', d: fund.groundbreaking ? '' : 'ICHE to confirm', draft: !fund.groundbreaking }] : []),
@@ -55,6 +57,15 @@ const faq = [
     <div class="stack">
       <p class="lead">ICHE is the first Muslim community to establish a place of worship in Arkansas. For decades that place has been 1717 Wright Avenue, a converted theater that has held our prayers, our Jumuah and our classes.</p>
       <p class="lead">The building is old, and it will not serve another generation. The new masjid at 40th and Potter is built for its purpose from the ground up: room to pray, room to learn, and a garden where supporters' engraved bricks will stand beside it.</p>
+    </div>
+  </section>
+
+  <section class="wrap sec built" aria-labelledby="fd-h">
+    <Picture src={foundation} widths={[500, 960]} sizes="(max-width: 900px) 100vw, 60vw" formats={['webp']} alt="A freshly poured concrete foundation with a rounded front, houses and trees behind it" class="photo" loading="lazy" />
+    <div>
+      <h2 id="fd-h" class="h2">The foundation <span class="it">is in</span></h2>
+      <p class="lead" style="margin-top:18px">The concrete was poured at 40th and Potter on September 28, 2026. Your gift helps raise the walls.</p>
+      <div class="btn-row" style="margin-top:26px"><a class="btn fill lg" href={links.donate} data-track="donate" data-track-place="masjid-foundation">Donate</a></div>
     </div>
   </section>
 
@@ -117,6 +128,8 @@ const faq = [
 </Base>
 
 <style>
+  .built { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(28px, 5vw, 72px); align-items: center; }
+  @media (max-width: 900px) { .built { grid-template-columns: 1fr; } }
   .intro { padding-top: clamp(40px, 5vw, 72px); }
   .intro-text { display: flex; flex-direction: column; gap: 26px; max-width: 900px; }
   .facts.two { grid-template-columns: repeat(4, minmax(0, 1fr)); }
