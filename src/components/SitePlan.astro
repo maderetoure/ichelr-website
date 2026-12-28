@@ -1,0 +1,36 @@
+---
+// The preliminary plat (src/assets/site-plan.png) redrawn as a clean blueprint: same shapes and names, no survey text.
+// Coordinates are the plat's own pixels. The main site is a mirror image above and below y = 562.
+const HALF = `M340 298H695V336Q695 342 701 342H731V382H703Q691 382 691 390A92 88 0 0 1 507 390Q507 381 502.500 381T498 390V425H341V391Q341 379 329 379H307Q296 379 296 391V426Q296 438 307 438H341V562M340 298V340H270Q248 340 248 364V480Q248 532 198 532H165V514H197V405H76V514H108V532H70Q18 532 18 480V200M530 392Q530 383 539 383H556Q564 383 564 391V425H634V391Q634 383 642 383H659Q667 383 667 392A68 65 0 0 1 530 392Z`;
+const xs = (from: number, to: number, step: number) => Array.from({ length: Math.floor((to - from) / step) + 1 }, (_, i) => from + i * step);
+const STALLS = xs(356, 680, 18).map((x) => `M${x} 302V342`).join('') + xs(356, 484, 18).map((x) => `M${x} 383V421`).join('') + xs(582, 618, 18).map((x) => `M${x} 383V421`).join('') + xs(454, 554, 18).map((y) => `M298 ${y}H338`).join('');
+const LOTS = 'M242 844V600M42 724H242M42 844H792M167 844V1000M292 844V1000M417 844V1000M542 844V1000M42 200V1000M167 272H792M167 200V272M292 200V272M417 200V272M542 200V272M667 200V272M792 200V1000';
+const TREES: number[][] = [[60, 260, 15], [62, 330, 13], [226, 385, 12], [58, 430, 12], [60, 500, 13], [222, 480, 13], [760, 310, 20], [768, 372, 16], [752, 440, 19], [770, 505, 16], [765, 610, 18], [755, 680, 20], [770, 745, 16], [752, 808, 19]];
+---
+<svg viewBox="-34 222 890 614" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Site plan at 40th and Potter showing the masjid, education building, playground and parking">
+  <g fill="none" stroke="#fff" stroke-linejoin="round" stroke-linecap="round">
+    <path d={LOTS} stroke-opacity=".22" stroke-width="1.5" />
+    <path d={STALLS} stroke-opacity=".38" stroke-width="1.5" />
+    <path d={STALLS} stroke-opacity=".38" stroke-width="1.5" transform="matrix(1 0 0 -1 0 1124)" />
+    <g stroke-width="3" stroke-opacity=".9">
+      <path d={HALF} />
+      <path d="M340 826H695V788Q695 782 701 782H731V742H703Q691 742 691 734A92 88 0 0 0 507 734Q507 743 502.500 743T498 734V699H341V733Q341 745 329 745H307Q296 745 296 733V698Q296 686 307 686H341V562M340 826V784H270Q248 784 248 760V640Q248 587 198 587H70Q18 587 18 640V1000M530 732Q530 741 539 741H556Q564 741 564 733V699H634V733Q634 741 642 741H659Q667 741 667 732A68 65 0 0 0 530 732Z" />
+      <rect x="358" y="442" width="150" height="120" fill="#fff" fill-opacity=".14" />
+      <rect x="361" y="572" width="144" height="100" stroke-dasharray="2 8" />
+    </g>
+    <g fill="#fff" fill-opacity=".1" stroke-opacity=".4" stroke-width="1.5">{TREES.map(([x, y, r]) => <circle cx={x} cy={y} r={r} />)}</g>
+  </g>
+  <g fill="#E3A51F">
+    <path d="M538 487H718V542A20 20 0 0 1 718 582V637H538Z" />
+    <path d="M110 235H148V292L156 294Q170 288 175 300T172 312L202 342V376H126L92 340V265H98V248H110Z" />
+  </g>
+  <g font-family="Barlow, sans-serif" font-weight="600" text-anchor="middle">
+    <text x="628" y="577" font-size="44" fill="#001F52">Masjid</text>
+    <text x="210" y="318" font-size="32" fill="#fff" text-anchor="start">Masjid</text>
+    <g class="minor" fill="#fff" font-size="27"><text x="433" y="498">Education</text><text x="433" y="526">building</text><text x="433" y="630">Playground</text></g>
+  </g>
+</svg>
+<style>
+  svg { display: block; width: 100%; height: 100%; }
+  @media (max-width: 480px), (min-width: 901px) and (max-width: 1250px) { .minor { display: none; } } /* too small to read there; the plan's label still names them */
+</style>

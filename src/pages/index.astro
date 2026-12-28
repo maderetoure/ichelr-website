@@ -4,6 +4,7 @@ import Base from '../layouts/Base.astro';
 import DrawingHero from '../components/DrawingHero.astro';
 import Announcements from '../components/Announcements.astro';
 import Brick from '../components/Brick.astro';
+import SitePlan from '../components/SitePlan.astro';
 import Map from '../components/Map.astro';
 import Monthly from '../components/Monthly.astro';
 import PrayerDay from '../components/PrayerDay.astro';
@@ -15,7 +16,6 @@ import album from '../assets/community/photo-album.jpg';
 import newYear from '../assets/community/islamic-new-year.jpg';
 import table from '../assets/community/at-the-table.jpg';
 import meal from '../assets/community/community-meal.jpg';
-import siteplan from '../assets/site-plan.png';
 import flyer from '../assets/dinner-flyer.jpg';
 const today = prayerDay();
 const directions = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`${org.address.street}, ${org.address.city}, ${org.address.state} ${org.address.zip}`)}`;
@@ -72,15 +72,15 @@ const third = { widths: [480, 960], sizes: '(max-width: 900px) 100vw, 33vw', for
       <h2 id="g-h" class="h2">Ways to build</h2>
       <div class="cards">
         <article>
-          <div class="media"><Picture src={siteplan} {...third} alt="Site plan of the new masjid at 40th and Potter" /></div>
+          <div class="media"><SitePlan /></div>
           <div class="text"><h3 class="h3">New Masjid Building Fund</h3><p>Give once or every month. Every gift goes to the building fund, with a tax receipt by email.</p><a class="btn fill" href={links.donate} data-track="donate" data-track-place="ways">Donate</a></div>
         </article>
         <article>
-          <div class="media brick"><Brick line1="The" line2="Your family name" line3="Family" /></div>
+          <div class="media wall"><div class="row" aria-hidden="true"><Brick /><Brick /></div><Brick line1="The" line2="Your family name" line3="Family" /><div class="row" aria-hidden="true"><Brick /><Brick /></div></div>
           <div class="text"><h3 class="h3">Personalized Engraved Bricks</h3><p>A name for your family or a loved one, set in the garden beside the new masjid. $150, payable in installments.</p><a class="btn fill" href="/bricks/">Sponsor a brick</a></div>
         </article>
         <article>
-          <div class="media"><Picture src={flyer} {...third} alt="The 100 Muslim Men/Imams dinner flyer" /></div>
+          <div class="media flyer"><Picture src={flyer} {...third} alt="The 100 Muslim Men/Imams dinner flyer" /></div>
           <div class="text"><h3 class="h3">{dinner.title}</h3><p>{dinner.date}, North Little Rock. Seat $1,000, family seat $150, table $10,000.</p><a class="btn fill" href="/dinner/">Reserve a seat</a></div>
         </article>
       </div>
@@ -148,10 +148,13 @@ const third = { widths: [480, 960], sizes: '(max-width: 900px) 100vw, 33vw', for
   .ways .h2 { color: #fff; }
   .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; margin-top: 32px; }
   .cards article { background: #fff; color: var(--navy); display: flex; flex-direction: column; }
-  .media { height: 270px; overflow: hidden; display: grid; place-items: center; background: var(--tint); }
-  .media :global(img) { width: 100%; height: 270px; object-fit: cover; object-position: 50% 34%; }
-  .media :global(picture) { width: 100%; }
-  .brick { padding: 0 24px; }
+  .media { aspect-ratio: 1.45; max-height: 480px; width: 100%; overflow: hidden; background: var(--blue); }
+  .wall { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; }
+  .wall > :global(svg) { width: 84% !important; flex: none; }
+  .row { flex: none; width: 168%; display: flex; }
+  .row :global(svg) { filter: brightness(.62) saturate(.85); }
+  .flyer :global(picture) { display: grid; place-items: center; height: 100%; }
+  .flyer :global(img) { display: block; width: auto; height: 88%; min-height: 0; border-radius: 4px; box-shadow: 0 10px 28px rgba(0, 10, 35, .55); }
   .text { flex: 1; padding: 26px; display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
   .text .btn { margin-top: auto; }
 
@@ -168,7 +171,6 @@ const third = { widths: [480, 960], sizes: '(max-width: 900px) 100vw, 33vw', for
   @media (max-width: 900px) {
     ol { grid-template-columns: 1fr 1fr; gap: 24px 0; }
     .slab, .cards, .board, .board:has(> [data-announcements][hidden]), .board:not(:has(> [data-announcements])) { grid-template-columns: minmax(0, 1fr); }
-    .media, .media :global(img) { height: 200px; }
     .people { grid-template-columns: 1fr 1fr; }
     .people :global(picture:first-child) { grid-column: 1 / -1; }
   }
