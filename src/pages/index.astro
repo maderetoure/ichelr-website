@@ -44,6 +44,15 @@ const third = { widths: [480, 960], sizes: '(max-width: 900px) 100vw, 33vw', for
     </div>
   </section>
 
+  <section class="wrap watch" aria-labelledby="watch-h">
+    <div>
+      <h2 id="watch-h" class="h2">{video.title}</h2>
+      <p>In one minute, hear what your donation goes to and why it is needed.</p>
+      <a class="btn fill lg" href={links.donate} data-track="donate" data-track-place="video">Donate to build the masjid</a>
+    </div>
+    <Video id={video.id} title={video.title}><Picture src={cover} widths={[640, 1280]} sizes="(max-width: 900px) 100vw, 65vw" formats={['webp']} alt="" loading="lazy" /></Video>
+  </section>
+
   <section id="prayer" class="prayer" aria-labelledby="pt-h">
     <div class="wrap">
       <div class="pt-head">
@@ -87,14 +96,6 @@ const third = { widths: [480, 960], sizes: '(max-width: 900px) 100vw, 33vw', for
         </article>
       </div>
     </div>
-  </section>
-
-  <section class="wrap watch" aria-labelledby="watch-h">
-    <div>
-      <h2 id="watch-h" class="h2">{video.title}</h2>
-      <p>Press play to hear their voices.</p>
-    </div>
-    <Video id={video.id} title={video.title}><Picture src={cover} widths={[640, 1280]} sizes="(max-width: 900px) 100vw, 65vw" formats={['webp']} alt="" loading="lazy" /></Video>
   </section>
 
   <section class="people" aria-labelledby="com-h">
@@ -165,7 +166,8 @@ const third = { widths: [480, 960], sizes: '(max-width: 900px) 100vw, 33vw', for
   .text .btn { margin-top: auto; }
 
   .watch { padding-block: clamp(56px, 7vw, 104px); display: grid; grid-template-columns: 4fr 8fr; gap: 28px clamp(28px, 4vw, 64px); align-items: center; }
-  .watch .h2 { margin-bottom: 14px; }
+  .log + .watch { padding-top: 0; }
+  .watch > div { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; }
 
   .people { position: relative; display: grid; grid-template-columns: 1.3fr 1fr 1fr; }
   .people :global(img) { width: 100%; height: clamp(260px, 33vw, 500px); object-fit: cover; }

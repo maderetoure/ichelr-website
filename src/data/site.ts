@@ -82,4 +82,4 @@ export const nav = [
 
 // Homepage video (YouTube). `id` is the part after v= in the link.
 // The cover picture is src/assets/community/video-cover.jpg; replace it too if the video changes.
-export const video = { id: 'yZapRjUttjg', title: 'Hear from our community' };
+export const video = { id: 'yZapRjUttjg', title: 'What your gift builds' };
