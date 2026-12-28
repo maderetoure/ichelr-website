@@ -2,6 +2,8 @@
 import Base from '../layouts/Base.astro';
 import PrayerSky from '../components/PrayerSky.astro';
 import Map from '../components/Map.astro';
+import { Picture } from 'astro:assets';
+import meal from '../assets/community/community-meal.jpg';
 import PrayerScript from '../components/PrayerScript.astro';
 import { org, prayer, SHOW_DRAFTS } from '../data/site';
 import { prayerDay } from '../data/prayer-times';
@@ -52,7 +54,13 @@ const showIqamah = SHOW_DRAFTS || Object.values(prayer.iqamah).some(Boolean);
   </section>
 
   <section class="wrap sec split" aria-labelledby="first-h">
-    <h2 id="first-h" class="h2">Your first <span class="it">visit</span></h2>
+    <div>
+      <h2 id="first-h" class="h2">Your first <span class="it">visit</span></h2>
+      <figure style="margin-top:32px">
+        <Picture src={meal} widths={[500, 900, 1500]} sizes="(max-width: 900px) 100vw, 360px" formats={['webp']} alt="People eating together at a long table inside the masjid" class="photo" loading="lazy" />
+        <figcaption>A meal together at the masjid</figcaption>
+      </figure>
+    </div>
     <ol class="steps">
       <li><span class="k">1</span><span class="t">Come as you are</span><span class="d">Modest clothing is appreciated. Women may wish to bring a headscarf for the prayer hall.</span></li>
       <li><span class="k">2</span><span class="t">Shoes off at the door</span><span class="d">Shoe racks are by the entrance. The prayer area is kept clean for prostration.</span></li>

@@ -6,6 +6,8 @@ import Progress from '../components/Progress.astro';
 import Monthly from '../components/Monthly.astro';
 import PrayerSun from '../components/PrayerSun.astro';
 import Map from '../components/Map.astro';
+import newYear from '../assets/community/islamic-new-year.jpg';
+import table from '../assets/community/at-the-table.jpg';
 import PrayerScript from '../components/PrayerScript.astro';
 import { links, fund, prayer, dinner, org } from '../data/site';
 import { prayerDay } from '../data/prayer-times';
@@ -109,6 +111,20 @@ const today = prayerDay();
         </dl>
         <a class="btn ghost-white" href="/about/#imam">Read his story</a>
       </div>
+    </div>
+  </section>
+
+  <section class="wrap sec" aria-labelledby="com-h">
+    <h2 id="com-h" class="h2">Our <span class="it">community</span></h2>
+    <div class="cols-2" style="margin-top:36px">
+      <figure>
+        <Picture src={newYear} widths={[500, 900, 1500]} sizes="(max-width: 680px) 100vw, 50vw" formats={['webp']} alt="Five members of the community in the prayer hall, wearing and holding green Happy Islamic New Year 1448 AH shirts" class="photo" loading="lazy" />
+        <figcaption>Islamic New Year, 1448 AH</figcaption>
+      </figure>
+      <figure>
+        <Picture src={table} widths={[500, 900, 1500]} sizes="(max-width: 680px) 100vw, 50vw" formats={['webp']} alt="Three people laughing together over a bowl of candy at a table, with a picture of the Kaaba on the green wall behind them" class="photo" loading="lazy" />
+        <figcaption>Together at the masjid</figcaption>
+      </figure>
     </div>
   </section>
 

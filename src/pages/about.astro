@@ -6,6 +6,7 @@ import chicago from '../assets/art/story-chicago.svg';
 import quran from '../assets/art/story-quran.svg';
 import theater from '../assets/art/story-theater.svg';
 import newMasjid from '../assets/art/story-new-masjid.svg';
+import album from '../assets/community/photo-album.jpg';
 import building from '../assets/ICHE-1717-wright-ave.jpg';
 import imam from '../assets/imam-faruq-rasheed.jpg';
 
@@ -74,7 +75,13 @@ const story = [
   </section>
 
   <section class="wrap sec split" aria-labelledby="story-h">
-    <h2 id="story-h" class="h2">Our <span class="it">story</span></h2>
+    <div>
+      <h2 id="story-h" class="h2">Our <span class="it">story</span></h2>
+      <figure style="margin-top:32px">
+        <Picture src={album} widths={[500, 900, 1500]} sizes="(max-width: 900px) 100vw, 360px" formats={['webp']} alt="Two people smiling over an album of old photographs in a room at the masjid" class="photo" loading="lazy" />
+        <figcaption>Looking through old photographs at the masjid</figcaption>
+      </figure>
+    </div>
     <ol class="steps story">
       {story.map((s) => (<li><span class="k">{(s as any).draft ? <span class="draft">{s.k}</span> : s.k}</span><div class="d">{art[s.k] && <img src={art[s.k].src} alt={art[s.k].alt} width="480" height="320" loading="lazy" />}{s.p.map((t) => <p set:html={t} />)}</div></li>))}
     </ol>
