@@ -1,0 +1,16 @@
+---
+// A Zeffy form shown on our own page. Payment details go to Zeffy, never to this website.
+import { zeffy } from '../data/site';
+interface Props { type: keyof typeof zeffy; title: string; backup: string; lazy?: boolean }
+const { type, title, backup, lazy = true } = Astro.props;
+---
+<div class="zform" id="form">
+  <iframe src={zeffy[type].form} title={title} allow="payment" loading={lazy ? 'lazy' : 'eager'}></iframe>
+  <p class="small">Form not showing? <a href={zeffy[type].page} data-track={type} data-track-place="form-backup">{backup}</a></p>
+</div>
+
+<style>
+  .zform { scroll-margin-top: 16px; min-width: 0; }
+  iframe { display: block; width: 100%; height: 1000px; border: 1px solid var(--line); border-radius: var(--r); background: var(--tint); }
+  p { margin-top: 12px; }
+</style>

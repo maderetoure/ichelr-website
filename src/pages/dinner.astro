@@ -3,7 +3,8 @@ import { Picture } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Draft from '../components/Draft.astro';
 import Faq from '../components/Faq.astro';
-import { links, dinner, SHOW_DRAFTS } from '../data/site';
+import ZeffyForm from '../components/ZeffyForm.astro';
+import { links, zeffy, dinner, SHOW_DRAFTS } from '../data/site';
 import flyer from '../assets/dinner-flyer.jpg';
 
 const tickets = [
@@ -25,7 +26,7 @@ const eventLd = {
   eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
   location: { '@type': 'Place', name: dinner.venue ?? 'North Little Rock', address: dinner.address },
   organizer: { '@type': 'Organization', name: 'Islamic Center for Human Excellence', url: 'https://ichelr.org' },
-  offers: [{ '@type': 'Offer', price: '1000', priceCurrency: 'USD', url: links.dinner }, { '@type': 'Offer', price: '150', priceCurrency: 'USD', url: links.dinner }, { '@type': 'Offer', price: '10000', priceCurrency: 'USD', url: links.dinner }],
+  offers: [{ '@type': 'Offer', price: '1000', priceCurrency: 'USD', url: zeffy.dinner.page }, { '@type': 'Offer', price: '150', priceCurrency: 'USD', url: zeffy.dinner.page }, { '@type': 'Offer', price: '10000', priceCurrency: 'USD', url: zeffy.dinner.page }],
 };
 ---
 <Base title="Fundraising Dinner" jsonLd={eventLd} description={`${dinner.fullTitle}, ${dinner.date}, ${dinner.time}, in North Little Rock. Reserve a seat or sponsor a table.`}>
@@ -41,8 +42,8 @@ const eventLd = {
         <dt>Tickets</dt><dd>Seat $1,000<br />Family seat $150<br />Table $10,000</dd>
       </dl>
       <div class="btn-row">
-        <a class="btn fill lg" href={links.dinner} data-track="dinner" data-track-place="dinner-hero">Reserve your seat</a>
-        <a class="btn lg" href={links.dinner} data-track="dinner" data-track-place="dinner-hero-table">Sponsor a table</a>
+        <a class="btn fill lg" href="#form" data-track="dinner" data-track-place="dinner-hero">Reserve your seat</a>
+        <a class="btn lg" href="#form" data-track="dinner" data-track-place="dinner-hero-table">Sponsor a table</a>
       </div>
     </div>
   </section>
@@ -55,10 +56,18 @@ const eventLd = {
           <span class="h3">{t.name}</span>
           <span class="tprice it">{t.price}</span>
           <span class="body">{t.note}</span>
-          <a class="btn fill" href={links.dinner} data-track="dinner" data-track-place="dinner-tickets">Reserve</a>
+          <a class="btn fill" href="#form" data-track="dinner" data-track-place="dinner-tickets">Reserve</a>
         </div>
       ))}
     </div>
+  </section>
+
+  <section class="wrap sec split" aria-labelledby="r-h">
+    <div class="side">
+      <h2 id="r-h" class="h2">Reserve your seat</h2>
+      <p class="body">Choose your seats or a table on the form. Zeffy processes the payment securely and emails your receipt.</p>
+    </div>
+    <ZeffyForm type="dinner" title="Dinner tickets form, by Zeffy" backup="Reserve on Zeffy instead" />
   </section>
 
   <section class="wrap sec split">
@@ -100,6 +109,7 @@ const eventLd = {
   .hero { padding-top: clamp(40px, 5vw, 64px); display: grid; grid-template-columns: 480px minmax(0, 1fr); gap: clamp(32px, 5vw, 72px); align-items: center; }
   :global(.flyer) { width: 100%; height: auto; border-radius: var(--r); }
   .hero-text { display: flex; flex-direction: column; gap: 26px; }
+  .side { display: flex; flex-direction: column; gap: 16px; }
   .ticket { gap: 12px; align-items: flex-start; }
   .tprice { font-size: 52px; color: var(--blue); line-height: 1.1; }
   .ticket .btn { margin-top: auto; }

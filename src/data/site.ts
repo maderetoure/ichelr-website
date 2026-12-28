@@ -17,12 +17,13 @@ export const org = {
   imamShort: 'Imam Faruq Rasheed',
 };
 
-export const links = {
-  donate: '/donate/', // every Donate button; the Zeffy form is shown on that page
-  donateForm: 'https://www.zeffy.com/embed/donation-form/donate-for-new-masjid', // the address inside Zeffy's embed code
-  donateZeffy: 'https://www.zeffy.com/en-US/donation-form/donate-for-new-masjid', // backup link if the form does not show
-  bricks: 'https://www.zeffy.com/en-US/ticketing/personalized-engraded-bricks',
-  dinner: 'https://www.zeffy.com/en-US/ticketing/the-100-muslim-menimams-new-masjid-fundraising-dinner',
+// Every Donate button goes to /donate/. The three Zeffy forms are shown on our own pages (ZeffyForm.astro):
+// `form` is the address inside Zeffy's embed code, `page` is the backup link if the form does not show.
+export const links = { donate: '/donate/' };
+export const zeffy = {
+  donate: { form: 'https://www.zeffy.com/embed/donation-form/donate-for-new-masjid', page: 'https://www.zeffy.com/en-US/donation-form/donate-for-new-masjid' },
+  bricks: { form: 'https://www.zeffy.com/embed/ticketing/personalized-engraded-bricks', page: 'https://www.zeffy.com/en-US/ticketing/personalized-engraded-bricks' },
+  dinner: { form: 'https://www.zeffy.com/embed/ticketing/the-100-muslim-menimams-new-masjid-fundraising-dinner', page: 'https://www.zeffy.com/en-US/ticketing/the-100-muslim-menimams-new-masjid-fundraising-dinner' },
 };
 
 // Update after each count from ICHE and Zeffy. `raised` is the figure shown; keep it honest ("200,000+" until exact).

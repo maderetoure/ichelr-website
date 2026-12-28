@@ -71,9 +71,10 @@ const orgLd = {
       <a class="btn" href="/bricks/">Sponsor a brick</a>
     </div>}
     <script>
-      // Phone give bar appears once the visitor scrolls past the top of the page (on the homepage, past the drawing).
+      // Phone give bar appears once the visitor scrolls past the top of the page (on the homepage, past the drawing),
+      // and steps aside while a Zeffy form is on screen.
       const gb = document.querySelector('.givebar');
-      const onScroll = () => gb?.classList.toggle('show', (() => { const t = document.querySelector('.track'); return t ? t.getBoundingClientRect().bottom < innerHeight * .6 : scrollY > 520; })());
+      const onScroll = () => gb?.classList.toggle('show', (() => { const f = document.querySelector('.zform')?.getBoundingClientRect(); if (f && f.top < innerHeight && f.bottom > 0) return false; const t = document.querySelector('.track'); return t ? t.getBoundingClientRect().bottom < innerHeight * .6 : scrollY > 520; })());
       addEventListener('scroll', onScroll, { passive: true }); onScroll();
       // Counts clicks on giving links. Completed gifts are counted in Zeffy, not here.
       document.addEventListener('click', (e) => {
