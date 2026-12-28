@@ -29,7 +29,7 @@ const pic = { src: front, widths: [900, 1400, 2000, 2400], sizes: '(max-width: 6
         <g class="side">
           <path d={`M1716 ${ROOF}V${GROUND}M1702 ${ROOF}H1730M1702 ${GROUND}H1730M1702 ${level}H1730M1600 ${ROOF}H1690`} />
           <text x="1744" y={ROOF + 15}>{goal}</text><text x="1744" y={ROOF + 47} class="s">the goal</text>
-          <text x="1744" y={level + 15} class="g">{fund.raisedLabel}</text><text x="1744" y={level + 47} class="s">raised so far:</text><text x="1744" y={level + 79} class="s">money, not construction</text>
+          <text x="1744" y={level + 15} class="g">{fund.raisedLabel}</text><text x="1744" y={level + 47} class="s">raised so far</text><text x="1744" y={level + 79} class="s">The foundation is built</text>
         </g>
       </svg>
     </div>
@@ -38,7 +38,7 @@ const pic = { src: front, widths: [900, 1400, 2000, 2400], sizes: '(max-width: 6
       <div class="swap">
         <div class="before">
           <p class="raised"><b>{fund.raisedLabel}</b> raised of {goal}</p>
-          <p class="means">Money raised, not construction.</p>
+          <p class="means">The foundation is built.</p>
           <p class="lead-in">The first Muslim community to establish a place of worship in Arkansas is building a new home for prayer, learning and community. Help us raise {goal} to build it.</p>
         </div>
         <div class="after">
