@@ -34,9 +34,9 @@ const notices = currentAnnouncements().filter((a) => a.top);
   .next-prayer :global(span) { color: #D5DEEE; }
   .next-prayer:hover :global(b) { text-decoration: underline; text-underline-offset: 4px; }
   .basmalah { color: #F2B632; font: 400 clamp(29px, 8.2vw, 42px)/1.5 Amiri, serif; padding: 6px 0 10px; white-space: nowrap; }
-  @media (max-width: 760px) {
+  @media (max-width: 960px) {
     .opening .wrap { grid-template-columns: auto auto; justify-content: space-between; gap: 12px; }
-    .basmalah { font-size: clamp(14px, 4.7vw, 25px); padding: 8px 0 12px; }
+    .basmalah { font-size: clamp(14px, 4.7vw, 36px); padding: 8px 0 12px; }
   }
   .next-prayer :global(i) { font-style: normal; }
   @media (max-width: 480px) { .next-prayer :global(i) { display: none; } .next-prayer { font-size: 13.5px; } .next-prayer :global(b) { font-size: 18px; } }
