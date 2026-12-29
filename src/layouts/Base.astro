@@ -9,17 +9,18 @@ import { org, links } from '../data/site';
 
 interface Props {
   title: string;
+  searchTitle?: string; // the full line shown in Google and on the browser tab (about 60 letters)
   description: string;
   ownHeader?: boolean; // the page places <Header> itself (homepage)
   image?: string;
   jsonLd?: Record<string, unknown>;
   noindex?: boolean;
 }
-const { title, description, ownHeader = false, image = '/og-image.jpg', jsonLd, noindex = false } = Astro.props;
+const { title, searchTitle, description, ownHeader = false, image = '/og-image.jpg', jsonLd, noindex = false } = Astro.props;
 const path = Astro.url.pathname;
 const canonical = new URL(path, Astro.site).href;
 const ogImage = new URL(image, Astro.site).href;
-const fullTitle = path === '/' ? `${org.name} | ${org.motto}` : `${title} | ${org.short} Little Rock`;
+const fullTitle = searchTitle ?? `${title} | ${org.short} Little Rock`;
 const plausible = import.meta.env.PUBLIC_PLAUSIBLE_DOMAIN;
 
 const orgLd = {

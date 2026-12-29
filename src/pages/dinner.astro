@@ -29,7 +29,7 @@ const eventLd = {
   offers: [{ '@type': 'Offer', price: '1000', priceCurrency: 'USD', url: zeffy.dinner.page }, { '@type': 'Offer', price: '150', priceCurrency: 'USD', url: zeffy.dinner.page }, { '@type': 'Offer', price: '10000', priceCurrency: 'USD', url: zeffy.dinner.page }],
 };
 ---
-<Base title="Fundraising Dinner" jsonLd={eventLd} description={`${dinner.fullTitle}, ${dinner.date}, ${dinner.time}, in North Little Rock. Reserve a seat or sponsor a table.`}>
+<Base title="Fundraising Dinner" searchTitle="New Masjid Fundraising Dinner, March 20, 2027 | ICHE" jsonLd={eventLd} description={`${dinner.fullTitle}, ${dinner.date}, ${dinner.time}, in North Little Rock. Reserve a seat or sponsor a table.`}>
   <section class="wrap hero">
     <Picture src={flyer} widths={[500, 1000]} sizes="(max-width: 900px) 100vw, 480px" formats={['webp']} alt={`${dinner.fullTitle} flyer`} class="flyer" loading="eager" />
     <div class="hero-text">

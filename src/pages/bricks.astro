@@ -24,7 +24,7 @@ const wall = Array.from({ length: ROWS * (COLS + 1) }, (_, n) => {
   return { x: c * (W + G) - (r % 2 ? (W + G) / 2 : 0), y: r * (H + G) + G / 2, o: [0.04, 0.11, 0.02, 0.07, 0.15, 0.03, 0.09][(r * 3 + k * 2) % 7] };
 });
 ---
-<Base title="Personalized Engraved Bricks" description="Sponsor a personalized engraved brick for $150, set in the garden beside ICHE's new masjid at 40th and Potter in Little Rock. Installments welcome.">
+<Base title="Personalized Engraved Bricks" searchTitle="Engraved Bricks for the New Masjid, $150 | ICHE Little Rock" description="Sponsor a personalized engraved brick for $150, set in the garden beside ICHE's new masjid at 40th and Potter in Little Rock. Installments welcome.">
   <section class="hero" aria-labelledby="b-h">
     <svg class="wall" aria-hidden="true">
       <defs><pattern id="bricks" width={COLS * (W + G)} height={ROWS * (H + G)} patternUnits="userSpaceOnUse">

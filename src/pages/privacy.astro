@@ -1,0 +1,48 @@
+---
+// Plain-language privacy page. Keep it true: if the site starts counting visits, sending newsletters or using a new service, update this page first.
+import Base from '../layouts/Base.astro';
+import { org } from '../data/site';
+---
+<Base title="Privacy" description="What the Islamic Center for Human Excellence website collects, why, who handles it, and how to ask us to remove it.">
+  <section class="wrap hero">
+    <h1 class="h1">Your privacy</h1>
+    <p class="lead">We only ask for what we need to answer you, and we do not sell it.</p>
+    <p class="small">Last updated December 29, 2026.</p>
+  </section>
+  <section class="wrap sec text">
+    <div>
+      <h2 class="h3">When you send us a message</h2>
+      <p>The contact form sends us your name, email address, topic and message. We use them to read your message and reply. Messages are stored by Netlify, the company that runs our website, and delivered to our Gmail inbox.</p>
+      <p>If your message is about something personal, such as counseling or a janazah, share only what you are comfortable putting in an email.</p>
+    </div>
+    <div>
+      <h2 class="h3">When you give, buy a brick or reserve a seat</h2>
+      <p>Those forms belong to Zeffy, the service that handles our payments. Your card details go to Zeffy, never to this website. Zeffy shares with us the details we need for your gift, such as your name, email, amount and brick wording. See <a href="https://www.zeffy.com/" target="_blank" rel="noopener">Zeffy's website</a> for how it handles your information.</p>
+    </div>
+    <div>
+      <h2 class="h3">When you look around</h2>
+      <p>This website does not set cookies of its own, show ads or track you. Like any website, the company that runs it receives basic technical details, such as your internet address, when a page opens.</p>
+      <p>Some pages include tools from other companies: Google Maps, Zeffy's forms, and YouTube once you press play. Those companies may use cookies and receive basic details about your visit, under their own rules.</p>
+    </div>
+    <div>
+      <h2 class="h3">Who we share it with</h2>
+      <p>We do not sell or rent your information. We share it only with the services named on this page, or if the law requires it.</p>
+    </div>
+    <div>
+      <h2 class="h3">See it, fix it or remove it</h2>
+      <p>To ask what we have about you, correct it, or have it removed, write to <a href={`mailto:${org.email}`}>{org.email}</a>. We may need to keep records of gifts for tax purposes.</p>
+    </div>
+    <div>
+      <h2 class="h3">Who we are</h2>
+      <p>{org.name}, {org.address.street}, {org.address.city}, {org.address.state} {org.address.zip}.</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero { padding-top: clamp(40px, 5vw, 64px); display: flex; flex-direction: column; gap: 16px; }
+  .text { margin-top: 48px; display: grid; gap: 36px; }
+  .text div { max-width: 720px; display: grid; gap: 12px; }
+  .text p { color: var(--text); }
+  .text a { overflow-wrap: anywhere; }
+</style>

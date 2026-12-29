@@ -30,7 +30,7 @@ const groups: { id: string; title: string; intro: string; items: Svc[] }[] = [
 ];
 const shown = groups.map((g) => ({ ...g, items: g.items.filter((i) => i.confirmed || SHOW_DRAFTS) })).filter((g) => g.items.length);
 ---
-<Base title="Services" description="Daily prayer, Jumuah, Sunday Taaleem and more at the Islamic Center for Human Excellence in Little Rock. Everyone is welcome.">
+<Base title="Services" searchTitle="Nikah, Janazah, Taaleem & More | ICHE Masjid, Little Rock" description="Daily prayer, Jumuah, Sunday Taaleem, nikah, janazah and more at the Islamic Center for Human Excellence, a masjid (mosque) in Little Rock. Everyone is welcome.">
   <section class="wrap hero">
     <div class="hero-text">
       <p class="eyebrow">Services</p>

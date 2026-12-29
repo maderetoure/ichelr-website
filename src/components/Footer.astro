@@ -28,7 +28,7 @@ import { org } from '../data/site';
       {org.name} · <span class="nw">{org.status}</span><br />Gifts processed securely by Zeffy
     </address>
   </div>
-  <p class="copy">© {new Date().getFullYear()} {org.name}</p>
+  <p class="copy">© {new Date().getFullYear()} {org.name} · <a href="/privacy/">Privacy</a></p>
   </div>
 </footer>
 
@@ -45,7 +45,8 @@ import { org } from '../data/site';
   nav a:hover { text-decoration: underline; }
   address { font-style: normal; line-height: 1.7; }
   .nw { white-space: nowrap; }
-  .copy { font-size: 14px; color: #B9C6E0; padding-bottom: 40px; }
+  .copy { font-size: 14px; color: #B9C6E0; padding-bottom: 28px; }
+  .copy a { display: inline-block; padding: 12px 4px; }
   @media (max-width: 960px) { .ft { grid-template-columns: 1fr 1fr; } .brand { grid-column: 1 / -1; } }
   @media (max-width: 1024px) { nav { gap: 0; } nav a { display: flex; align-items: center; min-height: 44px; } }
   @media (max-width: 520px) { .ft { gap: 28px 20px; } address { grid-column: 1 / -1; } .brand img { width: 240px; height: 76px; } .tag { font-size: 26px; } }
