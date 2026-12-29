@@ -76,7 +76,7 @@ const orgLd = {
     </main>
     <Footer />
     <Motion />
-    {path !== links.donate && <div class="givebar" aria-label="Give">
+    {path !== links.donate && <div class="givebar" role="region" aria-label="Give">
       <a class="btn fill" href={links.donate} data-track="donate" data-track-place="mobile-bar">Donate</a>
       <a class="btn" href="/bricks/">Sponsor a brick</a>
     </div>}

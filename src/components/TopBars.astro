@@ -7,7 +7,7 @@ const notices = currentAnnouncements().filter((a) => a.top);
 {notices.map((a) => (
   <p class="notice" data-until={a.until} data-from={a.from} hidden={!!a.from && a.from > today()}><strong>{a.title}.</strong> {a.text}{a.href && <> <a href={a.href}>{a.cta}</a></>}</p>
 ))}
-<div class="opening">
+<div class="opening" role="region" aria-label="Next prayer and Basmalah">
   <div class="wrap">
     <a class="next-prayer" href={Astro.url.pathname === '/' ? '#prayer' : '/visit/'} data-up><b>Prayer times</b></a>
     <p class="basmalah" lang="ar"><span role="img" aria-label="بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ">&#xFDFD;</span></p>
