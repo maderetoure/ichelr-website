@@ -20,7 +20,7 @@ Website for the Islamic Center for Human Excellence (ICHE), Little Rock, built w
 
 Most updates are one line in **`src/data/site.ts`**:
 
-- **Amount raised:** `fund.raised`, `fund.raisedLabel`, `fund.remainingLabel`, `fund.updated` and `fund.headline` (the homepage headline, now "One third of the way up"). The progress bar and the filled part of the homepage drawing follow `fund.raised`.
+- **Amount raised:** `fund.raised`, `fund.raisedLabel`, `fund.remainingLabel`, `fund.updated` and `fund.headline` (the homepage headline, now "One third of the way up"). The progress bar follows `fund.raised`.
 - **Prayer times:** start times update daily by themselves (ISNA method, `src/data/prayer-times.ts`). Iqamah follows by the minutes set in `prayer.iqamahAfter`.
 - **Phone number:** `org.phone`. It appears in the footer and on Prayer & Visit once set.
 - **Dinner details:** venue, parking, seats per table, program, dress code, installments.
@@ -28,9 +28,13 @@ Most updates are one line in **`src/data/site.ts`**:
 
 Anything set to `null` stays hidden on the live site. Services that ICHE has not confirmed are marked `confirmed: false` in `src/pages/services.astro` and also stay hidden.
 
-## Homepage drawing
+## Homepage opening
 
-The opening is `src/components/DrawingHero.astro`. Its lines (`src/data/masjid-drawing.ts`) are traced over `src/assets/rendering-front.jpg`, so if that picture is replaced the lines must be traced again.
+The opening is the 3D section `src/components/Hero3D.astro`. Its settings (Spline scene, 3D model, tabs) are in `hero3d` in `src/data/site.ts`.
+
+## Homepage drawing (not in use)
+
+The earlier opening is `src/components/DrawingHero.astro`. To bring it back, change `Hero3D` to `DrawingHero` in `src/pages/index.astro`. Its lines (`src/data/masjid-drawing.ts`) are traced over `src/assets/rendering-front.jpg`, so if that picture is replaced the lines must be traced again.
 
 ## Commands
 

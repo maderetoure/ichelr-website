@@ -1,7 +1,7 @@
 ---
 import { Picture } from 'astro:assets';
 import Base from '../layouts/Base.astro';
-import DrawingHero from '../components/DrawingHero.astro';
+import Hero3D from '../components/Hero3D.astro';
 import Announcements from '../components/Announcements.astro';
 import WaysToGive from '../components/WaysToGive.astro';
 import Map from '../components/Map.astro';
@@ -22,7 +22,7 @@ const directions = `https://www.google.com/maps/dir/?api=1&destination=${encodeU
 const third = { widths: [480, 960], sizes: '(max-width: 900px) 100vw, 33vw', formats: ['webp' as const], loading: 'lazy' as const };
 ---
 <Base title="Home" ownHeader description="The Islamic Center for Human Excellence, the first Muslim community to establish a place of worship in Arkansas, is raising $600,000 to build a new masjid at 40th and Potter in Little Rock.">
-  <DrawingHero slot="hero" />
+  <Hero3D slot="hero" />
 
   <section class="wrap log" aria-labelledby="log-h">
     <h2 id="log-h" class="h2">From drawing to building</h2>

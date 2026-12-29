@@ -88,3 +88,11 @@ export const nav = [
 // Homepage video (YouTube). `id` is the part after v= in the link.
 // The cover picture is src/assets/community/video-cover.jpg; replace it too if the video changes.
 export const video = { id: 'yZapRjUttjg', title: 'What your gift builds' };
+
+// Homepage 3D opening (src/components/Hero3D.astro). Its headline is `fund.headline` above.
+export const hero3d = {
+  accent: 'One third', // the part of the headline shown in gold
+  switcher: true, // false hides the A / B / C tabs and shows only route B
+  splineUrl: 'https://prod.spline.design/6Wq1Q7YGyM-iab9i/scene.splinecode', // PLACEHOLDER: template demo scene
+  modelUrl: 'https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Models/master/2.0/DamagedHelmet/glTF-Binary/DamagedHelmet.glb', // PLACEHOLDER: template demo model (a helmet)
+};
