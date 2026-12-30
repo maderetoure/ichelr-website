@@ -1,15 +1,16 @@
 ---
 // "Our story" as a cartoon. Drawings: src/film/art.ts. Words and timing: src/film/script.ts. Movement: src/film/play.ts.
-// Nothing plays until the visitor presses play. It has no sound; the captions tell the story, and the full text follows below it.
+// Nothing plays until the visitor presses play. The narrator (public/audio/our-story.mp3, a computer voice) reads the captions; the full text follows below the film.
 import { scenes } from '../film/art';
 import { script, total } from '../film/script';
 import { links } from '../data/site';
 const mins = Math.round(total / 60);
 ---
-<div class="film" role="group" aria-label="Our story, a cartoon with captions and no sound">
+<div class="film" role="group" aria-label="Our story, a narrated cartoon with captions">
+  <audio preload="none" src="/audio/our-story.mp3"></audio>
   <div class="stage">
     {scenes.map((s, i) => <svg class="scene" viewBox="0 0 480 320" aria-hidden="true" style={i ? 'display:none' : undefined} set:html={s} />)}
-    <button class="big" type="button"><span class="tri"></span>Watch our story<small>{mins} minutes</small></button>
+    <button class="big" type="button"><span class="tri"></span>Watch our story<small>{mins} minutes<span>, with sound</span></small></button>
     <div class="end" hidden><p>Help build what comes next</p><div><a class="btn fill" href={links.donate} data-track="donate" data-track-place="story-film">Donate</a><button class="btn ghost-white again" type="button">Watch again</button></div></div>
   </div>
   <div class="below">
@@ -18,9 +19,11 @@ const mins = Math.round(total / 60);
       <button class="toggle" type="button" aria-label="Play"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path class="pl" d="M7 4l13 8-13 8z" /><path class="pa" d="M6 4h4v16H6zM14 4h4v16h-4z" /></svg></button>
       <input class="seek" type="range" min="0" max={total} step="0.1" value="0" aria-label="Place in the story" />
       <span class="clock">0:00</span>
+      <button class="mute" type="button" aria-label="Turn sound off"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9z" /><path class="on" d="M15 8.5c1.800 1.800 1.800 5.200 0 7M17.500 6c3.300 3.300 3.300 8.700 0 12" /><path class="off" d="M16 9l5 6M21 9l-5 6" /></svg></button>
     </div>
   </div>
 </div>
+<p class="small note">Narrated by a computer voice.</p>
 
 <script>
   import { film } from '../film/play';
@@ -28,7 +31,8 @@ const mins = Math.round(total / 60);
 </script>
 
 <style>
-  .film { background: var(--navy); border-radius: var(--r); overflow: hidden; margin-bottom: 48px; }
+  .film { background: var(--navy); border-radius: var(--r); overflow: hidden; }
+  .note { margin: 10px 0 48px; }
   .stage { position: relative; aspect-ratio: 3 / 2; overflow: hidden; background: #F6DDB0; }
   .started .stage { cursor: pointer; }
   .scene { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
@@ -47,9 +51,13 @@ const mins = Math.round(total / 60);
   .year { font: 600 26px/1.1 var(--display); color: #F2B632; }
   .words { margin-top: 6px; font-size: clamp(18px, 1.5vw, 21px); line-height: 1.45; max-width: 40em; }
   .bar-row { display: flex; align-items: center; gap: 14px; margin-top: 8px; }
-  .toggle { flex: none; width: 48px; height: 48px; margin-left: -12px; padding: 0; display: grid; place-items: center; border: 0; background: none; color: #fff; cursor: pointer; }
-  .toggle svg { fill: currentColor; }
-  .toggle:hover { color: #F2B632; }
+  .toggle, .mute { flex: none; width: 48px; height: 48px; margin-left: -12px; padding: 0; display: grid; place-items: center; border: 0; background: none; color: #fff; cursor: pointer; }
+  .toggle svg, .mute svg { fill: currentColor; }
+  .toggle:hover, .mute:hover { color: #F2B632; }
+  .mute { margin: 0 -12px 0 -6px; }
+  .on, .off { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+  .off, .muted .on { display: none; }
+  .muted .off { display: block; }
   .pa, .playing .pl { display: none; }
   .playing .pa { display: block; }
   .seek { flex: 1; min-width: 0; height: 44px; margin: 0; background: none; appearance: none; cursor: pointer; }
@@ -58,5 +66,6 @@ const mins = Math.round(total / 60);
   .seek::-webkit-slider-thumb { appearance: none; width: 20px; height: 20px; margin-top: -7px; border-radius: 50%; background: #fff; }
   .seek::-moz-range-thumb { width: 20px; height: 20px; border: 0; border-radius: 50%; background: #fff; }
   .clock { flex: none; font-size: 16px; color: #D5DEEF; font-variant-numeric: tabular-nums; }
+  @media (max-width: 480px) { .big span:not(.tri) { display: none; } }
   @media (max-width: 680px) { .film { margin-inline: calc(var(--pad) * -1); border-radius: 0; } .cap { min-height: 166px; } .big { bottom: 6%; min-height: 54px; font-size: 18px; } .tri { width: 40px; height: 40px; } .tri::after { left: 15px; top: 11px; } .end { gap: 14px; } }
 </style>

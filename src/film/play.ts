@@ -52,7 +52,7 @@ const moves: ((t: number, g: Get) => void)[] = [
   (t, g) => {
     fade(g('beam')[0], .35 + .5 * seg(t, .5, 3) + .06 * Math.sin(t * 1.6));
     [...g('seatA'), ...g('seatB')].forEach((el, i) => { const B = i > 6, n = B ? i - 7 : i; put(el, B ? 40 + n * 80 : 54 + n * 62, (B ? 322 : 262) + mix(70, 0, out(seg(t, .3 + i * .1, 1.4 + i * .1))) + Math.sin(t * 1.5 + i * 2) * .8); });
-    g('banner').forEach((el, i) => { const p = drop(seg(t, 3 + i * 1.3, 4.1 + i * 1.3)), sway = Math.sin(t * 1.3 + i) * 1.2; el.setAttribute('transform', `translate(${105 + i * 90} ${mix(-60, 40, p)}) rotate(${sway.toFixed(2)})`); });
+    g('banner').forEach((el, i) => { const p = drop(seg(t, 6.2 + i * 2.1, 7.4 + i * 2.1)), sway = Math.sin(t * 1.3 + i) * 1.2; el.setAttribute('transform', `translate(${105 + i * 90} ${mix(-60, 40, p)}) rotate(${sway.toFixed(2)})`); });
   },
   // Meeting to study
   (t, g) => {
@@ -138,32 +138,41 @@ export function film(root: HTMLElement) {
   const stages = [...root.querySelectorAll<SVGSVGElement>('.scene')], button = $<HTMLButtonElement>('.toggle'), big = $<HTMLButtonElement>('.big'), bar = $<HTMLInputElement>('.seek'), year = $('.year'), words = $('.words'), clock = $('.clock'), end = $<HTMLElement>('.end');
   const parts = stages.map((s) => { const m = new Map<string, El[]>(); s.querySelectorAll<El>('[data-a]').forEach((e) => m.set(e.dataset.a!, [...(m.get(e.dataset.a!) ?? []), e])); return ((n: string) => m.get(n) ?? []) as Get; });
   const starts = script.map((_, i) => script.slice(0, i).reduce((n, s) => n + s.d, 0));
+  const sound = $<HTMLAudioElement>('audio'), mute = $<HTMLButtonElement>('.mute');
+  let silent = false; // true if the recording cannot be played: the film then runs on its own clock, with captions
   let now = 0, playing = false, last = 0, frame = 0, shown = '';
   const mmss = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
   const draw = () => {
     let i = starts.findLastIndex((s) => s <= now); if (i < 0) i = 0;
-    const t = now - starts[i], open = seg(t, 0, .9);
+    const t = now - starts[i], pace = script[i].m / script[i].d, open = seg(t, 0, .9);
     stages.forEach((s, k) => { s.style.display = k === i || (k === i - 1 && open < 1) ? '' : 'none'; s.style.zIndex = k === i ? '2' : '1'; s.style.clipPath = ''; });
-    moves[i](t, parts[i]);
-    if (i && open < 1) { const R = ease(open) * 86; stages[i].style.clipPath = `polygon(${STAR.map(([x, y]) => `${(50 + x * R).toFixed(1)}% ${(50 + y * R).toFixed(1)}%`).join(',')})`; moves[i - 1](script[i - 1].d, parts[i - 1]); } // the next scene opens through an eight-pointed star
+    moves[i](t * pace, parts[i]);
+    if (i && open < 1) { const R = ease(open) * 86; stages[i].style.clipPath = `polygon(${STAR.map(([x, y]) => `${(50 + x * R).toFixed(1)}% ${(50 + y * R).toFixed(1)}%`).join(',')})`; moves[i - 1](script[i - 1].m, parts[i - 1]); } // the next scene opens through an eight-pointed star
     const line = script[i].say.findLast(([a]) => a <= t)![1];
     if (shown !== i + line) { shown = i + line; year.textContent = script[i].year; words.textContent = line; }
     bar.value = String(now); bar.style.setProperty('--p', `${now / total * 100}%`); bar.setAttribute('aria-valuetext', `${script[i].year}, ${mmss(now)} of ${mmss(total)}`); clock.textContent = `${mmss(now)} / ${mmss(total)}`;
   };
-  const tick = (ms: number) => { if (!playing) return; now = Math.min(total, now + Math.min(.1, (ms - last) / 1000)); last = ms; draw(); if (now >= total) { set(false); end.hidden = false; return; } frame = requestAnimationFrame(tick); };
+  const tick = (ms: number) => { if (!playing) return; const step = Math.min(.1, (ms - last) / 1000); last = ms;
+    if (silent) now += step;
+    else if (sound.readyState > 2 && !sound.paused) { now += step; const off = sound.currentTime - now; now += Math.abs(off) > .25 ? off : off * .1; } // follows the recording; waits while it loads
+    else if (sound.ended) now = total;
+    now = Math.min(total, now); draw(); if (now >= total) { set(false); end.hidden = false; return; } frame = requestAnimationFrame(tick); };
   const set = (on: boolean) => {
     if (on === playing) return; playing = on; cancelAnimationFrame(frame);
-    if (on) { if (now >= total) now = 0; end.hidden = true; root.classList.add('started'); last = performance.now(); frame = requestAnimationFrame(tick); }
+    if (on) { if (now >= total) now = 0; end.hidden = true; root.classList.add('started'); last = performance.now(); frame = requestAnimationFrame(tick); if (!silent) { sound.currentTime = now; sound.play().catch((e) => { if (e.name !== 'AbortError') silent = true; }); } }
+    else sound.pause();
     root.classList.toggle('playing', on); button.setAttribute('aria-label', on ? 'Pause' : 'Play');
   };
-  const go = (t: number) => { now = Math.min(total, Math.max(0, t)); root.classList.add('started'); end.hidden = true; draw(); };
+  const go = (t: number) => { now = Math.min(total, Math.max(0, t)); root.classList.add('started'); end.hidden = true; if (!silent && sound.readyState) sound.currentTime = now; draw(); };
   button.addEventListener('click', () => set(!playing));
   big.addEventListener('click', () => { now = 0; set(true); button.focus({ preventScroll: true }); });
   $('.stage').addEventListener('click', (e) => { if (root.classList.contains('started') && !(e.target as Element).closest('a, button')) set(!playing); });
   $('.again').addEventListener('click', () => { now = 0; set(true); button.focus({ preventScroll: true }); });
+  sound.addEventListener('error', () => { silent = true; });
+  mute.addEventListener('click', () => { sound.muted = !sound.muted; root.classList.toggle('muted', sound.muted); mute.setAttribute('aria-label', sound.muted ? 'Turn sound on' : 'Turn sound off'); });
   bar.addEventListener('input', () => go(+bar.value));
   document.addEventListener('visibilitychange', () => { if (document.hidden) set(false); });
   new IntersectionObserver(([e]) => { if (!e.isIntersecting) set(false); }).observe($('.stage')); // stops when scrolled away
-  now = 5; draw(); now = 0; bar.value = '0'; bar.style.setProperty('--p', '0%'); clock.textContent = `0:00 / ${mmss(total)}`; // the title is the cover
+  now = 4.7; draw(); now = 0; bar.value = '0'; bar.style.setProperty('--p', '0%'); clock.textContent = `0:00 / ${mmss(total)}`; // the title is the cover
   (root as any).go = go;
 }

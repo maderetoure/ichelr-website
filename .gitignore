@@ -2,3 +2,10 @@ node_modules/
 dist/
 .astro/
 .env
+
+# Story narration working files
+tools/story-audio/*.wav
+tools/story-audio/*.onnx
+tools/story-audio/*.bin
+tools/story-audio/*.json
+tools/story-audio/af_*/
