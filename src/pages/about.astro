@@ -1,6 +1,7 @@
 ---
 import { Picture } from 'astro:assets';
 import Base from '../layouts/Base.astro';
+import StoryFilm from '../components/StoryFilm.astro';
 import { links, SHOW_DRAFTS } from '../data/site';
 import chicago from '../assets/art/story-chicago.svg';
 import quran from '../assets/art/story-quran.svg';
@@ -82,9 +83,12 @@ const story = [
         <figcaption>Looking through old photographs at the masjid</figcaption>
       </figure>
     </div>
+    <div>
+    <StoryFilm />
     <ol class="steps story">
       {story.map((s) => (<li><span class="k">{(s as any).draft ? <span class="draft">{s.k}</span> : s.k}</span><div class="d">{art[s.k] && <img src={art[s.k].src} alt={art[s.k].alt} width="480" height="320" loading="lazy" />}{s.p.map((t) => <p set:html={t} />)}</div></li>))}
     </ol>
+    </div>
   </section>
 
   <section id="imam" class="sec imam-band" aria-labelledby="imam-h">

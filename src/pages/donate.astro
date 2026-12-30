@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Progress from '../components/Progress.astro';
+import OtherWays from '../components/OtherWays.astro';
 import ZeffyForm from '../components/ZeffyForm.astro';
 import { bricks, dinner, fund, org } from '../data/site';
 ---
@@ -17,7 +18,8 @@ import { bricks, dinner, fund, org } from '../data/site';
         <a href="/bricks/" data-track="bricks" data-track-place="donate-page"><b>Sponsor a brick</b><span>{bricks.price}</span></a>
         <a href="/dinner/" data-track="dinner" data-track-place="donate-page" data-until={dinner.isoStart.slice(0, 10)}><b>Come to the 100 Men/Imams Dinner</b><span>$1,000 a seat</span></a>
       </nav>
-      <p class="small">Zeffy processes the payment securely and emails your tax receipt. {org.name} is a {org.status}.</p>
+      <OtherWays place="donate-page" />
+      <p class="small">Zeffy processes payments made on the form securely and emails your tax receipt. {org.name} is a {org.status}.</p>
     </div>
     <ZeffyForm type="donate" title="Donation form for the new masjid, by Zeffy" backup="Give on Zeffy instead" lazy={false} />
   </section>
@@ -37,6 +39,7 @@ import { bricks, dinner, fund, org } from '../data/site';
   .also a:hover b { text-decoration: underline; text-underline-offset: 4px; }
   .so-far p { margin-bottom: 12px; }
   .so-far b { font: 600 38px/1 var(--display); color: var(--blue); }
+  @media (max-height: 940px) { .about { position: static; } }
   @media (max-width: 900px) {
     .give { grid-template-columns: minmax(0, 1fr); }
     .about { position: static; gap: 16px; }

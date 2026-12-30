@@ -19,6 +19,8 @@ export const org = {
 // Every Donate button goes to /donate/. The three Zeffy forms are shown on our own pages (ZeffyForm.astro):
 // `form` is the address inside Zeffy's embed code, `page` is the backup link if the form does not show.
 export const links = { donate: '/donate/' };
+// Ways to give outside Zeffy (OtherWays.astro). Checks go to org.address.
+export const otherWays = { cashApp: '$ichebldg', paypal: 'paypal.me/ichelr' };
 export const zeffy = {
   donate: { form: 'https://www.zeffy.com/embed/donation-form/donate-for-new-masjid', page: 'https://www.zeffy.com/en-US/donation-form/donate-for-new-masjid' },
   bricks: { form: 'https://www.zeffy.com/embed/ticketing/personalized-engraded-bricks', page: 'https://www.zeffy.com/en-US/ticketing/personalized-engraded-bricks' },

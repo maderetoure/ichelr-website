@@ -1,0 +1,27 @@
+---
+// Check, Cash App and PayPal: ways to give that do not go through Zeffy. Details live in src/data/site.ts.
+import { org, otherWays } from '../data/site';
+interface Props { dark?: boolean; place: string }
+const { dark = false, place } = Astro.props;
+---
+<div class:list={['other', { dark }]}>
+  <h3>Other ways to give</h3>
+  <dl>
+    <div><dt>Mail a check</dt><dd>{org.name}<br />{org.address.street}<br />{org.address.city}, {org.address.state} {org.address.zip}</dd></div>
+    <div><dt>Cash App</dt><dd><a href={`https://cash.app/${otherWays.cashApp}`} target="_blank" rel="noopener" data-track="cashapp" data-track-place={place}>{otherWays.cashApp}</a></dd></div>
+    <div><dt>PayPal</dt><dd><a href={`https://${otherWays.paypal}`} target="_blank" rel="noopener" data-track="paypal" data-track-place={place}>{otherWays.paypal}</a></dd></div>
+  </dl>
+</div>
+
+<style>
+  .other { border-top: 1px solid var(--line); padding-top: 20px; }
+  h3 { font: 600 24px/1.1 var(--display); }
+  dl { margin: 12px 0 0; display: grid; grid-template-columns: 1.5fr 1fr 1.1fr; gap: 12px 24px; }
+  dt { font-size: 16px; color: var(--muted); }
+  dd { margin: 2px 0 0; font-weight: 600; line-height: 1.45; }
+  a { display: inline-flex; align-items: center; min-height: 44px; margin-top: -8px; }
+  .dark { border-color: rgba(255, 255, 255, .22); }
+  .dark h3, .dark dd, .dark a { color: #fff; }
+  .dark dt { color: #D5DEEE; }
+  @media (max-width: 1200px) { dl { grid-template-columns: 1fr 1fr; } dl div:first-child { grid-column: 1 / -1; } }
+</style>

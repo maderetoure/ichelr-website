@@ -2,6 +2,7 @@
 // "How would you like to give?": a list of choices. The open one shows its picture, a short explanation and its button.
 // Works without scripts (native <details>, one open at a time). The dinner leaves the list after its date.
 import { Picture } from 'astro:assets';
+import OtherWays from './OtherWays.astro';
 import BrickPath from './BrickPath.astro';
 import { links, dinner, bricks } from '../data/site';
 import arrival from '../assets/rendering-parking.jpg';
@@ -29,7 +30,8 @@ const pic = { widths: [480, 960, 1400], sizes: '(max-width: 900px) 100vw, 50vw',
           </div>
         </details>
       ))}
-      <p class="safe">You pay securely on our website through Zeffy, and your receipt comes by email.</p>
+      <p class="safe">These are paid securely on our website through Zeffy, and your receipt comes by email.</p>
+      <OtherWays dark place="ways" />
     </div>
   </div>
 </section>
@@ -59,7 +61,7 @@ const pic = { widths: [480, 960, 1400], sizes: '(max-width: 900px) 100vw, 50vw',
   details[open] .dot { border: 7px solid #F2B632; background: var(--navy); }
   .more { padding: 0 0 26px 42px; }
   .more p { max-width: 30em; margin-bottom: 18px; font-size: 19px; }
-  .safe { border-top: 1px solid rgba(255, 255, 255, .22); padding-top: 18px; font-size: 16px; color: #D5DEEE; }
+  .safe { border-top: 1px solid rgba(255, 255, 255, .22); padding-top: 18px; padding-bottom: 28px; font-size: 16px; color: #D5DEEE; }
   .pic { position: absolute; top: 0; right: 0; bottom: 0; width: calc(50% - 24px); overflow: hidden; background: var(--blue); }
   .pic :global(picture) { display: block; height: 100%; }
   .pic :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 12% 50%; }
